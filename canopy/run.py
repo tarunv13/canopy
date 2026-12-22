@@ -1,0 +1,254 @@
+"""Canopy weekly run: read sources, sift, keep new posts, write the feed and digest. Exit 1 if any source is broken."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timezone
+
+from . import config, mail, parsers, ranking, scoring, watch
+
+DETAIL_CAP = 60
+JUNK = re.compile(r"skip to main content|^(apply|read more|view job|unsubscribe)", re.I)
+TOPIC_HINT = re.compile(r"environment|sustainab|climate|nature|ecolog|social|behavio|communicat|policy|governance|"
+                        r"plastic|forest|marine|landscape|human", re.I)
+
+
+def fetch(url, accept="text/html,application/json"):
+    req = urllib.request.Request(url, headers={"User-Agent": config.UA, "Accept": accept})
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        return resp.read().decode("utf-8", "replace")
+
+
+def read_source(cfg):
+    kind, items, errors, tried = cfg["kind"], [], [], 0
+    if kind == "platsbanken":
+        for q in cfg["queries"]:
+            for offset in (0, 100, 200):
+                tried += 1
+                url = f"https://jobsearch.api.jobtechdev.se/search?limit=100&offset={offset}&q={urllib.parse.quote(q)}"
+                try:
+                    items += parsers.platsbanken(json.loads(fetch(url, "application/json")))
+                except Exception as exc:
+                    errors.append(f"{type(exc).__name__}: {exc}")
+        return items, errors, tried
+    if kind == "bluesky":
+        for q in cfg["queries"]:
+            tried += 1
+            url = f"https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?limit=50&sort=latest&q={urllib.parse.quote(q)}"
+            try:
+                items += parsers.bluesky(json.loads(fetch(url, "application/json")), config.ANNOUNCES,
+                                         config.SOCIAL_MAX_AGE_DAYS)
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {exc}")
+            time.sleep(1)
+        return items, errors, tried
+    urls = cfg.get("urls") or [cfg["template"].format(q=urllib.parse.quote_plus(q)) for q in cfg["queries"]]
+    for url in urls:
+        tried += 1
+        try:
+            items += parsers.PARSERS[kind](fetch(url), url)
+        except Exception as exc:
+            errors.append(f"{type(exc).__name__}: {exc}")
+        time.sleep(1)
+    return items, errors, tried
+
+
+def item_id(item):
+    key = re.sub(r"[?#].*$", "", item["url"]).rstrip("/").lower()
+    return hashlib.sha1(key.encode()).hexdigest()[:12]
+
+
+def title_key(item):
+    return re.sub(r"\W+", " ", item["title"].lower()).strip()
+
+
+def enrich(item, today):
+    """Read the posting itself, so blockers and deadlines come from its text and not the listing line."""
+    try:
+        text = parsers.visible_text(fetch(item["url"]))
+    except Exception:
+        item["detail_read"] = False
+        return
+    item["body"], item["detail_read"] = text[:20000], True
+    item["deadline"] = item.get("deadline") or parsers.deadline_in_text(text, today)
+
+
+def health_entry(name, cfg, raw, errors, tried, valid, previous):
+    if tried and len(errors) == tried:
+        status = "failed"
+    elif valid < cfg.get("min_items", 1):
+        status = "too_few"
+    elif errors:
+        status = "partial"
+    else:
+        status = "ok"
+    fails = 0 if status in ("ok", "partial") else previous.get(name, {}).get("consecutive_failures", 0) + 1
+    return {"status": status, "items": valid, "raw_items": raw, "requests": tried, "errors": errors[:3],
+            "consecutive_failures": fails}
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
+def digest_text(today, new, health, people, total_open):
+    lines = [f"Opportunity digest, {today.isoformat()}", ""]
+    broken = {k: v for k, v in health.items() if v["status"] in ("failed", "too_few")}
+    if broken:
+        lines.append("SOURCES NOT WORKING THIS WEEK (a quiet list may mean a broken source):")
+        for name, row in broken.items():
+            note = f"{name}: {row['status']}, {row['items']} items, {row['consecutive_failures']} run(s) in a row"
+            lines.append("  " + note + (f"; {row['errors'][0][:120]}" if row["errors"] else ""))
+        lines.append("")
+    if new:
+        lines.append(f"{len(new)} new post(s) that may fit. Gates run first (funding, visa, pay, degree, language, "
+                     "deadline), then a weighted score out of 100. Ratings are machine-read first sifts, never "
+                     "STRONG: read each post before trusting one.")
+        for it in sorted(new, key=lambda x: (x["rating"] == "LOW", -x["score"])):
+            label = {"job": "JOB", "phd": "PhD"}.get(it.get("track"), "?")
+            lines += ["", f"[{it['rating']}] [{label}] {it['title']}",
+                      f"  {it['employer'] or 'Employer not given'}; {it['location'] or 'place not given'}; "
+                      f"deadline {it['deadline'] or 'NOT FOUND, check the post'}",
+                      f"  {it['why']}", f"  {it['url']}"]
+    else:
+        lines.append("No new post passed the fit test this week.")
+    if people:
+        lines += ["", "Publication watch (recent last authors on your topics; no vacancy implied, "
+                      "so check each person before any approach):"]
+        for p in people:
+            lines.append(f"  {p['name']}, {p['institution']} ({p['country']}), {p['latest_year']}: {p['latest_title']}")
+    lines += ["", f"{total_open} fitting post(s) open in the feed.",
+              "Full feed: data/opportunities.json on the data branch."]
+    return "\n".join(lines) + "\n"
+
+
+def run(out_dir, send=False, force_watch=False, today=None):
+    today = today or date.today()
+    today_s = today.isoformat()
+    os.makedirs(out_dir, exist_ok=True)
+    state_path = os.path.join(out_dir, "opportunities.json")
+    state = load_json(state_path, {"items": [], "watch_seen": [], "health": {}})
+    previous = state.get("health", {})
+    known = {i["id"]: i for i in state.get("items", [])}
+    seen_titles = {title_key(i) for i in known.values()}
+    health, candidates = {}, []
+
+    for name, cfg in config.SOURCES.items():
+        raw, errors, tried = read_source(cfg)
+        valid = [r for r in raw if r["title"] and r["url"].startswith("http") and not JUNK.search(r["title"])]
+        health[name] = health_entry(name, cfg, len(raw), errors, tried, len(valid), previous)
+        for r in valid:
+            r["source"] = name
+        candidates += valid
+
+    user, password = os.environ.get("CANOPY_EMAIL_USER"), os.environ.get("CANOPY_EMAIL_APP_PASSWORD")
+    mail_row = {"status": "failed", "items": 0, "raw_items": 0, "requests": 1, "errors": [],
+                "consecutive_failures": previous.get("email_alerts", {}).get("consecutive_failures", 0) + 1}
+    if user and password:
+        try:
+            alerts = mail.read_alerts(user, password)
+            for r in alerts:
+                r["source"] = "newsletter" if r.get("newsletter") else "email_alert"
+            candidates += alerts
+            mail_row.update(status="ok", items=len(alerts), raw_items=len(alerts), consecutive_failures=0)
+        except Exception as exc:
+            mail_row["errors"] = [type(exc).__name__]
+    else:
+        mail_row["errors"] = ["email secrets not set"]
+    health["email_alerts"] = mail_row
+
+    profile = ranking.load_profile()
+    new, details, run_titles = [], 0, set()
+    for item in candidates:
+        iid, tkey = item_id(item), title_key(item)
+        if iid in known:
+            known[iid]["last_seen"] = today_s
+            known[iid]["deadline"] = known[iid].get("deadline") or item.get("deadline")
+            continue
+        kind = ranking.track(item)
+        if tkey in seen_titles or tkey in run_titles or kind is None:
+            continue
+        if item.get("deadline") and item["deadline"] < today_s:
+            continue
+        worth = (scoring.score(item)["keep"] if kind == "phd" else ranking.rank(item, today, profile)["relevant"]) \
+            or TOPIC_HINT.search(item["title"])
+        if not item.get("body") and details < DETAIL_CAP and worth:
+            details += 1
+            enrich(item, today)
+            time.sleep(0.5)
+        result = scoring.score(item)
+        ranked = ranking.rank(item, today, profile)
+        keep = result["keep"] if kind == "phd" else ranked["relevant"]
+        if not keep or (item.get("deadline") and item["deadline"] < today_s):
+            continue
+        ranked.pop("relevant", None)
+        result.update(ranked)  # gates and rubric replace the keyword rating; the pipeline still never says STRONG
+        if item.get("source") == "bluesky" and result["rating"] == "COMPETITIVE":
+            result["rating"] = "STRETCH"  # a short post is too little to rate higher
+        run_titles.add(tkey)
+        item.pop("body", None)
+        item.update(result, id=iid, first_seen=today_s, last_seen=today_s)
+        item.pop("keep", None)
+        new.append(item)
+        known[iid] = item
+
+    people, watch_seen = [], state.get("watch_seen", [])
+    if force_watch or today.day <= 7:
+        people, watch_errors = watch.run(set(watch_seen), today)
+        watch_seen = sorted(set(watch_seen) | {p["name"] for p in people})
+        health["publication_watch"] = {
+            "status": "failed" if watch_errors and not people else "ok", "items": len(people), "raw_items": len(people),
+            "requests": len(config.WATCH_TOPICS) * len(config.WATCH_COUNTRIES),
+            "errors": [f"{watch_errors} request(s) failed"] if watch_errors else [], "consecutive_failures": 0}
+
+    for i in known.values():  # items from before the rubric: rank them once from what was kept
+        if "track" not in i:
+            ranked = ranking.rank(i, today, profile)
+            ranked.pop("relevant", None)
+            i.update(ranked)
+    openings = [i for i in known.values() if not i.get("deadline") or i["deadline"] >= today_s]
+    openings.sort(key=lambda i: (i.get("deadline") or "9999", -i["score"]))
+    text = digest_text(today, new, health, people, len(openings))
+    payload = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "health": health,
+               "new_this_run": [i["id"] for i in new], "items": openings, "people": people, "watch_seen": watch_seen}
+    with open(state_path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, ensure_ascii=False, indent=1)
+    with open(os.path.join(out_dir, "digest.txt"), "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print(text)
+
+    broken = [k for k, v in health.items() if v["status"] in ("failed", "too_few")]
+    if send:
+        subject = f"Canopy digest {today_s}: {len(new)} new" + (f", {len(broken)} source(s) broken" if broken else "")
+        try:
+            mail.send_digest(user, password, subject, text)
+            print("digest email sent")
+        except Exception as exc:
+            print(f"digest email failed: {type(exc).__name__}", file=sys.stderr)
+            broken.append("digest_email")
+    return broken
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--send", action="store_true")
+    ap.add_argument("--watch", action="store_true")
+    args = ap.parse_args()
+    broken = run(args.out, args.send, args.watch)
+    if broken:
+        print("BROKEN SOURCES: " + ", ".join(broken), file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

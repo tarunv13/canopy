@@ -1,0 +1,181 @@
+"""Turn one listing page into plain records. No network here, so tests can feed in saved markup."""
+import re
+from datetime import date
+from urllib.parse import parse_qs, urljoin, urlparse
+
+from bs4 import BeautifulSoup
+
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+
+def clean(text):
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def parse_date(text, today=None):
+    """Read 2026-11-19, 8 Nov 2026, 17 Nov '26 or 08 Dec. A date with no year is the next such date."""
+    today = today or date.today()
+    text = clean(text)
+    m = re.search(r"\b(\d{4})-(\d{2})-(\d{2})", text)
+    if m:
+        return m.group(0)
+    m = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[a-z]*\.?(?:[^\w]{1,3}(\d{4}|\d{2}))?\b", text)
+    if not m or m.group(2).lower() not in MONTHS:
+        return None
+    day, month = int(m.group(1)), MONTHS[m.group(2).lower()]
+    try:
+        if m.group(3):
+            year = int(m.group(3))
+            return date(year + 2000 if year < 100 else year, month, day).isoformat()
+        found = date(today.year, month, day)
+        return (found if found >= today else date(today.year + 1, month, day)).isoformat()
+    except ValueError:
+        return None
+
+
+def record(title, url, employer="", location="", deadline=None, snippet="", body=""):
+    return {"title": clean(title), "url": url.strip(), "employer": clean(employer), "location": clean(location),
+            "deadline": deadline, "snippet": clean(snippet)[:280], "body": body}
+
+
+def _text(node):
+    return clean(node.get_text(" ")) if node else ""
+
+
+def varbi(html, base):
+    out = []
+    for tr in BeautifulSoup(html, "html.parser").select("tr"):
+        link = tr.select_one("td.pos-title a[href]")
+        if link:
+            out.append(record(_text(link), urljoin(base, link["href"]), _text(tr.select_one("td.pos-subcompany")),
+                              _text(tr.select_one("td.pos-town")), parse_date(_text(tr.select_one("td.pos-ends")))))
+    return out
+
+
+def delft(html, base):
+    out = []
+    for tr in BeautifulSoup(html, "html.parser").select("tr.data-row"):
+        link = tr.select_one("a.jobTitle-link[href]")
+        if link:
+            out.append(record(_text(link), urljoin(base, link["href"]), "TU Delft", "Delft, Netherlands",
+                              parse_date(_text(tr)),
+                              _text(tr.select_one(".jobFacility") or tr.select_one(".jobDepartment"))))
+    return out
+
+
+def academictransfer(html, base):
+    out = []
+    for art in BeautifulSoup(html, "html.parser").select("article"):
+        link, head = art.select_one('a[href*="/jobs/"]'), art.select_one("h3")
+        if not (link and head):
+            continue
+        parts = [clean(s) for s in art.stripped_strings]
+        deadline, place, employer = None, "", ""
+        if "Deadline" in parts and parts.index("Deadline") + 1 < len(parts):
+            deadline = parse_date(parts[parts.index("Deadline") + 1])
+        if "Published" in parts:
+            place, employer = (parts[parts.index("Published") + 2:] + ["", ""])[:2]
+        out.append(record(_text(head), urljoin(base, link["href"]), employer, place, deadline, _text(art.select_one("p"))))
+    return out
+
+
+def euraxess(html, base):
+    out = []
+    for art in BeautifulSoup(html, "html.parser").select("article"):
+        stamp = art.select_one(".id-Application-Deadline time[datetime]")
+        link = art.select_one('h3 a[href*="/jobs/"]') or art.select_one('a[href*="/jobs/"]:not([href*="search"])')
+        if not (stamp and link):
+            continue
+        out.append(record(_text(link), urljoin(base, link["href"]),
+                          _text(art.select_one(".ecl-content-block__primary-meta-item")),
+                          _text(art.select_one(".id-Work-Locations .ecl-text-standard")),
+                          stamp["datetime"][:10], _text(art.select_one(".ecl-content-block__description"))))
+    return out
+
+
+def jobsac(html, base, today=None):
+    out = []
+    for res in BeautifulSoup(html, "html.parser").select("div.j-search-result__result"):
+        link = res.select_one('.j-search-result__text a[href^="/job/"]')
+        if not link:
+            continue
+        place = next((_text(d)[9:].strip() for d in res.select(".j-search-result__text > div")
+                      if _text(d).startswith("Location:")), "")
+        out.append(record(_text(link), urljoin(base, link["href"]), _text(res.select_one(".j-search-result__employer")),
+                          place, parse_date(_text(res.select_one(".j-search-result__date--blue")), today),
+                          _text(res.select_one(".j-search-result__info"))))
+    return out
+
+
+def nature(html, base):
+    out = []
+    for li in BeautifulSoup(html, "html.parser").select("li.lister__item"):
+        link = li.select_one("h3.lister__header a[href]")
+        if link:
+            out.append(record(_text(link), urljoin(base, link["href"].strip()).split("?")[0],
+                              _text(li.select_one(".lister__meta-item--recruiter")),
+                              _text(li.select_one(".lister__meta-item--location")), None,
+                              _text(li.select_one(".lister__description"))))
+    return out
+
+
+def platsbanken(payload):
+    out = []
+    for hit in payload.get("hits", []):
+        body = (hit.get("description") or {}).get("text") or ""
+        place = (hit.get("workplace_address") or {}).get("municipality") or ""
+        out.append(record(hit.get("headline", ""), hit.get("webpage_url") or "",
+                          (hit.get("employer") or {}).get("name", ""), f"{place}, Sweden".strip(", "),
+                          (hit.get("application_deadline") or "")[:10] or None, body[:280], body))
+    return out
+
+
+def bluesky(payload, announces, max_age_days, today=None):
+    """Public posts that announce an opening. The post is only a pointer: the reader follows it to the advert."""
+    today = today or date.today()
+    out = []
+    for post in payload.get("posts", []):
+        text = (post.get("record") or {}).get("text") or ""
+        handle = (post.get("author") or {}).get("handle") or ""
+        rkey = (post.get("uri") or "").rsplit("/", 1)[-1]
+        posted = (post.get("indexedAt") or "")[:10]
+        if not (text and handle and rkey and posted) or not re.search(announces, text, re.I):
+            continue
+        if (today - date.fromisoformat(posted)).days > max_age_days:
+            continue
+        rec = record(clean(text)[:200], f"https://bsky.app/profile/{handle}/post/{rkey}", f"Bluesky post by {handle}",
+                     "", deadline_in_text(text, date.fromisoformat(posted)), text, text)
+        out.append(rec)
+    return out
+
+
+def alert_links(html, hosts):
+    """Pull job links out of one alert email. Only title and link are kept, never the mail text."""
+    out = []
+    for link in BeautifulSoup(html, "html.parser").select("a[href]"):
+        title, href = _text(link), link["href"]
+        if "google.com/url" in href:  # Google Alerts wraps each link in a redirect
+            query = parse_qs(urlparse(href).query)
+            href = (query.get("url") or query.get("q") or [href])[0]
+        if 15 <= len(title) <= 200 and any(h in href for h in hosts):
+            out.append(record(title, href))
+    return out
+
+
+PARSERS = {"varbi": varbi, "delft": delft, "academictransfer": academictransfer, "euraxess": euraxess,
+           "jobsac": jobsac, "nature": nature}
+
+
+def visible_text(html):
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup(["script", "style", "nav", "header", "footer", "noscript"]):
+        tag.decompose()
+    return clean(soup.get_text(" "))
+
+
+def deadline_in_text(text, today=None):
+    m = re.search(r"(?:application deadline|closing date|closes|deadline|last application date|apply by|"
+                  r"last date(?: for| of| to)?(?: application| applying| apply| submission)?s?)\W{0,4}(.{0,40})",
+                  text, re.I)
+    return parse_date(m.group(1), today) if m else None

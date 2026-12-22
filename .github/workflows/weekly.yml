@@ -1,0 +1,69 @@
+name: weekly
+# Read the boards and your newsletters, sift against profile.json, save the feed to the data branch,
+# email the digest. The run goes red when a source breaks, after the feed is saved.
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Email the digest"
+        type: boolean
+        default: false
+      watch:
+        description: "Run the monthly publication watch now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: canopy-weekly
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: test the parsers
+        run: python -m pytest tests -q
+      - name: fetch the data branch
+        run: |
+          git fetch --depth 1 origin data:refs/remotes/origin/data
+          git worktree add feed origin/data
+          mkdir -p feed/data
+      - name: run Canopy
+        id: canopy
+        continue-on-error: true
+        env:
+          CANOPY_EMAIL_USER: ${{ secrets.CANOPY_EMAIL_USER }}
+          CANOPY_EMAIL_APP_PASSWORD: ${{ secrets.CANOPY_EMAIL_APP_PASSWORD }}
+        run: |
+          args="--out feed/data"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.send_email }}" = "true" ]; then
+            if [ -n "$CANOPY_EMAIL_USER" ]; then args="$args --send"; fi
+          fi
+          if [ "${{ inputs.watch }}" = "true" ]; then args="$args --watch"; fi
+          python -m canopy.run $args
+      - name: save the feed
+        working-directory: feed
+        run: |
+          git config user.name "canopy"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/opportunities.json data/digest.txt
+          git diff --cached --quiet || git commit -m "feed: $(date -u +%F)"
+          git push origin HEAD:data
+      - name: show the digest
+        if: always()
+        run: cat feed/data/digest.txt
+      - name: go red if a source is broken
+        if: steps.canopy.outcome != 'success'
+        run: |
+          echo "::error::One or more sources are broken. See the top of data/digest.txt on the data branch."
+          exit 1

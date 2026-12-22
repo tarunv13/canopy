@@ -1,0 +1,338 @@
+{
+ "generated_at": "2026-12-22T04:00:00+00:00",
+ "items": [
+  {
+   "title": "Programme Officer, Wildlife Trade",
+   "employer": "TRAFFIC",
+   "location": "New Delhi, India",
+   "deadline": "2027-01-20",
+   "url": "https://example.org/jobs/traffic-po",
+   "snippet": "Full-time. Salary INR 1,50,000 per month. Wildlife trade monitoring, enforcement support and demand reduction.",
+   "newsletter": "YETI (India wildlife list)",
+   "key": "traffic_programme-officer-wildlife-trade",
+   "track": "job",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "PASS",
+     "note": "In India"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 150,000 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 85,
+    "career": 86,
+    "security": 95
+   },
+   "score": 78,
+   "rating": "COMPETITIVE",
+   "strengths": [
+    "Employer on your list: TRAFFIC",
+    "Matches your wildlife trade and crime work",
+    "Skills named: monitoring"
+   ],
+   "gaps": [],
+   "why": "Job 78/100. Strengths: Employer on your list: TRAFFIC; Matches your wildlife trade and crime work; Skills named: monitoring; Pay about Rs 150,000 a month.",
+   "blockers": [],
+   "id": "demo0",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "title": "Monitoring, Evaluation and Learning Manager",
+   "employer": "Example Conservation Trust",
+   "location": "Remote (worldwide)",
+   "deadline": "2027-02-01",
+   "url": "https://example.org/jobs/mel",
+   "snippet": "Full-time, permanent. Salary €60k - 70k / year. Impact evaluation, surveys, mixed methods.",
+   "newsletter": "Remote Jobs in Sustainability",
+   "key": "example-conservation-trust_monitoring-evaluation-and-learning-manager",
+   "track": "job",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "PASS",
+     "note": "Remote role"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 560,000 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 83,
+    "experience": 85,
+    "career": 95,
+    "security": 100
+   },
+   "score": 91,
+   "rating": "COMPETITIVE",
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation, survey, mixed method, monitoring",
+    "Pay about Rs 560,000 a month"
+   ],
+   "gaps": [],
+   "why": "Job 91/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, survey, mixed method, monitoring; Pay about Rs 560,000 a month.",
+   "blockers": [],
+   "id": "demo1",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "title": "Fully funded PhD studentship: people, rivers and the values of a wild plant",
+   "employer": "Example University",
+   "location": "Christchurch, New Zealand",
+   "deadline": "2027-01-31",
+   "url": "https://example.org/phd/river",
+   "snippet": "Fully funded including tuition fees. Environmental social science, biodiversity conservation, Indigenous food systems.",
+   "key": "example-university_fully-funded-phd-studentship-people-rivers-and-the--547e70b7",
+   "track": "phd",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "funding",
+     "verdict": "UNVERIFIED",
+     "note": "International fees and stipend not confirmed in the post"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "research": 61,
+    "supervisor": 40,
+    "funding": 60,
+    "eligibility": 65,
+    "career": 52
+   },
+   "score": 56,
+   "rating": "STRETCH",
+   "strengths": [
+    "Topic: conservation, biodiversity"
+   ],
+   "gaps": [
+    "International fees and stipend not confirmed in the post"
+   ],
+   "why": "PhD 56/100. Strengths: Topic: conservation, biodiversity. Check: International fees and stipend not confirmed in the post.",
+   "blockers": [],
+   "id": "demo2",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "title": "Project Fellows, Biodiversity Assessment Project",
+   "employer": "Example Centre for Nature",
+   "location": "Coimbatore, India",
+   "deadline": "2027-01-10",
+   "url": "https://example.org/jobs/fellows",
+   "snippet": "Species assessment and field ecology. Graduate or postgraduate in wildlife biology.",
+   "key": "example-centre-for-nature_project-fellows-biodiversity-assessment-project",
+   "track": "job",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "PASS",
+     "note": "In India"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 80,
+    "career": 83,
+    "security": 45
+   },
+   "score": 64,
+   "rating": "COMPETITIVE",
+   "strengths": [
+    "Matches your wildlife and protected areas work",
+    "Skills named: field"
+   ],
+   "gaps": [
+    "Contract length not stated",
+    "Pay not stated; ask before applying"
+   ],
+   "why": "Job 64/100. Strengths: Matches your wildlife and protected areas work; Skills named: field. Check: Contract length not stated; Pay not stated; ask before applying.",
+   "blockers": [],
+   "id": "demo3",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "title": "Conservation Technology Officer",
+   "employer": "Example Rivers Africa",
+   "location": "Tanzania",
+   "url": "https://example.org/jobs/ct-officer",
+   "snippet": "Camera traps, GIS and data management for a protected area.",
+   "newsletter": "WILDLABS digest",
+   "key": "example-rivers-africa_conservation-technology-officer",
+   "track": "job",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Tanzania: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 70,
+    "career": 59,
+    "security": 45
+   },
+   "score": 55,
+   "rating": "STRETCH",
+   "strengths": [
+    "Matches your wildlife and protected areas work",
+    "Skills named: gis"
+   ],
+   "gaps": [
+    "Contract length not stated",
+    "Tanzania: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "why": "Job 55/100. Strengths: Matches your wildlife and protected areas work; Skills named: gis. Check: Contract length not stated; Tanzania: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "id": "demo4",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "title": "Communications Associate, Carbon Markets",
+   "employer": "Example Integrity Initiative",
+   "location": "Remote (+/- 2h GMT)",
+   "deadline": "2027-01-15",
+   "url": "https://example.org/jobs/comms",
+   "snippet": "Salary £40,000 / year. Communications, content and media for climate policy.",
+   "key": "example-integrity-initiative_communications-associate-carbon-markets",
+   "track": "job",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "PASS",
+     "note": "Remote role"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 373,333 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 60,
+    "career": 47,
+    "security": 85
+   },
+   "score": 57,
+   "rating": "STRETCH",
+   "strengths": [
+    "Matches your climate, environment and policy work",
+    "Pay about Rs 373,333 a month"
+   ],
+   "gaps": [],
+   "why": "Job 57/100. Strengths: Matches your climate, environment and policy work; Pay about Rs 373,333 a month.",
+   "blockers": [],
+   "id": "demo5",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "title": "Postdoctoral Research Scientist, Wetland Carbon",
+   "employer": "Example University",
+   "location": "Missouri, USA",
+   "deadline": "2027-02-02",
+   "url": "https://example.org/jobs/postdoc",
+   "snippet": "PhD required.",
+   "key": "example-university_postdoctoral-research-scientist-wetland-carbon",
+   "track": "job",
+   "provisional": true,
+   "gates": [
+    {
+     "gate": "degree",
+     "verdict": "FAIL",
+     "note": "Needs a completed PhD"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Missouri, USA: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 80,
+    "career": 47,
+    "security": 45
+   },
+   "score": 0,
+   "rating": "LOW",
+   "strengths": [
+    "Matches your wildlife and protected areas work"
+   ],
+   "gaps": [
+    "Contract length not stated",
+    "Missouri, USA: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "why": "Not scored: Needs a completed PhD.",
+   "blockers": [
+    "Needs a completed PhD"
+   ],
+   "id": "demo6",
+   "first_seen": "2026-12-21"
+  }
+ ]
+}

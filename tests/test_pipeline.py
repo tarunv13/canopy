@@ -1,0 +1,135 @@
+from datetime import date
+
+from canopy import parsers, scoring, watch
+from canopy.run import digest_text, health_entry
+
+TODAY = date(2026, 11, 4)
+
+
+def test_dates():
+    assert parsers.parse_date("8 Nov 2026") == "2026-11-08"
+    assert parsers.parse_date("17 Nov ’26") == "2026-11-17"
+    assert parsers.parse_date("08 Dec", TODAY) == "2026-12-08"
+    assert parsers.parse_date("08 Jan", TODAY) == "2027-01-08"
+    assert parsers.parse_date("no date") is None
+
+
+def test_varbi():
+    html = ('<table><tr><td class="pos-title"><a href="https://uef.varbi.com/en/what:job/jobID:1/">Doctoral Researcher</a></td>'
+            '<td class="pos-town">Joensuu</td><td class="pos-subcompany">Geography</td><td class="pos-ends"><a>2026-11-10</a></td></tr></table>')
+    row = parsers.varbi(html, "https://uef.varbi.com/en/")[0]
+    assert (row["title"], row["location"], row["deadline"]) == ("Doctoral Researcher", "Joensuu", "2026-11-10")
+
+
+def test_jobsac():
+    html = ('<div class="j-search-result__result"><div class="j-search-result__text"><a href="/job/D1/phd">PhD Studentship: wild</a>'
+            '<div class="j-search-result__employer"><b>University of Exeter</b></div><div>Location: Exeter </div></div>'
+            '<span class="j-search-result__date--blue">08 Dec</span></div>')
+    row = parsers.jobsac(html, "https://www.jobs.ac.uk/search/", TODAY)[0]
+    assert row["url"] == "https://www.jobs.ac.uk/job/D1/phd"
+    assert (row["employer"], row["location"], row["deadline"]) == ("University of Exeter", "Exeter", "2026-12-08")
+
+
+def test_nature_strips_tracking():
+    html = ('<ul><li class="lister__item"><h3 class="lister__header"><a href=" /naturecareers/job/1/x/?LinkSource=P "><span>PhD x</span></a></h3>'
+            '<span class="lister__meta-item--recruiter">Lab</span></li></ul>')
+    row = parsers.nature(html, "https://www.nature.com/naturecareers/jobs/")[0]
+    assert row["url"] == "https://www.nature.com/naturecareers/job/1/x/"
+    assert row["employer"] == "Lab"
+
+
+def test_platsbanken():
+    row = parsers.platsbanken({"hits": [{"headline": "PhD student", "webpage_url": "https://a.se/1",
+                                         "employer": {"name": "SLU"}, "application_deadline": "2026-11-27T23:59:59",
+                                         "description": {"text": "Conservation."}}]})[0]
+    assert (row["employer"], row["deadline"], row["body"]) == ("SLU", "2026-11-27", "Conservation.")
+
+
+def test_alert_links_keep_only_allowed_hosts():
+    html = ('<a href="https://findaphd.com/x">PhD in Wildlife Conservation</a>'
+            '<a href="https://other.com/y">PhD in Something Else</a>')
+    assert [r["title"] for r in parsers.alert_links(html, ["findaphd.com"])] == ["PhD in Wildlife Conservation"]
+
+
+def test_alert_links_unwrap_google_redirects():
+    html = '<a href="https://www.google.com/url?rct=j&url=https://www.findaphd.com/phds/project/x/">PhD in Wildlife Conservation</a>'
+    assert parsers.alert_links(html, ["findaphd.com"])[0]["url"] == "https://www.findaphd.com/phds/project/x/"
+
+
+def _post(text, posted="2026-11-02T10:00:00Z"):
+    return {"record": {"text": text}, "author": {"handle": "lab.bsky.social"},
+            "uri": "at://did:plc:a/app.bsky.feed.post/abc", "indexedAt": posted}
+
+
+def test_bluesky_keeps_recent_announcements_only():
+    posts = {"posts": [_post("Fully funded PhD position in wildlife conservation. Deadline: 8 Dec 2026"),
+                       _post("I defended my PhD on wildlife today!"),
+                       _post("PhD position in wildlife", "2026-01-01T10:00:00Z")]}
+    rows = parsers.bluesky(posts, "position|funded", 30, TODAY)
+    assert len(rows) == 1
+    assert rows[0]["url"] == "https://bsky.app/profile/lab.bsky.social/post/abc"
+    assert rows[0]["deadline"] == "2026-12-08"
+
+
+def test_bluesky_reads_a_yearless_deadline_from_the_post_date():
+    posts = {"posts": [_post("PhD position in wildlife. Deadline: 29 Oct", "2026-10-12T10:00:00Z")]}
+    assert parsers.bluesky(posts, "position", 30, TODAY)[0]["deadline"] == "2026-10-29"
+
+
+def test_doctoral_filter():
+    assert scoring.is_doctoral("PhD student in Landscape Governance")
+    assert not scoring.is_doctoral("Postdoctoral researcher in conservation")
+    assert not scoring.is_doctoral("Lecturer in Conservation (PhD required)")
+    assert not scoring.is_doctoral("Communications Manager, Centre for Doctoral Training")
+
+
+def test_fit_and_off_field():
+    good = scoring.score({"title": "PhD on wildlife conservation behaviour change", "body": ""})
+    assert good["keep"] and good["rating"] == "COMPETITIVE"
+    off = scoring.score({"title": "PhD in protein chemistry", "body": "biodiversity conservation wildlife"})
+    assert not off["keep"]
+
+
+def test_media_does_not_match_mediation():
+    assert not scoring.score({"title": "PhD on mediation", "body": ""})["keep"]
+
+
+def test_blockers():
+    assert scoring.find_blockers("Applicants need fluency in Swedish.")
+    assert not scoring.find_blockers("Knowledge of Swedish is an advantage.")
+    assert not scoring.find_blockers("Desirable qualifications: Good communication skills in Swedish, written and spoken")
+    assert scoring.find_blockers("Strong writing skills, with fluency in both Dutch and English.")
+    assert scoring.find_blockers("Funding is for UK students only.")
+    low = scoring.score({"title": "PhD on wildlife conservation", "body": "Must have fluency in German."})
+    assert low["rating"] == "LOW"
+
+
+def test_ecology_alone_is_not_competitive():
+    assert scoring.score({"title": "PhD on biodiversity forecasts", "body": "conservation wildlife"})["rating"] == "STRETCH"
+
+
+def test_never_strong():
+    res = scoring.score({"title": "PhD conservation wildlife biodiversity", "body": "conservation marketing"})
+    assert res["rating"] != "STRONG" and res["provisional"]
+
+
+def test_health_flags_silent_failures():
+    cfg = {"min_items": 5}
+    assert health_entry("x", cfg, 0, ["403"], 1, 0, {})["status"] == "failed"
+    assert health_entry("x", cfg, 2, [], 1, 2, {})["status"] == "too_few"
+    assert health_entry("x", cfg, 9, [], 1, 9, {"x": {"consecutive_failures": 2}})["consecutive_failures"] == 0
+    assert health_entry("x", cfg, 1, [], 1, 1, {"x": {"consecutive_failures": 2}})["consecutive_failures"] == 3
+
+
+def test_digest_leads_with_broken_sources():
+    text = digest_text(TODAY, [], {"a": {"status": "failed", "items": 0, "errors": ["403"], "consecutive_failures": 2}}, [], 0)
+    assert text.index("SOURCES NOT WORKING") < text.index("No new post")
+
+
+def test_watch_ranks_last_authors_only():
+    works = {"t": [{"publication_year": 2026, "display_name": "P", "authorships": [
+        {"author_position": "last", "author": {"display_name": "A"},
+         "institutions": [{"country_code": "CH", "display_name": "ETH"}]},
+        {"author_position": "first", "author": {"display_name": "B"},
+         "institutions": [{"country_code": "CH", "display_name": "ETH"}]}]}]}
+    assert [p["name"] for p in watch.rank(works, "CH")] == ["A"]
