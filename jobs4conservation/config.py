@@ -1,6 +1,6 @@
 """Everything a person would want to change lives here: sources, topics, blockers."""
 
-UA = "canopy-radar/1.0 (+https://github.com/canopy-radar)"
+UA = "jobs4conservation/1.0 (+https://github.com/tarunv13/jobs4conservation)"
 
 AT = "https://www.academictransfer.com/en/jobs/?q={q}"
 # The site ignores ?keywords=; only this filter form changes the results (checked 4 Nov 2026).

@@ -1,6 +1,6 @@
 from datetime import date
 
-from canopy import ranking
+from jobs4conservation import ranking
 
 TODAY = date(2026, 12, 22)
 P = ranking.load_profile()

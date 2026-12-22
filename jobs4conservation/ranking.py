@@ -90,8 +90,8 @@ def monthly_inr(text, profile):
 
 
 def load_profile(path=None):
-    """Your profile: CANOPY_PROFILE, else profile.json in the working folder, else the bundled example."""
-    path = path or os.environ.get("CANOPY_PROFILE") or next(
+    """Your profile: J4C_PROFILE, else profile.json in the working folder, else the bundled example."""
+    path = path or os.environ.get("J4C_PROFILE") or next(
         (p for p in ("profile.json", os.path.join(HERE, "profile.example.json")) if os.path.exists(p)), None)
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)

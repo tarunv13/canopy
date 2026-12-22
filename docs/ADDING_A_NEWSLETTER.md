@@ -1,11 +1,11 @@
 # Adding a newsletter
 
-Canopy reads a newsletter in three steps: find the mail by sender, check the subject, hand the plain-text
+Jobs4Conservation reads a newsletter in three steps: find the mail by sender, check the subject, hand the plain-text
 body to a parser.
 
-## 1. If its layout is one Canopy already knows
+## 1. If its layout is one Jobs4Conservation already knows
 
-Add one entry to `NEWSLETTERS` in `canopy/config.py`:
+Add one entry to `NEWSLETTERS` in `jobs4conservation/config.py`:
 
 ```python
 {"name": "My list", "from": "lists.example.org", "subject": "[mylist]", "parser": "listserv_post",
@@ -20,7 +20,7 @@ Add one entry to `NEWSLETTERS` in `canopy/config.py`:
 
 ## 2. If its layout is new
 
-Write a function in `canopy/newsletters.py` that takes `(text, subject="")` and returns a list of
+Write a function in `jobs4conservation/newsletters.py` that takes `(text, subject="")` and returns a list of
 `record(title, url, employer=..., location=..., deadline=..., snippet=..., body=...)`. Pass any free text
 through `scrub()`, which removes e-mail addresses and phone numbers. Register it in `PARSERS`.
 

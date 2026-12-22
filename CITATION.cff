@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Jobs4Conservation in research or teaching, please cite it as below."
+title: "Jobs4Conservation: a job and PhD radar for wildlife, conservation and environment careers"
+type: software
+authors:
+  - family-names: Verma
+    given-names: Tarun Kumar
+repository-code: "https://github.com/tarunv13/jobs4conservation"
+url: "https://tarunv13.github.io/jobs4conservation/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-22"
+keywords:
+  - conservation
+  - wildlife
+  - environment
+  - job search
+  - PhD positions
+  - newsletters

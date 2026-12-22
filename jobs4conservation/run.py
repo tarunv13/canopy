@@ -1,4 +1,4 @@
-"""Canopy weekly run: read sources, sift, keep new posts, write the feed and digest. Exit 1 if any source is broken."""
+"""Jobs4Conservation weekly run: read sources, sift, keep new posts, write the feed and digest. Exit 1 if any source is broken."""
 import argparse
 import hashlib
 import json
@@ -150,7 +150,7 @@ def run(out_dir, send=False, force_watch=False, today=None):
             r["source"] = name
         candidates += valid
 
-    user, password = os.environ.get("CANOPY_EMAIL_USER"), os.environ.get("CANOPY_EMAIL_APP_PASSWORD")
+    user, password = os.environ.get("J4C_EMAIL_USER"), os.environ.get("J4C_EMAIL_APP_PASSWORD")
     mail_row = {"status": "failed", "items": 0, "raw_items": 0, "requests": 1, "errors": [],
                 "consecutive_failures": previous.get("email_alerts", {}).get("consecutive_failures", 0) + 1}
     if user and password:
@@ -228,7 +228,7 @@ def run(out_dir, send=False, force_watch=False, today=None):
 
     broken = [k for k, v in health.items() if v["status"] in ("failed", "too_few")]
     if send:
-        subject = f"Canopy digest {today_s}: {len(new)} new" + (f", {len(broken)} source(s) broken" if broken else "")
+        subject = f"Jobs4Conservation digest {today_s}: {len(new)} new" + (f", {len(broken)} source(s) broken" if broken else "")
         try:
             mail.send_digest(user, password, subject, text)
             print("digest email sent")

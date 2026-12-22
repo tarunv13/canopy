@@ -1,7 +1,7 @@
 from datetime import date
 
-from canopy import parsers, scoring, watch
-from canopy.run import digest_text, health_entry
+from jobs4conservation import parsers, scoring, watch
+from jobs4conservation.run import digest_text, health_entry
 
 TODAY = date(2026, 11, 4)
 

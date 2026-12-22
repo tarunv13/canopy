@@ -1,0 +1,23 @@
+# Jobs4Conservation
+
+> Free, open-source weekly job and PhD radar for wildlife, conservation and environment careers. It reads public job boards and the conservation newsletters in a user's own inbox, removes posts the user cannot take (work rights, pay floor, funding for international students, language, deadline), and ranks the rest against the user's profile. Runs on GitHub Actions; MIT licence.
+
+Jobs4Conservation does not host jobs and does not apply for jobs. It is a personal filter that sits on top of many sources at once. Machine ratings are capped at COMPETITIVE; a person, or Claude reading the full posting, decides STRONG.
+
+## Use it
+
+- [Landing page](https://tarunv13.github.io/jobs4conservation/): what it does, FAQ
+- [Live demo dashboard](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json): made-up posts
+- [README and quick start](https://github.com/tarunv13/jobs4conservation#readme)
+- [Example profile](https://github.com/tarunv13/jobs4conservation/blob/main/jobs4conservation/profile.example.json): gates, weights, lines of work, target employers
+
+## Sources it reads
+
+- Boards: jobs.ac.uk, EURAXESS, AcademicTransfer, Nature Careers, TU Delft, Varbi boards, Platsbanken (JobTech API), Bluesky posts announcing openings
+- Newsletters: YETI mailing list (India), ECOLOG-L daily digest, Remote Jobs in Sustainability (beehiiv), WILDLABS digest, employer job agents (SuccessFactors, Workday, iCIMS), alerts from FindAPhD, jobs.ac.uk, EURAXESS, LinkedIn, Google
+
+## Method
+
+- [How a post is judged](https://github.com/tarunv13/jobs4conservation#how-a-post-is-judged): gates first, then a rubric. Jobs: skills 25, experience 25, career fit 25, security and pay 25. PhDs: research fit 30, supervisor 20, funding 20, eligibility 15, career 15.
+- [Adding a newsletter](https://github.com/tarunv13/jobs4conservation/blob/main/docs/ADDING_A_NEWSLETTER.md)
+- [Security](https://github.com/tarunv13/jobs4conservation/blob/main/SECURITY.md): read-only mail access, contact details removed, pinned actions

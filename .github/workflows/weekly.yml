@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: canopy-weekly
+  group: j4c-weekly
   cancel-in-progress: false
 
 jobs:
@@ -38,23 +38,23 @@ jobs:
           git fetch --depth 1 origin data:refs/remotes/origin/data
           git worktree add feed origin/data
           mkdir -p feed/data
-      - name: run Canopy
-        id: canopy
+      - name: run Jobs4Conservation
+        id: j4c
         continue-on-error: true
         env:
-          CANOPY_EMAIL_USER: ${{ secrets.CANOPY_EMAIL_USER }}
-          CANOPY_EMAIL_APP_PASSWORD: ${{ secrets.CANOPY_EMAIL_APP_PASSWORD }}
+          J4C_EMAIL_USER: ${{ secrets.J4C_EMAIL_USER }}
+          J4C_EMAIL_APP_PASSWORD: ${{ secrets.J4C_EMAIL_APP_PASSWORD }}
         run: |
           args="--out feed/data"
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.send_email }}" = "true" ]; then
-            if [ -n "$CANOPY_EMAIL_USER" ]; then args="$args --send"; fi
+            if [ -n "$J4C_EMAIL_USER" ]; then args="$args --send"; fi
           fi
           if [ "${{ inputs.watch }}" = "true" ]; then args="$args --watch"; fi
-          python -m canopy.run $args
+          python -m jobs4conservation.run $args
       - name: save the feed
         working-directory: feed
         run: |
-          git config user.name "canopy"
+          git config user.name "jobs4conservation"
           git config user.email "actions@users.noreply.github.com"
           git add data/opportunities.json data/digest.txt
           git diff --cached --quiet || git commit -m "feed: $(date -u +%F)"
@@ -63,7 +63,7 @@ jobs:
         if: always()
         run: cat feed/data/digest.txt
       - name: go red if a source is broken
-        if: steps.canopy.outcome != 'success'
+        if: steps.j4c.outcome != 'success'
         run: |
           echo "::error::One or more sources are broken. See the top of data/digest.txt on the data branch."
           exit 1

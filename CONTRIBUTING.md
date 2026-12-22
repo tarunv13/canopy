@@ -1,17 +1,17 @@
-# Contributing to Canopy
+# Contributing to Jobs4Conservation
 
 Thank you for helping people find work that looks after the living world.
 
 ## Good first contributions
 
-- **A newsletter you read.** Add it to `NEWSLETTERS` in `canopy/config.py`; if its layout is new, add a
-  parser to `canopy/newsletters.py`. Guide: [docs/ADDING_A_NEWSLETTER.md](docs/ADDING_A_NEWSLETTER.md).
-- **A job board.** Add it to `SOURCES` in `canopy/config.py` with a parser in `canopy/parsers.py`. Public
+- **A newsletter you read.** Add it to `NEWSLETTERS` in `jobs4conservation/config.py`; if its layout is new, add a
+  parser to `jobs4conservation/newsletters.py`. Guide: [docs/ADDING_A_NEWSLETTER.md](docs/ADDING_A_NEWSLETTER.md).
+- **A job board.** Add it to `SOURCES` in `jobs4conservation/config.py` with a parser in `jobs4conservation/parsers.py`. Public
   pages and public APIs only.
 - **Vocabulary for your field.** Marine, forestry, climate finance, wildlife health: add a line of work to
-  `canopy/profile.example.json` with the words its job titles really use.
+  `jobs4conservation/profile.example.json` with the words its job titles really use.
 - **A home-country setting.** The work-rights gate knows Indian cities; make the home country a profile
-  setting so Canopy works anywhere out of the box.
+  setting so Jobs4Conservation works anywhere out of the box.
 
 ## Rules every change keeps
 

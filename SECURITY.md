@@ -6,11 +6,11 @@ Please report a security problem privately through **Security, Report a vulnerab
 repository (GitHub private vulnerability reporting), not in a public issue. You should hear back
 within a week.
 
-## What Canopy does to stay safe
+## What Jobs4Conservation does to stay safe
 
 - **Secrets stay in GitHub secrets.** The inbox address and app password are read from
-  `CANOPY_EMAIL_USER` and `CANOPY_EMAIL_APP_PASSWORD` and never written to the feed or the logs.
-  Use an app password, never your main password, and revoke it if you stop using Canopy.
+  `J4C_EMAIL_USER` and `J4C_EMAIL_APP_PASSWORD` and never written to the feed or the logs.
+  Use an app password, never your main password, and revoke it if you stop using Jobs4Conservation.
 - **Read-only mail access.** The inbox is opened read-only and searched sender by sender; no other mail
   is fetched.
 - **Posts are untrusted data.** The dashboard renders every post with `textContent`, opens only

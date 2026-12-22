@@ -1,7 +1,7 @@
 """Newsletter parsers, fed with made-up issues in the same layout as the real ones."""
 from email.message import EmailMessage
 
-from canopy import mail, newsletters, ranking
+from jobs4conservation import mail, newsletters, ranking
 
 BEEHIIV = """# 12 Remote Jobs in Sustainability
 

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs4Conservation: wildlife, conservation and environment jobs and PhDs</title>
+<style>
+  :root {
+    --bg: #f6f5ef; --card: #ffffff; --ink: #1d2a22; --muted: #5d6b61; --line: #dfe3da;
+    --leaf: #2f6b45; --leaf-soft: #e3efe6; --amber: #9a6a00; --amber-soft: #fbf0d6;
+    --red: #9b2c2c; --red-soft: #f8e1e1; --grey-soft: #eceee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121714; --card: #1a211c; --ink: #e6ece7; --muted: #9aa89e; --line: #2c3730;
+      --leaf: #7cc596; --leaf-soft: #1f3327; --amber: #e2b453; --amber-soft: #352b14;
+      --red: #ef8f8f; --red-soft: #3a1f1f; --grey-soft: #252d27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 28px 20px 8px; max-width: 980px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  h1 span { color: var(--leaf); }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .controls { max-width: 980px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px;
+              align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--ink); padding: 6px 14px; cursor: pointer;
+                font: inherit; }
+  .seg button[aria-pressed="true"] { background: var(--leaf); color: var(--card); }
+  input[type=search], select { font: inherit; color: var(--ink); background: var(--card);
+         border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+  input[type=search] { flex: 1 1 220px; }
+  label.chk { color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+  main { max-width: 980px; margin: 0 auto; padding: 12px 20px 60px; }
+  .stats { color: var(--muted); margin: 6px 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+          margin: 0 0 12px; transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+  .top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .chip { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .COMPETITIVE, .STRONG { background: var(--leaf-soft); color: var(--leaf); }
+  .STRETCH { background: var(--amber-soft); color: var(--amber); }
+  .LOW { background: var(--grey-soft); color: var(--muted); }
+  .track { background: var(--grey-soft); color: var(--ink); }
+  .score { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .title { font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .title:hover { text-decoration: underline; }
+  .meta { color: var(--muted); margin: 4px 0 8px; }
+  .why { margin: 0 0 10px; }
+  .gates { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gate { font-size: 12px; padding: 2px 8px; border-radius: 6px; cursor: help; }
+  .PASS { background: var(--leaf-soft); color: var(--leaf); }
+  .FLAG { background: var(--amber-soft); color: var(--amber); }
+  .UNVERIFIED { background: var(--grey-soft); color: var(--muted); }
+  .FAIL { background: var(--red-soft); color: var(--red); }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  footer { color: var(--muted); font-size: 13px; max-width: 980px; margin: 0 auto; padding: 0 20px 40px; }
+  a { color: var(--leaf); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Jobs4</span>Conservation</h1>
+  <p class="sub">Wildlife, conservation and environment jobs and PhDs, checked against your profile.
+    Machine ratings are a first sift: open a post before you trust one.</p>
+</header>
+<div class="bar"><div class="controls">
+  <div class="seg" role="group" aria-label="Track">
+    <button data-track="all" aria-pressed="true">All</button>
+    <button data-track="job" aria-pressed="false">Jobs</button>
+    <button data-track="phd" aria-pressed="false">PhDs</button>
+  </div>
+  <input type="search" id="q" placeholder="Search title, employer, place, why" aria-label="Search">
+  <select id="sort" aria-label="Sort">
+    <option value="score">Best score first</option>
+    <option value="deadline">Closing soonest</option>
+    <option value="new">Newest first</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="low"> show LOW</label>
+</div></div>
+<main>
+  <p class="stats" id="stats">Loading the feed...</p>
+  <div id="list"></div>
+</main>
+<footer><a href="../">About Jobs4Conservation</a> · <a href="https://github.com/tarunv13/jobs4conservation">Source on GitHub</a>. Feed: <span id="src"></span></footer>
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  function feedUrl() {
+    if (params.get("feed")) return params.get("feed");
+    if (/\.github\.io$/.test(location.hostname)) {
+      var owner = location.hostname.split(".")[0];
+      var repo = location.pathname.split("/").filter(Boolean)[0] || (owner + ".github.io");
+      return "https://raw.githubusercontent.com/" + owner + "/" + repo + "/data/data/opportunities.json";
+    }
+    return "../../out/opportunities.json";
+  }
+  var state = { track: "all", q: "", sort: "score", low: false, items: [] };
+  var list = document.getElementById("list"), stats = document.getElementById("stats");
+  var RANK = { STRONG: 0, COMPETITIVE: 1, STRETCH: 2, LOW: 3 };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;  // posts are untrusted: never innerHTML
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+
+  function card(it) {
+    var c = el("article", "card");
+    var top = el("div", "top");
+    top.appendChild(el("span", "chip " + (it.rating || "LOW"), it.rating || "LOW"));
+    top.appendChild(el("span", "chip track", it.track === "phd" ? "PhD" : it.track === "job" ? "Job" : "Other"));
+    if (it.newsletter) top.appendChild(el("span", "chip track", it.newsletter));
+    top.appendChild(el("span", "score", (it.score != null ? it.score : "?") + "/100"));
+    c.appendChild(top);
+    var href = safeUrl(it.url);
+    var t = el(href ? "a" : "span", "title", it.title || "Untitled");
+    if (href) { t.href = href; t.target = "_blank"; t.rel = "noopener noreferrer"; }
+    c.appendChild(t);
+    c.appendChild(el("div", "meta", [it.employer || "Employer not given", it.location || "place not given",
+      it.deadline ? "closes " + it.deadline : "deadline not found"].join("  ·  ")));
+    if (it.why) c.appendChild(el("p", "why", it.why));
+    var g = el("div", "gates");
+    (it.gates || []).forEach(function (x) {
+      var p = el("span", "gate " + x.verdict, x.gate + ": " + x.verdict);
+      p.title = x.note || "";
+      g.appendChild(p);
+    });
+    c.appendChild(g);
+    return c;
+  }
+
+  function render() {
+    var q = state.q.toLowerCase();
+    var rows = state.items.filter(function (it) {
+      if (state.track !== "all" && it.track !== state.track) return false;
+      if (!state.low && it.rating === "LOW") return false;
+      if (!q) return true;
+      return [it.title, it.employer, it.location, it.why].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    rows.sort(function (a, b) {
+      if (state.sort === "deadline") return (a.deadline || "9999").localeCompare(b.deadline || "9999");
+      if (state.sort === "new") return (b.first_seen || "").localeCompare(a.first_seen || "");
+      return (RANK[a.rating] - RANK[b.rating]) || ((b.score || 0) - (a.score || 0));
+    });
+    list.replaceChildren.apply(list, rows.map(card));
+    if (!rows.length) list.appendChild(el("p", "empty", "Nothing matches. Try All, clear the search, or show LOW."));
+    var jobs = state.items.filter(function (i) { return i.track === "job"; }).length;
+    stats.textContent = rows.length + " shown of " + state.items.length + " open posts (" + jobs + " jobs, " +
+      (state.items.length - jobs) + " PhDs and others).";
+  }
+
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.track = b.dataset.track;
+      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      render();
+    });
+  });
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+  document.getElementById("low").addEventListener("change", function (e) { state.low = e.target.checked; render(); });
+
+  var url = feedUrl();
+  document.getElementById("src").textContent = url;
+  fetch(url).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (data) {
+    state.items = data.items || [];
+    render();
+  }).catch(function () {
+    stats.textContent = "Could not load the feed from " + url +
+      ". Run the weekly workflow once, or open this page with ?feed=path/to/opportunities.json.";
+  });
+})();
+</script>
+</body>
+</html>
