@@ -1,7 +1,7 @@
 # Why Jobs4Conservation exists
 
 Jobs4Conservation is an AI for social good initiative: a free, open-source weekly radar that brings wildlife,
-conservation and environment jobs and PhDs from many boards and newsletters into one ranked list. It is part of a
+conservation and environment jobs and PhDs from many boards and newsletters into one list. It is part of a
 wider effort to build a community network that links conservation work to the people who can do it.
 
 ## What is the vision of Jobs4Conservation?
@@ -33,18 +33,18 @@ or pay that works at home.
 
 Jobs4Conservation works on linkage. Every week it reads the public boards and the newsletters you already receive,
 and puts them in one list. It checks the deal-breakers first; when a post says nothing about visas or funding, it
-records "not stated" rather than a yes. It then scores the rest out of 100 against your own profile, so the few
-posts worth an evening's work reach the top. Three choices shape it:
+records "not stated" rather than a yes. What is left, the posts in your fields that you can take, comes to you
+once a week, closing soonest first. Three choices shape it:
 
 1. **Free and open.** The code is MIT licensed and the weekly run fits in GitHub's free tier.
-2. **Honest about silence.** A missing fact is shown as missing, and the tool never rates a post above COMPETITIVE.
+2. **Honest about silence.** A missing fact is shown as missing, never read as a yes.
 3. **Set by the user, not by one country.** Pay floor, currency and home country are settings. The first profile
    was written in India, for a job seeker in India.
 
 ## How does Jobs4Conservation use AI?
 
-Plain, checkable rules do the gating and the scoring, so anyone can see why a post ranked where it did. AI comes in
-at the last step: Claude reads the top few posts in full and sets out what each one asks for, so a person can choose
+Plain, checkable rules decide what stays on the list, so anyone can see why a post was dropped. AI comes in
+at the last step, if you ask: Claude reads the posts you pick in full and sets out what each one asks for, so a person can choose
 which applications to write. The AI never applies for anything and never makes the final call on a post.
 
 ## What can Jobs4Conservation not do yet?

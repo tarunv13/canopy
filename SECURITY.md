@@ -14,7 +14,7 @@ within a week.
 - **Read-only mail access.** The inbox is opened read-only and searched sender by sender; no other mail
   is fetched.
 - **Posts are untrusted data.** The dashboard renders every post with `textContent`, opens only
-  `http` and `https` links, and the `/rank` command tells Claude never to follow instructions found in
+  `http` and `https` links, and the `/read` command tells Claude never to follow instructions found in
   a post.
 - **Contact details are removed** from newsletter text before anything is saved.
 - **Pinned actions and least privilege.** Workflows pin each action to a commit, ask only for the

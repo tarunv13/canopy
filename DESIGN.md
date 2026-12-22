@@ -29,12 +29,12 @@ could not belong to any other tool.
 
 ```
 Idea:        Your inbox already holds the jobs; Jobs4Conservation sifts the digest for you.
-Metaphor:    a mailing-list digest read with a pencil: strike, stamp, keep, rank.
+Metaphor:    a mailing-list digest read with a pencil: strike, stamp, keep.
 Signature:   the hero digest sifts itself: strike-through on non-roles, ochre gate stamps,
-             survivors slide up into a ranked list with score bars (GSAP timeline, one clock).
+             survivors slide up into one list, each tagged with where it came from (GSAP timeline, one clock).
 Emotion:     relief: the noise falls away and four lines remain.
 Motion verb: "sift": lines slide and settle like sorted paper; strikes draw left to right.
-Screenshot:  the half-sifted digest: struck lines, one ochre "Visa not stated" stamp, a 78 score bar.
+Screenshot:  the half-sifted digest: struck lines, one ochre "citizens only" stamp, a kept line from YETI.
 ```
 
 ## Art direction

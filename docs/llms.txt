@@ -1,24 +1,23 @@
 # Jobs4Conservation
 
-> An AI for social good initiative. Free, open-source weekly job and PhD radar for wildlife, conservation and environment careers. It reads public job boards and the conservation newsletters in a user's own inbox, removes posts the user cannot take (work rights, pay floor, funding for international students, language, deadline), and ranks the rest against the user's profile. Runs on GitHub Actions; MIT licence.
+> An AI for social good initiative. Free, open-source weekly job and PhD finder for wildlife, conservation and environment careers. It reads public job boards and the conservation newsletters in a user's own inbox, removes duplicates, courses, volunteer posts and posts the user cannot take (work rights, pay floor, funding for international students, language, deadline), and lists the rest, closing soonest first. Runs on GitHub Actions; MIT licence.
 
-Jobs4Conservation does not host jobs and does not apply for jobs. It is a personal filter that sits on top of many sources at once. Machine ratings are capped at COMPETITIVE; a person, or Claude reading the full posting, decides STRONG.
+Jobs4Conservation does not host jobs and does not apply for jobs. It sits on top of many sources at once and gives one weekly list. A person reads each post and decides.
 
 ## Use it
 
 - [Landing page](https://tarunv13.github.io/jobs4conservation/): what it does, FAQ
-- [Live demo dashboard](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json): made-up posts
-- [Brand kit](https://tarunv13.github.io/jobs4conservation/brand/): logo, colours, type, voice, social images
+- [This week's jobs](https://tarunv13.github.io/jobs4conservation/radar/): the live list, updated every Monday
 - [README and quick start](https://github.com/tarunv13/jobs4conservation#readme)
-- [Example profile](https://github.com/tarunv13/jobs4conservation/blob/main/jobs4conservation/profile.example.json): gates, weights, lines of work, target employers
+- [Example profile](https://github.com/tarunv13/jobs4conservation/blob/main/jobs4conservation/profile.example.json): deal-breakers, lines of work, target employers
 
 ## Sources it reads
 
-- Boards: jobs.ac.uk, EURAXESS, AcademicTransfer, Nature Careers, TU Delft, Varbi boards, Platsbanken (JobTech API), Bluesky posts announcing openings
+- Boards: jobs.ac.uk, AcademicTransfer, Nature Careers, TU Delft, Varbi boards, Platsbanken (JobTech API), UN Careers, UNESCO, UNICEF (sitemap only), CIMMYT (Workable), Bluesky posts announcing openings
 - Newsletters: YETI mailing list (India), ECOLOG-L daily digest, Remote Jobs in Sustainability (beehiiv), WILDLABS digest, employer job agents (SuccessFactors, Workday, iCIMS), alerts from FindAPhD, jobs.ac.uk, EURAXESS, LinkedIn, Google
 
 ## Method
 
-- [How a post is judged](https://github.com/tarunv13/jobs4conservation#how-a-post-is-judged): gates first, then a rubric. Jobs: skills 25, experience 25, career fit 25, security and pay 25. PhDs: research fit 30, supervisor 20, funding 20, eligibility 15, career 15.
+- [Which posts stay on the list](https://github.com/tarunv13/jobs4conservation#which-posts-stay-on-the-list): in one of your lines of work, and no deal-breaker broken
 - [Adding a newsletter](https://github.com/tarunv13/jobs4conservation/blob/main/docs/ADDING_A_NEWSLETTER.md)
 - [Security](https://github.com/tarunv13/jobs4conservation/blob/main/SECURITY.md): read-only mail access, contact details removed, pinned actions
