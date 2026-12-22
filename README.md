@@ -36,9 +36,12 @@ logs in to a job site or works around a bot check.
 
 ## Why this exists
 
-Conservation jobs are scattered. The good ones sit in a community mailing list, a society's daily digest,
-a fortnightly newsletter and a dozen university boards, and most generic job sites do not carry them at
-all. Keyword alerts then bury you: "wildlife" matches a zoo cleaning shift as readily as a policy post.
+Conservation jobs are scarce, and the ones that exist are scattered across mailing lists, society digests,
+newsletters and small organisations, and many roles never reach the big boards. Keyword alerts then bury you:
+"wildlife" matches a zoo cleaning shift as readily as a policy post. Jobs4Conservation cannot create jobs. It
+works on the other half of the problem, the linkage: every paid opening, wherever it is posted, should reach the
+people who can take it, in time, with the facts that decide whether they can. Read the full
+[vision and the evidence behind it](VISION.md).
 
 Jobs4Conservation treats your inbox as a source, not a pile. It parses the newsletters line by line, then applies
 the discipline a selection panel would: deal-breakers first, scoring second, and silence counted as
