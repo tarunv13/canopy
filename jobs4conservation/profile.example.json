@@ -16,6 +16,8 @@
     "_note": "india_cities empty = any Indian city passes. List cities to restrict."
   },
   "pay_floor_inr_month": 100000,
+  "experience_years": 4,
+  "_experience_note": "Years of relevant paid work. A post asking for up to one year more passes, two to three more is a stretch (capped at STRETCH), and more than that fails; UN grade minimums (P-3 five years, P-4 seven) count too.",
   "freshness_days": 14,
   "deadline_buffer_days": 17,
   "english_test_valid_until": "2027-01-31",

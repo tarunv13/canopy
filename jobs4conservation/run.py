@@ -18,8 +18,12 @@ TOPIC_HINT = re.compile(r"environment|sustainab|climate|nature|ecolog|social|beh
                         r"plastic|forest|marine|landscape|human", re.I)
 
 
-def fetch(url, accept="text/html,application/json"):
-    req = urllib.request.Request(url, headers={"User-Agent": config.UA, "Accept": accept})
+def fetch(url, accept="text/html,application/json", data=None):
+    """GET a page, or POST a JSON body when data is given (the UN Careers list takes a filter body)."""
+    headers = {"User-Agent": config.UA, "Accept": accept}
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data.encode() if data is not None else None, headers=headers)
     with urllib.request.urlopen(req, timeout=45) as resp:
         return resp.read().decode("utf-8", "replace")
 
@@ -46,6 +50,39 @@ def read_source(cfg):
             except Exception as exc:
                 errors.append(f"{type(exc).__name__}: {exc}")
             time.sleep(1)
+        return items, errors, tried
+    if kind == "un_careers":
+        page, total = 0, None
+        while total is None or page * 100 < min(total, 1000):
+            tried += 1
+            body = json.dumps({"filterConfig": {}, "pagination": {"page": page, "itemPerPage": 100,
+                                                                   "sortBy": "startDate", "sortDirection": -1}})
+            try:
+                payload = json.loads(fetch(cfg["url"], "application/json", data=body))
+                total = (payload.get("data") or {}).get("count") or 0
+                items += parsers.un_careers(payload)
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {exc}")
+                break
+            page += 1
+            time.sleep(1)
+        return items, errors, tried
+    if kind == "workable":
+        for account in cfg["accounts"]:
+            tried += 1
+            url = f"https://apply.workable.com/api/v1/widget/accounts/{account}?details=true"
+            try:
+                items += parsers.workable(json.loads(fetch(url, "application/json")))
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {exc}")
+        return items, errors, tried
+    if kind == "sitemap":
+        tried += 1
+        try:
+            items += parsers.sitemap_posts(fetch(cfg["sitemap"], "application/xml,text/xml"), cfg["match"],
+                                           cfg.get("employer", ""))
+        except Exception as exc:
+            errors.append(f"{type(exc).__name__}: {exc}")
         return items, errors, tried
     urls = cfg.get("urls") or [cfg["template"].format(q=urllib.parse.quote_plus(q)) for q in cfg["queries"]]
     for url in urls:
@@ -146,6 +183,8 @@ def run(out_dir, send=False, force_watch=False, today=None):
         raw, errors, tried = read_source(cfg)
         valid = [r for r in raw if r["title"] and r["url"].startswith("http") and not JUNK.search(r["title"])]
         health[name] = health_entry(name, cfg, len(raw), errors, tried, len(valid), previous)
+        if cfg.get("title_match"):  # large portals: keep posts whose title or job family is in the profile's field
+            valid = [r for r in valid if re.search(cfg["title_match"], r["title"] + " " + r["snippet"], re.I)]
         for r in valid:
             r["source"] = name
         candidates += valid

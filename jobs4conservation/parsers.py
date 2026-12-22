@@ -163,8 +163,101 @@ def alert_links(html, hosts):
     return out
 
 
+def day_month_year(text):
+    """Read 10/1/2027 as 10 January 2027 (the UN and UNESCO order)."""
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", text or "")
+    try:
+        return date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat() if m else None
+    except ValueError:
+        return None
+
+
+def unesco(html, base):
+    """UNESCO careers search (SAP SuccessFactors): one table row per post; the fifth column is the closing date."""
+    out = []
+    for row in BeautifulSoup(html, "html.parser").select("tr.data-row"):
+        link = row.select_one("a.jobTitle-link[href]")
+        if not link:
+            continue
+        kind = " · ".join(t for t in (_text(row.select_one(".jobFacility")), _text(row.select_one(".jobDepartment"))) if t)
+        out.append(record(_text(link), urljoin(base, link["href"]), "UNESCO",
+                          _text(row.select_one("td.colLocation .jobLocation")),
+                          day_month_year(_text(row.select_one("td.colShifttype"))), kind))
+    return out
+
+
+# UN job descriptions carry long standard sections (competencies, assessment, staff rules, a no-fee notice)
+# that are the same on every post. Ranked on them, nearly every UN post matched the profile's skills and career terms,
+# so only the sections that describe this job are kept for ranking.
+UN_KEEP = re.compile(r"responsibilit|result of service|education|work experience|qualification|expected duration|"
+                     r"languages|special notice|work location", re.I)
+
+
+def un_body(description):
+    soup = BeautifulSoup(description or "", "html.parser")
+    items = soup.select("div.jobPostingItem")
+    if not items:
+        return visible_text(description or "")
+    kept = []
+    for it in items:
+        head = _text(it.select_one(".jobPostingItemTitle"))
+        if UN_KEEP.search(head):
+            kept.append(f"{head}: {_text(it.select_one('.jobPostingItemContent'))}")
+    return clean(" ".join(kept))
+
+
+def un_careers(payload):
+    """UN Careers (careers.un.org) public list: every Secretariat opening, with its full text."""
+    out = []
+    for jo in (payload.get("data") or {}).get("list", []):
+        if not jo.get("jobId"):
+            continue
+        dept = (jo.get("dept") or {}).get("name", "")
+        places = ", ".join(clean(d.get("description", "")).title() for d in jo.get("dutyStation") or [])
+        family = (jo.get("jf") or {}).get("Name", "")
+        body = un_body(jo.get("jobDescription"))
+        out.append(record(jo.get("postingTitle") or jo.get("jobTitle", ""),
+                          f"https://careers.un.org/jobSearchDescription/{jo['jobId']}?language=en",
+                          f"United Nations, {dept}" if dept else "United Nations", places,
+                          (jo.get("endDate") or "")[:10] or None,
+                          " · ".join(t for t in (jo.get("jobLevel") or "", family) if t), body[:20000]))
+    return out
+
+
+def workable(payload):
+    """An employer's public Workable widget feed (CIMMYT). A post listed in several towns is kept once."""
+    out, seen = [], set()
+    for job in payload.get("jobs", []):
+        url = job.get("url") or job.get("shortlink") or ""
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        place = ", ".join(t for t in (job.get("city"), job.get("country")) if t)
+        body = visible_text(job.get("description") or "")
+        out.append(record(job.get("title", ""), url, payload.get("name", ""), place, None,
+                          job.get("department") or "", body[:20000]))
+    return out
+
+
+def sitemap_urls(xml, pattern):
+    return [u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", xml) if re.search(pattern, u, re.I)]
+
+
+def sitemap_posts(xml, pattern, employer):
+    """Posts named in a sitemap (UNICEF). Its post pages sit behind a bot check, so the title and country come
+    from the address itself and the page is never opened here; the reader opens it."""
+    out = []
+    for url in sitemap_urls(xml, pattern):
+        slug = url.rstrip("/").rsplit("/", 1)[-1]
+        words = re.sub(r"\b\d{5,}\b", "", slug.replace("-", " "))
+        title = clean(words)[:1].upper() + clean(words)[1:]
+        country = slug.rsplit("-", 1)[-1].title()
+        out.append(record(title, url, employer, country, None, "", title))
+    return out
+
+
 PARSERS = {"varbi": varbi, "delft": delft, "academictransfer": academictransfer, "euraxess": euraxess,
-           "jobsac": jobsac, "nature": nature}
+           "jobsac": jobsac, "nature": nature, "unesco": unesco}
 
 
 def visible_text(html):

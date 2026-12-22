@@ -133,3 +133,44 @@ def test_watch_ranks_last_authors_only():
         {"author_position": "first", "author": {"display_name": "B"},
          "institutions": [{"country_code": "CH", "display_name": "ETH"}]}]}]}
     assert [p["name"] for p in watch.rank(works, "CH")] == ["A"]
+
+
+def test_unesco_reads_closing_date_day_first():
+    html = ('<table><tr class="data-row"><td class="colTitle"><a class="jobTitle-link" href="/job/New-Delhi-PA/1/">'
+            'Programme Assistant</a></td><td class="colLocation"><span class="jobLocation">New Delhi, India</span></td>'
+            '<td><span class="jobFacility">Service Contract</span></td><td><span class="jobDepartment">SC6</span></td>'
+            '<td class="colShifttype">10/1/2027</td></tr></table>')
+    row = parsers.unesco(html, "https://careers.unesco.org/search/")[0]
+    assert row["url"] == "https://careers.unesco.org/job/New-Delhi-PA/1/"
+    assert (row["employer"], row["location"], row["deadline"]) == ("UNESCO", "New Delhi, India", "2027-01-10")
+
+
+def test_un_careers_record():
+    payload = {"data": {"count": 1, "list": [{"jobId": 7, "postingTitle": "Environmental Affairs Officer, P3",
+               "dept": {"name": "UN Environment Programme"}, "dutyStation": [{"description": "NAIROBI"}],
+               "endDate": "2027-02-05T04:59:59.000Z", "jobLevel": "P-3", "jf": {"Name": "Environmental Affairs"},
+               "jobDescription": "<div class='jobPostingItem'><div class='jobPostingItemTitle'>Responsibilities</div>"
+                                 "<div class='jobPostingItemContent'>Work on <b>biodiversity</b> policy.</div></div>"
+                                 "<div class='jobPostingItem'><div class='jobPostingItemTitle'>Competencies</div>"
+                                 "<div class='jobPostingItemContent'>Communication: research and evaluation.</div></div>"}]}}
+    row = parsers.un_careers(payload)[0]
+    assert row["url"] == "https://careers.un.org/jobSearchDescription/7?language=en"
+    assert (row["location"], row["deadline"]) == ("Nairobi", "2027-02-05")
+    assert "biodiversity" in row["body"] and row["employer"] == "United Nations, UN Environment Programme"
+    assert "Competencies" not in row["body"] and "evaluation" not in row["body"]
+
+
+def test_workable_keeps_one_row_per_post():
+    job = {"title": "Assistant Wheat Breeder", "url": "https://apply.workable.com/j/F1", "city": "Pusa", "country": "India",
+           "description": "<p>Field trials.</p>"}
+    rows = parsers.workable({"name": "CIMMYT", "jobs": [job, dict(job, city="Ludhiana")]})
+    assert len(rows) == 1 and rows[0]["location"] == "Pusa, India" and rows[0]["employer"] == "CIMMYT"
+
+
+def test_sitemap_posts_from_the_address():
+    xml = ("<urlset><url><loc>https://jobs.unicef.org/jobs/social-behavior-change-specialist-00139933-bhubaneshwar-india</loc></url>"
+           "<url><loc>https://jobs.unicef.org/jobs/driver-zagreb-croatia</loc></url></urlset>")
+    rows = parsers.sitemap_posts(xml, r"india", "UNICEF")
+    assert len(rows) == 1
+    assert (rows[0]["title"], rows[0]["location"], rows[0]["employer"]) == \
+        ("Social behavior change specialist bhubaneshwar india", "India", "UNICEF")

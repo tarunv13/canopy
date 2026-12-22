@@ -26,6 +26,23 @@ SOURCES = {
                         "queries": ["monitoring and evaluation", "impact evaluation", "behaviour change research",
                                     "research associate conservation", "biodiversity consultant",
                                     "wildlife trade analyst"]},
+    # UN and CGIAR portals (added 22 Dec 2026). Each is read only the way its own site allows:
+    # UN Careers through the public list its pages use; UNESCO through its search page; UNICEF through its
+    # sitemap only (robots.txt bars its search and API, and its post pages answer with a bot check, so they are
+    # never opened); CIMMYT through Workable's public widget feed. UNV is not here: its listings sit behind its
+    # sign-in app. title_match keeps a big portal's feed to the profile's fields; it is tested on the title and job family.
+    "un_careers": {"kind": "un_careers", "url": "https://careers.un.org/api/public/opening/jo/list/filteredV2/en",
+                   "min_items": 50,
+                   "title_match": r"environment|biodiversity|conservation|wildlife|climate|nature|ecosystem|"
+                                  r"sustainab|evaluation|monitoring|communicat|public information|behavio|outreach"},
+    "unesco": {"kind": "unesco", "min_items": 5,
+               "urls": ["https://careers.unesco.org/search/?q=&locationsearch=India",
+                        "https://careers.unesco.org/search/?q=&sortColumn=referencedate&sortDirection=desc"]},
+    "unicef": {"kind": "sitemap", "sitemap": "https://jobs.unicef.org/sitemap.xml", "employer": "UNICEF",
+               "min_items": 3, "match": r"india|social-behavio|communication|environment|climate|evaluation|research"},
+    "cimmyt": {"kind": "workable", "accounts": ["cimmyt-1"], "min_items": 5,
+               "title_match": r"social|behavio|communicat|evaluation|impact|monitoring|gender|policy|knowledge|"
+                              r"engagement|outreach|scaling"},
     "bluesky": {"kind": "bluesky", "min_items": 1,
                 "queries": ["PhD position conservation", "PhD position biodiversity", "PhD position wildlife",
                             "PhD position environmental behaviour", "PhD studentship conservation",

@@ -91,3 +91,27 @@ def test_supervisor_names_need_exact_match():
     named = rank("PhD studentship in biodiversity conservation", body="Supervised by Dr Tom August (UKCEH).",
                  deadline="2027-03-01")
     assert named["dims"]["supervisor"] == 90
+
+
+def test_experience_minimum_and_internships():
+    assert ranking.years_needed("A minimum of seven years of progressively responsible experience") == 7
+    assert ranking.years_needed("at least 2 years of relevant experience with a master's, or 4 years with a bachelor's") == 2
+    assert ranking.years_needed("A contract of at least two years.") is None
+    assert ranking.years_needed("Two (2) years of relevant working experience") == 2
+    assert ranking.years_needed("At least two years of experience in field work.", "Head of Office, P4") == 7
+    item = {"title": "Programme Officer, Environment", "location": "Remote",
+            "body": "A minimum of ten years of professional experience in environmental policy is required."}
+    r = ranking.rank(item, TODAY, P)
+    assert r["rating"] == "LOW" and "Asks for at least 10 years" in r["blockers"][0]
+    item["body"] = "A minimum of six years of experience in evaluation."
+    r = ranking.rank(item, TODAY, P)
+    assert any(g["gate"] == "experience" and g["verdict"] == "FLAG" for g in r["gates"])
+    assert r["rating"] in ("STRETCH", "LOW")
+    intern = ranking.rank({"title": "Environmental Affairs Intern", "location": "Nairobi", "body": ""}, TODAY, P)
+    assert intern["rating"] == "LOW"
+
+
+def test_un_national_posts_need_that_nationality():
+    assert verdict(rank("National Information Officer (NO-C), NOC", location="Algiers"), "work rights") == "FAIL"
+    assert verdict(rank("Monitoring, Evaluation and Research Advisor (LICA 9)", location="Colombo"), "work rights") == "FAIL"
+    assert verdict(rank("National Consultant, Evaluation", location="New Delhi, India"), "work rights") == "PASS"
