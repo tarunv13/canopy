@@ -54,6 +54,21 @@ INDIA = re.compile(r"\bindia\b|delhi|ncr|gurgaon|gurugram|noida|mumbai|bombay|be
 ENGLISH_TEST = re.compile(r"\bielts\b|\btoefl\b|english language (?:test|requirement|qualification)|\bpte\b", re.I)
 GRADE_BAR = re.compile(r"first[- ]class|upper second|\b2[:.]1\b|\bgpa\b|distinction|minimum (?:grade|mark)", re.I)
 MASTERS_OK = re.compile(r"master'?s|\bmsc\b|\bm\.sc\b|\bmphil\b|postgraduate degree", re.I)
+WORDNUM = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                         "fourteen fifteen".split())}
+YEARS_NEED = re.compile(r"(?:minimum of|at least|minimum|not less than|a minimum of)\s+(\w+)(?:\s*\(\d+\))?\+?\s+years?\b"
+                        r"[^.]{0,80}?experience"
+                        r"|\b(\d{1,2})\+?\s+years?\b(?: of)?[^.]{0,40}?experience"
+                        r"|\b[a-z]+\s*\((\d{1,2})\)\s*years?\b[^.]{0,40}?experience", re.I)
+# UN Secretariat grades carry fixed minimums with an advanced degree (P-2 two years up to D-1 fifteen).
+UN_GRADE = re.compile(r"\b(P|D)-?([1-5])\b")
+GRADE_YEARS = {("P", "2"): 2, ("P", "3"): 5, ("P", "4"): 7, ("P", "5"): 10, ("D", "1"): 15, ("D", "2"): 15}
+# UN national-officer grades, national consultancies and local contractor (LICA) posts are open only to
+# nationals or residents of the duty-station country.
+NATIONAL_POST = re.compile(r"\bnational (?:officer|consultant|information officer|professional|project)|\bNO-?[A-D]\b|\bNO[A-D]\b"
+                           r"|\bLICA\b|nationals only|for (?:local )?nationals", re.I)
+SENIOR = re.compile(r"\b(senior|head of|chief|director|principal)\b", re.I)
+INTERN = re.compile(r"\bintern(?:ship)?s?\b", re.I)
 SUPERVISOR = re.compile(r"supervis(?:or|ors|ed by|ion)|principal investigator|\bPI\b|lab of|group of", re.I)
 
 
@@ -149,6 +164,23 @@ def _language_gate(text):
     return _gate("language", "PASS", "No language beyond English or Hindi required")
 
 
+def years_needed(text, label=""):
+    """Years of experience a post asks for, or None. The first minimum stated counts: in UN and most job posts
+    it is the main requirement, and later figures are side conditions ("of which two years in the field").
+    A UN grade in the title or job line (label) sets a floor."""
+    need = None
+    for m in YEARS_NEED.finditer(text):
+        word = (m.group(1) or m.group(2) or m.group(3) or "").lower()
+        n = int(word) if word.isdigit() else WORDNUM.get(word)
+        if n is not None and 0 < n <= 30:
+            need = n
+            break
+    grades = [GRADE_YEARS[g] for g in UN_GRADE.findall(label) if g in GRADE_YEARS]
+    if grades:
+        need = max(need or 0, max(grades))
+    return need
+
+
 def gates(item, today, profile):
     t, title = _text(item), item.get("title") or ""
     kind, out = track(item), []
@@ -159,8 +191,23 @@ def gates(item, today, profile):
     if kind == "job":
         if NEEDS_PHD.search(title) or NEEDS_PHD.search(t):
             out.append(_gate("degree", "FAIL", "Needs a completed PhD"))
+        if INTERN.search(title):
+            out.append(_gate("career stage", "FAIL", "Internship: below your career stage and your pay floor"))
+        need = years_needed(t, f"{title} {item.get('snippet') or ''}")
+        have = profile.get("experience_years")
+        if need is None and SENIOR.search(title):
+            out.append(_gate("experience", "FLAG", "Senior title; years asked not stated"))
+        if need is not None and have is not None:
+            if need <= have + 1:
+                out.append(_gate("experience", "PASS", f"Asks for {need} years; you have about {have}"))
+            elif need <= have + 3:
+                out.append(_gate("experience", "FLAG", f"Asks for {need} years, above your {have}: a stretch"))
+            else:
+                out.append(_gate("experience", "FAIL", f"Asks for at least {need} years; you have about {have}"))
         place = (item.get("location") or "") + " " + title
-        if REMOTE.search(place) or REMOTE.search(t[:600]):
+        if NATIONAL_POST.search(title) and not INDIA.search(place):
+            out.append(_gate("work rights", "FAIL", "National or local post: open to people of that country"))
+        elif REMOTE.search(place) or REMOTE.search(t[:600]):
             out.append(_gate("work rights", "PASS" if not NO_SPONSOR.search(t) else "UNVERIFIED",
                              "Remote; check the countries it hires from" if NO_SPONSOR.search(t) else "Remote role"))
         elif INDIA.search(place):
@@ -228,7 +275,9 @@ def dims(item, profile, gate_list):
         raw = " ".join(str(item.get(k) or "") for k in ("title", "employer", "snippet"))
         target = [n for n in profile.get("target_employers", [])
                   if re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", raw)]
-        d = {"skills": _clamp(35 + 12 * len(skills)), "experience": best[1],
+        short = any(g["gate"] == "experience" and g["verdict"] == "FLAG" and g["note"].startswith("Asks for")
+                    for g in gate_list)
+        d = {"skills": _clamp(35 + 12 * len(skills)), "experience": best[1] - (25 if short else 0),
              "career": _clamp(35 + 12 * len(career) + (15 if target else 0)),
              "security": _clamp(45 + 10 * len(plus) - 20 * len(minus) + pay_pts)}
         strengths = ([f"Matches your {best[0].lower()} work"] if best[0] else []) + \
@@ -284,7 +333,8 @@ def rank(item, today=None, profile=None):
         rating, score = "LOW", 0
         why = "Not scored: " + "; ".join(g["note"] for g in failed) + "."
     else:
-        rating = rate(score, profile)
+        stretch = any(g["gate"] == "experience" and g["verdict"] == "FLAG" for g in gate_list)
+        rating = rate(score, profile, cap="STRETCH" if stretch else "COMPETITIVE")
         why = (f"{'PhD' if kind == 'phd' else 'Job'} {score}/100. "
                + (("Strengths: " + "; ".join(strengths) + ". ") if strengths else "")
                + (("Check: " + "; ".join(gaps[:3]) + ".") if gaps else ""))

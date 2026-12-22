@@ -53,6 +53,11 @@ the discipline a selection panel would: deal-breakers first, scoring second, and
 TU Delft, Varbi boards, Platsbanken (Sweden's public JobTech API), and Bluesky posts that announce
 an opening. Add your own in `jobs4conservation/config.py`.
 
+**UN and CGIAR portals (from v1.1.0):** UN Careers (the public list its own pages use), UNESCO
+(its search page), UNICEF (its sitemap only, because its post pages answer with a bot check) and
+CIMMYT (Workable's public jobs feed). A per-source `title_match` keeps these large portals to the
+fields in your profile. UNV is not read: its listings sit behind its sign-in app.
+
 **Newsletters and lists (from your own inbox, read-only):**
 
 | Newsletter | What Jobs4Conservation takes from it |
@@ -77,6 +82,8 @@ Jobs4Conservation sorts each post into a **job** or a **PhD**, then runs two sta
 | :--- | :--- |
 | Deadline not passed | Deadline not passed |
 | Your degree is enough (posts that need a PhD are held back) | Funding covers international students, or says so is unverified |
+| Experience: the minimum asked (or the UN grade's) against yours; two to three years over is a stretch | |
+| Not an internship, and not a national or local-only post abroad | |
 | You can work there: India, remote, or a visa the post offers | Time to apply (flagged under 17 days) |
 | Fresh (posted within 14 days, when a date is given) | English test needed after yours expires (flagged) |
 | Pay at or above your floor, converted to your currency | Grade bar stated (flagged, so you read their equivalence) |
