@@ -174,3 +174,16 @@ def test_sitemap_posts_from_the_address():
     assert len(rows) == 1
     assert (rows[0]["title"], rows[0]["location"], rows[0]["employer"]) == \
         ("Social behavior change specialist bhubaneshwar india", "India", "UNICEF")
+
+
+def test_archive_split_keeps_open_posts_and_files_old_ones():
+    from jobs4conservation.run import archive_split
+    today = date(2026, 12, 22)
+    items = [{"id": "a", "deadline": "2026-12-01"},                       # deadline passed
+             {"id": "b", "deadline": "2027-01-10"},                       # still open
+             {"id": "c", "last_seen": "2026-10-01"},                      # no deadline, unlisted 82 days
+             {"id": "d", "last_seen": "2026-12-15"}]                      # no deadline, listed last week
+    keep, gone = archive_split(items, today, 60)
+    assert [i["id"] for i in keep] == ["b", "d"]
+    assert {(g["id"], g["archive_reason"]) for g in gone} == {("a", "deadline passed"), ("c", "not listed for 60 days")}
+    assert all(g["archived_on"] == "2026-12-22" for g in gone)

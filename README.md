@@ -49,7 +49,7 @@ the discipline a selection panel would: deal-breakers first, scoring second, and
 
 ## What it reads
 
-**Boards (public pages and APIs only):** jobs.ac.uk, EURAXESS, AcademicTransfer, Nature Careers,
+**Boards (public pages and APIs only):** jobs.ac.uk, AcademicTransfer, Nature Careers,
 TU Delft, Varbi boards, Platsbanken (Sweden's public JobTech API), and Bluesky posts that announce
 an opening. Add your own in `jobs4conservation/config.py`.
 
@@ -146,7 +146,10 @@ or signs in for you, and it stops at any bot check.
   Jobs4Conservation strips both before anything is saved.
 - **No anti-bot tools.** If a site asks for a check or a sign-in, Jobs4Conservation skips it and says so.
 - **Broken sources are loud.** A source that returns nothing turns the weekly run red and tops the
-  digest, so a quiet week never hides a dead parser.
+  digest, so a quiet week never hides a dead parser. EURAXESS refuses automated readers (403), so its
+  posts arrive through its job-alert emails instead.
+- **Old posts are archived, not deleted.** A post whose deadline has passed, or with no deadline that no
+  source has listed for 60 days, moves to `data/archive.json` on the data branch, with the date and reason.
 
 Security reports go through private vulnerability reporting; see [SECURITY.md](SECURITY.md).
 

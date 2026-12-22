@@ -16,8 +16,10 @@ SOURCES = {
     "academictransfer": {"kind": "academictransfer", "template": AT, "min_items": 5,
                          "queries": ["PhD conservation", "PhD biodiversity social", "PhD sustainability behaviour",
                                      "PhD environmental communication", "PhD science communication"]},
-    "euraxess": {"kind": "euraxess", "template": EURAXESS, "min_items": 5,
-                 "queries": ["conservation", "biodiversity", "wildlife", "sustainability", "communication"]},
+    # EURAXESS answers GitHub's runners with 403 Forbidden (every week since mid-Nov 2026). No workaround:
+    # its job-alert emails (ALERT_SENDERS) carry its posts instead.
+    # "euraxess": {"kind": "euraxess", "template": EURAXESS, "min_items": 5,
+    #                  "queries": ["conservation", "biodiversity", "wildlife", "sustainability", "communication"]},
     "jobs_ac_uk": {"kind": "jobsac", "template": JOBSAC, "min_items": 3,
                    "queries": ["PhD conservation", "PhD environmental behaviour", "PhD science communication",
                                "PhD biodiversity"]},
@@ -94,6 +96,9 @@ OFF_FIELD_STEMS = [
 # COMPETITIVE also needs one of these in the title: the example profile is the social side of conservation, not ecology alone.
 SOCIAL_SIGNAL = r"behavio|social|communicat|marketing|policy|policies|governance|psycholog|human|public|engagement|education|media|film|art"
 # Topic terms stay English on purpose: a Swedish-only advert normally means the post runs in Swedish.
+
+# A post with no deadline that no source has listed for this many days moves to data/archive.json.
+ARCHIVE_UNSEEN_DAYS = 60
 
 MIN_SCORE = 4           # below this, a post stays out of the digest and the tracker
 COMPETITIVE_SCORE = 10  # with a core term in the title; the pipeline never awards STRONG
