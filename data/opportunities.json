@@ -1,14 +1,12 @@
 {
- "generated_at": "2026-12-22T17:07:44+00:00",
+ "generated_at": "2026-12-22T18:10:54+00:00",
  "health": {
   "platsbanken": {
-   "status": "partial",
-   "items": 473,
-   "raw_items": 473,
+   "status": "ok",
+   "items": 573,
+   "raw_items": 573,
    "requests": 6,
-   "errors": [
-    "IncompleteRead: IncompleteRead(1080192 bytes read, 10423 more expected)"
-   ],
+   "errors": [],
    "consecutive_failures": 0
   },
   "uef_varbi": {
@@ -28,16 +26,12 @@
    "consecutive_failures": 0
   },
   "academictransfer": {
-   "status": "failed",
-   "items": 0,
-   "raw_items": 0,
+   "status": "ok",
+   "items": 50,
+   "raw_items": 50,
    "requests": 5,
-   "errors": [
-    "URLError: <urlopen error [Errno 101] Network is unreachable>",
-    "URLError: <urlopen error [Errno 101] Network is unreachable>",
-    "URLError: <urlopen error [Errno 101] Network is unreachable>"
-   ],
-   "consecutive_failures": 1
+   "errors": [],
+   "consecutive_failures": 0
   },
   "jobs_ac_uk": {
    "status": "ok",
@@ -57,8 +51,8 @@
   },
   "un_careers": {
    "status": "ok",
-   "items": 469,
-   "raw_items": 469,
+   "items": 494,
+   "raw_items": 494,
    "requests": 5,
    "errors": [],
    "consecutive_failures": 0
@@ -115,117 +109,34 @@
   }
  },
  "new_this_run": [
-  "5ca7de2b7153",
-  "5ef5f82e5f37",
-  "3708d46588e0",
-  "7a90dec25d47",
-  "6eee522e5679",
-  "f175b40dc519",
-  "baaa7e1835eb",
-  "3352fff17591",
-  "b704ac72f2e2",
-  "ab77abcbc2bc",
-  "5f2261f9173e",
-  "efc67dbed84b",
-  "1c8bbbb4f5a0",
-  "a67d97be97c4",
-  "ea1cd97ee2be",
-  "59d5d3bf2aef",
-  "59d993b28608",
-  "cf5fb6fcec61",
-  "3766320a4939",
-  "64d34007c694",
-  "ef39247d9bbb",
-  "f9daae40e8a9",
-  "46b5b42a3814",
-  "bfaa451ce21d",
-  "6f61e1f61acd",
-  "ee3d39abeaa6",
-  "7392c788a293",
-  "c40170d1a03f",
-  "da06fc5f7d91",
-  "07298810d6f6",
-  "562be76f6332",
-  "a973d6e13007",
-  "e736af0199d1",
-  "e5b679041d19",
-  "39846afdef64",
-  "a666f03e1e25",
-  "b9ee7d8aee56",
-  "8418824dfe78",
-  "8bb50e43d5dc",
-  "1dfb1e468e49",
-  "dc4b1e103c98",
-  "b11d8288735a",
-  "0b27ed09cbe5",
-  "312898ca654b",
-  "3211e696b564",
-  "a0bcff3bed93",
-  "931498c891a9",
-  "e9495b47bb16",
-  "95ac5164b461",
-  "67bc485b9202",
-  "c1f4a14034c9",
-  "5e31d654590e",
-  "d980775eef45",
-  "4f897a477372",
-  "3085d9fb26d4",
-  "631632e11eaa",
-  "b572f5cb8aa7",
-  "093c68f88e9d",
-  "90622ab05b28",
-  "05aa69f3b79f",
-  "1271740c2cfc",
-  "dc8ab67a9d46",
-  "00ac3a4280ff",
-  "19d9baa65862",
-  "20b4961dc137",
-  "ba178dfe6298",
-  "804f8ed9fdeb",
-  "306d89abc0e9",
-  "1f1e47034f3e",
-  "282540467c4e",
-  "6391da97f32c",
-  "e659e188c9c9",
-  "ea206fe66123",
-  "8203611d4b11",
-  "7c7bb89029e2",
-  "21ddec95f84e",
-  "3172a9c61740",
-  "8aa2d79431e6",
-  "c4f23c8113cb",
-  "e09534027884",
-  "225172316649",
-  "14a990dd4409",
-  "b770c8d35dba",
-  "f0f33c14b344",
-  "e406efe33301",
-  "b8e882180fad",
-  "d81350082fd9",
-  "b66d23cc58e0",
-  "11005d41a69b",
-  "005f48d7fc5a",
-  "989ade694cc6",
-  "b65953525f6c",
-  "d3a2a9afee47",
-  "327f3fb90e1c",
-  "78ad9f1de3fb",
-  "4e914035b12a",
-  "9c9a860206bd",
-  "e6e5d6ad1ce4",
-  "2926b249bbe6",
-  "a5e8c0f43876",
-  "c70a3dc1b46b",
-  "8283a0b4eeaa",
-  "1ffcb1b01dbc",
-  "48c417bd5a0d",
-  "ec48841b5d68",
-  "2c63e8ea4e28",
-  "53ac2d39ebba",
-  "ab2941b2edc4",
-  "457008dd4ea1",
-  "a3addeefe664",
-  "f16f42724613"
+  "58b06e28738e",
+  "cb3331b76b7b",
+  "31c68c5edc28",
+  "cd1ebc3d99a8",
+  "a6556f7dcc9c",
+  "790334bc35db",
+  "4bd8241b8f70",
+  "c5f423ab5990",
+  "525809ed9b3e",
+  "7b676b9a08d8",
+  "55d47057f793",
+  "edff8b680ed9",
+  "265388e61dbf",
+  "106226ebd037",
+  "7dcf5fc0a13b",
+  "3b7ba6ef001e",
+  "831736e53b51",
+  "6e0b84493cbb",
+  "512db6a7f25e",
+  "6217cd3a5a66",
+  "9bc030b651b0",
+  "90932fc4c9c0",
+  "63344320fbc9",
+  "7a11478aec9c",
+  "710ec41e8665",
+  "3d8d76dba080",
+  "67a2dacb7efa",
+  "68a0b0347885"
  ],
  "archived_this_run": 0,
  "items": [
@@ -277,6 +188,62 @@
     "Pay not stated; ask before applying"
    ],
    "id": "6391da97f32c",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Senior User Research Consultant",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31768387",
+   "employer": "Accelerated Growth AB",
+   "location": "Malmö, Sweden",
+   "deadline": "2026-12-23",
+   "snippet": "About Accelerated Growth Accelerated Growth is a management consultancy based in Malmö and Stockholm, with additional delivery capability through AG LAB in Cluj and Bucharest, Romania. We are around 30 consultants helping large Swedish and international organisations move from s",
+   "source": "platsbanken",
+   "score": 48,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 48/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: qualitative. Check: Short or unpaid terms (intern); Contract length not stated; Asks for 6 years, above your 4: a stretch.",
+   "blockers": [],
+   "key": "accelerated-growth-ab_senior-user-research-consultant",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "FLAG",
+     "note": "Asks for 6 years, above your 4: a stretch"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Malmö, Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 50,
+    "career": 71,
+    "security": 25
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: qualitative"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Contract length not stated",
+    "Asks for 6 years, above your 4: a stretch"
+   ],
+   "id": "cd1ebc3d99a8",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -333,6 +300,55 @@
     "Pay not stated; ask before applying"
    ],
    "id": "1f1e47034f3e",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Research Associate in Alignment, Safety and Adaptation of Large Language Models for Multilingual Mental Health",
+   "url": "https://www.jobs.ac.uk/job/DTW989/research-associate-in-alignment-safety-and-adaptation-of-large-language-models-for-multilingual-mental-health",
+   "employer": "Imperial College London",
+   "location": "London",
+   "deadline": "2026-12-24",
+   "snippet": "Salary: £50,733 to £59,484 per annum",
+   "source": "jobs_ac_uk_jobs",
+   "score": 63,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 555,184 a month. Check: London: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "imperial-college-london_research-associate-in-alignment-safety-and-ada-0e47f3d1",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "London: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 555,184 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 85,
+    "career": 47,
+    "security": 85
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Pay about Rs 555,184 a month"
+   ],
+   "gaps": [
+    "London: silence is not permission; check visa sponsorship"
+   ],
+   "id": "512db6a7f25e",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -496,6 +512,61 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Press Officer, P3",
+   "url": "https://careers.un.org/jobSearchDescription/288967?language=en",
+   "employer": "United Nations, Department of Global Communications",
+   "location": "New York",
+   "deadline": "2026-12-25",
+   "snippet": "P-3 · Public Information",
+   "source": "un_careers",
+   "score": 37,
+   "rating": "LOW",
+   "provisional": true,
+   "why": "Job 37/100. Strengths: Matches your climate, environment and policy work. Check: Short or unpaid terms (intern, temporary); Contract length not stated; New York: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "united-nations-department-of-global-communications_press-officer-p3",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "PASS",
+     "note": "Asks for 5 years; you have about 4"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "New York: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 50,
+    "career": 59,
+    "security": 5
+   },
+   "strengths": [
+    "Matches your climate, environment and policy work"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern, temporary)",
+    "Contract length not stated",
+    "New York: silence is not permission; check visa sponsorship"
+   ],
+   "id": "710ec41e8665",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Researcher",
    "url": "https://arbetsformedlingen.se/platsbanken/annonser/31849760",
    "employer": "Högskolan i Halmstad",
@@ -543,6 +614,62 @@
     "Pay not stated; ask before applying"
    ],
    "id": "a67d97be97c4",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Terminal Evaluation Consultant GEF 10119 MSP",
+   "url": "https://careers.un.org/jobSearchDescription/289643?language=en",
+   "employer": "United Nations, United Nations Environment Programme",
+   "location": "Nairobi",
+   "deadline": "2026-12-28",
+   "snippet": "CON · Environmental Affairs",
+   "source": "un_careers",
+   "score": 78,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 78/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, survey, qualitative, interview. Check: Short or unpaid terms (intern); Contract length not stated; Nairobi: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "united-nations-united-nations-environment-programme_terminal-evaluatio-423e49cd",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "PASS",
+     "note": "Asks for 5 years; you have about 4"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Nairobi: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 100,
+    "experience": 85,
+    "career": 100,
+    "security": 25
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation, survey, qualitative, interview"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Contract length not stated",
+    "Nairobi: silence is not permission; check visa sponsorship"
+   ],
+   "id": "68a0b0347885",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -599,6 +726,56 @@
     "New York: silence is not permission; check visa sponsorship"
    ],
    "id": "631632e11eaa",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Researcher in Forest Inventory and Remote Sensing",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31843937",
+   "employer": "Sveriges Lantbruksuniversitet",
+   "location": "Umeå, Sweden",
+   "deadline": "2026-12-28",
+   "snippet": "Institutionen för skoglig resurshushållning We are seeking a researcher specializing in forest inventory and remote sensing, with strong knowledge of contemporary forest inventory methods that integrate and combine multiple data sources. About the position Part of your research w",
+   "source": "platsbanken",
+   "score": 66,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 66/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: field, monitoring. Check: Short or unpaid terms (intern); Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "sveriges-lantbruksuniversitet_researcher-in-forest-inventory-and-remote-sensing",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "PASS",
+     "note": "Remote role"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 59,
+    "experience": 85,
+    "career": 83,
+    "security": 35
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: field, monitoring"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "790334bc35db",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -1598,6 +1775,162 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Research Assistant or Junior Researcher in Economics",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31816709",
+   "employer": "Nordiska Afrikainst",
+   "location": "Uppsala, Sweden",
+   "deadline": "2027-01-02",
+   "snippet": "Climate Hazards and Migration (CHAIN project) About the Nordic Africa Institute The Nordic Africa Institute (NAI) is recruiting for one full-time, fixed-term position for 10 months, starting in January 2027. Based in Uppsala, the position may be filled at Research Assistant or Ju",
+   "source": "platsbanken",
+   "score": 74,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 74/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: python, data analysis, stata, stakeholder. Check: Short or unpaid terms (intern); Uppsala, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "nordiska-afrikainst_research-assistant-or-junior-researcher-in-economics",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Uppsala, Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 95,
+    "experience": 85,
+    "career": 83,
+    "security": 35
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: python, data analysis, stata, stakeholder"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Uppsala, Sweden: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "a6556f7dcc9c",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Individual Consultant for the Development and Delivery of a Regional Training Programme on Nuclear Disarmament for Journalists and Communicators in Latin America and the Caribbean",
+   "url": "https://careers.un.org/jobSearchDescription/290443?language=en",
+   "employer": "United Nations, Office for Disarmament Affairs",
+   "location": "Lima",
+   "deadline": "2027-01-03",
+   "snippet": "CON · Public Information",
+   "source": "un_careers",
+   "score": 66,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 66/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, thematic, stakeholder, field. Check: Short or unpaid terms (intern); Contract length not stated; Lima: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "united-nations-office-for-disarmament-affairs_individual-consultant-fo-a12b9b67",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "PASS",
+     "note": "Asks for 5 years; you have about 4"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Lima: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 83,
+    "experience": 75,
+    "career": 83,
+    "security": 25
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation, thematic, stakeholder, field"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Contract length not stated",
+    "Lima: silence is not permission; check visa sponsorship"
+   ],
+   "id": "67a2dacb7efa",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Research Assistant in Public Health Psychology",
+   "url": "https://www.jobs.ac.uk/job/DTV817/research-assistant-in-public-health-psychology",
+   "employer": "University of Liverpool",
+   "location": "Liverpool",
+   "deadline": "2027-01-03",
+   "snippet": "Salary: £34,630 per annum (Grade 6)",
+   "source": "jobs_ac_uk_jobs",
+   "score": 63,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 323,213 a month. Check: Liverpool: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "university-of-liverpool_research-assistant-in-public-health-psychology",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Liverpool: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 323,213 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 85,
+    "career": 47,
+    "security": 85
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Pay about Rs 323,213 a month"
+   ],
+   "gaps": [
+    "Liverpool: silence is not permission; check visa sponsorship"
+   ],
+   "id": "106226ebd037",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Scientist, LC-MS",
    "url": "https://arbetsformedlingen.se/platsbanken/annonser/31814522",
    "employer": "Cytiva Sweden AB",
@@ -1698,6 +2031,54 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Research Fellow",
+   "url": "https://www.jobs.ac.uk/job/DTX133/research-fellow",
+   "employer": "University of Warwick",
+   "location": "Coventry, University of Warwick",
+   "deadline": "2027-01-03",
+   "snippet": "Salary: £37,369 to £46,970 per annum",
+   "source": "jobs_ac_uk_jobs",
+   "score": 50,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 50/100. Strengths: Pay about Rs 438,387 a month. Check: Coventry, University of Warwick: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "university-of-warwick_research-fellow",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Coventry, University of Warwick: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 438,387 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 35,
+    "career": 47,
+    "security": 85
+   },
+   "strengths": [
+    "Pay about Rs 438,387 a month"
+   ],
+   "gaps": [
+    "Coventry, University of Warwick: silence is not permission; check visa sponsorship"
+   ],
+   "id": "3b7ba6ef001e",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Scientific Sales Specialist",
    "url": "https://arbetsformedlingen.se/platsbanken/annonser/31881264",
    "employer": "Countagen AB",
@@ -1744,6 +2125,59 @@
     "Pay not stated; ask before applying"
    ],
    "id": "f175b40dc519",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "PhD Candidate in Ecology - Cyclic Water-Level Management in the Oostvaardersplassen",
+   "url": "https://www.academictransfer.com/en/jobs/366195/phd-candidate-in-ecology-cyclic-water-level-management-in-the-oostvaardersplassen/",
+   "employer": "University of Amsterdam (UvA)",
+   "location": "Amsterdam",
+   "deadline": "2027-01-03",
+   "snippet": "Would you like to explore how fluctuating water levels can help restore clay marshes? Can you combine field measurements and experiments with ecological theory to tackle challenging nature restoration measures? The University of Amsterdam and Radboud Universi…",
+   "source": "academictransfer",
+   "detail_read": true,
+   "score": 0,
+   "rating": "LOW",
+   "provisional": true,
+   "why": "Not scored: Dutch looks required, and it is not one of your working languages.",
+   "blockers": [
+    "Dutch looks required, and it is not one of your working languages"
+   ],
+   "key": "university-of-amsterdam-uva_phd-candidate-in-ecology-cyclic-water-leve-965f839d",
+   "track": "phd",
+   "gates": [
+    {
+     "gate": "funding",
+     "verdict": "UNVERIFIED",
+     "note": "International fees and stipend not confirmed in the post"
+    },
+    {
+     "gate": "timing",
+     "verdict": "FLAG",
+     "note": "12 days left: you submit 10 days early and referees need 7"
+    },
+    {
+     "gate": "language",
+     "verdict": "FAIL",
+     "note": "Dutch looks required, and it is not one of your working languages"
+    }
+   ],
+   "dims": {
+    "research": 46,
+    "supervisor": 60,
+    "funding": 60,
+    "eligibility": 75,
+    "career": 64
+   },
+   "strengths": [
+    "Topic: conservation, biodiversity"
+   ],
+   "gaps": [
+    "International fees and stipend not confirmed in the post",
+    "12 days left: you submit 10 days early and referees need 7"
+   ],
+   "id": "55d47057f793",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -1852,6 +2286,54 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Research Fellow - Fixed term contract until October 2029",
+   "url": "https://www.jobs.ac.uk/job/DTZ099/research-fellow-fixed-term-contract-until-october-2029",
+   "employer": "Birmingham City University",
+   "location": "Birmingham",
+   "deadline": "2027-01-04",
+   "snippet": "Salary: £46,140 to £52,206 per annum",
+   "source": "jobs_ac_uk_jobs",
+   "score": 50,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 50/100. Strengths: Pay about Rs 487,256 a month. Check: Birmingham: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "birmingham-city-university_research-fellow-fixed-term-contract-until-o-8a6585e1",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Birmingham: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 487,256 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 35,
+    "career": 47,
+    "security": 85
+   },
+   "strengths": [
+    "Pay about Rs 487,256 a month"
+   ],
+   "gaps": [
+    "Birmingham: silence is not permission; check visa sponsorship"
+   ],
+   "id": "7dcf5fc0a13b",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Project Manager",
    "url": "https://www.jobs.ac.uk/job/DTY523/project-manager",
    "employer": "Queen Mary University of London",
@@ -1947,6 +2429,58 @@
     "Aberdeen: silence is not permission; check visa sponsorship"
    ],
    "id": "7392c788a293",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Mid-Career Researcher in Cultural Connections between West-Africa and the Caribbean",
+   "url": "https://www.academictransfer.com/en/jobs/365673/mid-career-researcher-in-cultural-connections-between-west-africa-and-the-caribbean/",
+   "employer": "Royal Netherlands Academy of Arts and Sciences (KNAW)",
+   "location": "Leiden",
+   "deadline": "2027-01-05",
+   "snippet": "We are looking for a Mid-Career Researcher with a focus on cultural connections between West Africa and the Caribbean to join KITLV. What will you be doing? We are looking for a talented and passionate Mid-Career Researcher in the field of Humanities and Soci…",
+   "source": "academictransfer",
+   "detail_read": true,
+   "score": 76,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 76/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: interview, thematic, field. Check: Short or unpaid terms (intern); Leiden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "royal-netherlands-academy-of-arts-and-sciences-knaw_mid-career-researc-ea677d89",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Leiden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 71,
+    "experience": 85,
+    "career": 83,
+    "security": 65
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: interview, thematic, field"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Leiden: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "edff8b680ed9",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -2158,6 +2692,57 @@
     "Goma, Bunia, Beni: silence is not permission; check visa sponsorship"
    ],
    "id": "c1f4a14034c9",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Social Media Specialist",
+   "url": "https://careers.un.org/jobSearchDescription/290596?language=en",
+   "employer": "United Nations, Resident Coordinator System",
+   "location": "Minsk",
+   "deadline": "2027-01-05",
+   "snippet": "CON · Public Information",
+   "source": "un_careers",
+   "score": 46,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 46/100. Strengths: Matches your communication and media work; Skills named: field. Check: Short or unpaid terms (intern); Contract length not stated; Minsk: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "united-nations-resident-coordinator-system_social-media-specialist",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Minsk: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 55,
+    "career": 59,
+    "security": 25
+   },
+   "strengths": [
+    "Matches your communication and media work",
+    "Skills named: field"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Contract length not stated",
+    "Minsk: silence is not permission; check visa sponsorship"
+   ],
+   "id": "63344320fbc9",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -2424,6 +3009,55 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Research Associate: Biomedical and Clinical Systems Engineer",
+   "url": "https://www.jobs.ac.uk/job/DTY241/research-associate-biomedical-and-clinical-systems-engineer",
+   "employer": "Ulster University",
+   "location": "Belfast",
+   "deadline": "2027-01-06",
+   "snippet": "Salary: £33,680 to £41,908 Grade: 6/7",
+   "source": "jobs_ac_uk_jobs",
+   "score": 56,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 56/100. Strengths: Matches your monitoring, evaluation and research work. Check: Belfast: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "ulster-university_research-associate-biomedical-and-clinical-systems-engineer",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Belfast: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 85,
+    "career": 47,
+    "security": 55
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work"
+   ],
+   "gaps": [
+    "Belfast: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "831736e53b51",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Project Officer (Natural Sciences)",
    "url": "https://careers.unesco.org/job/Brasilia-Project-Officer-%28Natural-Sciences%29/1380770057/",
    "employer": "UNESCO",
@@ -2526,6 +3160,62 @@
     "Stockholm, Sweden: silence is not permission; check visa sponsorship"
    ],
    "id": "1c8bbbb4f5a0",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "ASSOCIATE PUBLIC INFORMATION OFFICER, P2",
+   "url": "https://careers.un.org/jobSearchDescription/290767?language=en",
+   "employer": "United Nations, Office for the Coordination of Humanitarian Affairs",
+   "location": "New York",
+   "deadline": "2027-01-06",
+   "snippet": "P-2 · Public Information",
+   "source": "un_careers",
+   "score": 42,
+   "rating": "LOW",
+   "provisional": true,
+   "why": "Job 42/100. Strengths: Matches your communication and media work; Skills named: interview, field. Check: Short or unpaid terms (intern, temporary); Contract length not stated; New York: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "united-nations-office-for-the-coordination-of-humanitarian-affairs_ass-5c725c44",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "PASS",
+     "note": "Asks for 2 years; you have about 4"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "New York: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 59,
+    "experience": 45,
+    "career": 59,
+    "security": 5
+   },
+   "strengths": [
+    "Matches your communication and media work",
+    "Skills named: interview, field"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern, temporary)",
+    "Contract length not stated",
+    "New York: silence is not permission; check visa sponsorship"
+   ],
+   "id": "7a11478aec9c",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -2886,6 +3576,57 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "PhD in Bird migration over sea",
+   "url": "https://www.academictransfer.com/en/jobs/366025/phd-in-bird-migration-over-sea/",
+   "employer": "University of Amsterdam (UvA)",
+   "location": "Amsterdam",
+   "deadline": "2027-01-07",
+   "snippet": "Are you interested in avian migration? Would you like to work on a project which has impact for energy transition and bird conservation? The Animal Movement Ecology group of the Institute of Biodiversity and Ecosystem Dynamics is looking for a highly motivate…",
+   "source": "academictransfer",
+   "detail_read": true,
+   "score": 66,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "PhD 66/100. Strengths: Topic: conservation, biodiversity, citizen science. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.",
+   "blockers": [],
+   "key": "university-of-amsterdam-uva_phd-in-bird-migration-over-sea",
+   "track": "phd",
+   "gates": [
+    {
+     "gate": "funding",
+     "verdict": "UNVERIFIED",
+     "note": "International fees and stipend not confirmed in the post"
+    },
+    {
+     "gate": "timing",
+     "verdict": "FLAG",
+     "note": "16 days left: you submit 10 days early and referees need 7"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "research": 54,
+    "supervisor": 60,
+    "funding": 60,
+    "eligibility": 75,
+    "career": 100
+   },
+   "strengths": [
+    "Topic: conservation, biodiversity, citizen science"
+   ],
+   "gaps": [
+    "International fees and stipend not confirmed in the post",
+    "16 days left: you submit 10 days early and referees need 7"
+   ],
+   "id": "525809ed9b3e",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "PhD Studentship - From Catchment to Coast: eDNA Surveillance of Eukaryotic Parasites in Aquatic Environments",
    "url": "https://www.jobs.ac.uk/job/DTQ519/phd-studentship-from-catchment-to-coast-edna-surveillance-of-eukaryotic-parasites-in-aquatic-environments",
    "employer": "University of Exeter",
@@ -3198,6 +3939,56 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Evaluation and Sector Impact Lead (CALT)",
+   "url": "https://www.jobs.ac.uk/job/DUA241/evaluation-and-sector-impact-lead-calt",
+   "employer": "Imperial College London",
+   "location": "London, Hybrid",
+   "deadline": "2027-01-10",
+   "snippet": "Salary: £76,313 to £82,954 per annum",
+   "source": "jobs_ac_uk_jobs",
+   "score": 69,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 69/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation; Pay about Rs 774,237 a month. Check: London, Hybrid: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "imperial-college-london_evaluation-and-sector-impact-lead-calt",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "London, Hybrid: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 774,237 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 85,
+    "career": 59,
+    "security": 85
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation",
+    "Pay about Rs 774,237 a month"
+   ],
+   "gaps": [
+    "London, Hybrid: silence is not permission; check visa sponsorship"
+   ],
+   "id": "9bc030b651b0",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Senior Research Associate in Structural Materials",
    "url": "https://www.jobs.ac.uk/job/DTX442/senior-research-associate-in-structural-materials",
    "employer": "University of Bristol",
@@ -3302,6 +4093,57 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Scientist for a Life Science Company in Uppsala",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31882702",
+   "employer": "Academic Resource AB",
+   "location": "Uppsala, Sweden",
+   "deadline": "2027-01-10",
+   "snippet": "Academic Resource is currently seeking a Scientist for a Life Science company in Uppsala, Sweden. The position is an initial 6-month consultancy assignment, with good possibility of extension. Scope: Full-time, on-site Location: Uppsala, Sweden Start date: Preferably at the end o",
+   "source": "platsbanken",
+   "score": 55,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 55/100. Strengths: Matches your climate, environment and policy work; Skills named: interview. Check: Short or unpaid terms (6-month); Uppsala, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "academic-resource-ab_scientist-for-a-life-science-company-in-uppsala",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Uppsala, Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 50,
+    "career": 59,
+    "security": 65
+   },
+   "strengths": [
+    "Matches your climate, environment and policy work",
+    "Skills named: interview"
+   ],
+   "gaps": [
+    "Short or unpaid terms (6-month)",
+    "Uppsala, Sweden: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "4bd8241b8f70",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "SUSTAINABLE DEVELOPMENT OFFICER (PARTNERSHIPS), P3",
    "url": "https://careers.un.org/jobSearchDescription/289905?language=en",
    "employer": "United Nations, Resident Coordinator System",
@@ -3354,6 +4196,161 @@
     "Banjul: silence is not permission; check visa sponsorship"
    ],
    "id": "282540467c4e",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Climate and Housing Specialist",
+   "url": "https://careers.un.org/jobSearchDescription/290437?language=en",
+   "employer": "United Nations, United Nations Human Settlements Programme",
+   "location": "Montreal",
+   "deadline": "2027-01-11",
+   "snippet": "CON",
+   "source": "un_careers",
+   "score": 74,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 74/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, qualitative, data analysis, stakeholder. Check: Short or unpaid terms (intern); Contract length not stated; Montreal: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "united-nations-united-nations-human-settlements-programme_climate-and--7b2f3b85",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "PASS",
+     "note": "Asks for 2 years; you have about 4"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Montreal: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 95,
+    "experience": 75,
+    "career": 100,
+    "security": 25
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation, qualitative, data analysis, stakeholder"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Contract length not stated",
+    "Montreal: silence is not permission; check visa sponsorship"
+   ],
+   "id": "3d8d76dba080",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Open Science Specialist",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31849044",
+   "employer": "CERN",
+   "location": "Sweden",
+   "deadline": "2027-01-11",
+   "snippet": "What you'll do In close collaboration with the CIO Office, stakeholders across CERN, and the broader research community, you will contribute towards defining the strategic direction of Open Science at CERN and, as part of the Scientific Information Service, overseeing its impleme",
+   "source": "platsbanken",
+   "score": 64,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 64/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: stakeholder, field, monitoring. Check: Short or unpaid terms (intern); Contract length not stated; Sweden: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "cern_open-science-specialist",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 71,
+    "experience": 75,
+    "career": 83,
+    "security": 25
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: stakeholder, field, monitoring"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Contract length not stated",
+    "Sweden: silence is not permission; check visa sponsorship"
+   ],
+   "id": "31c68c5edc28",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "REF Impact Associate",
+   "url": "https://www.jobs.ac.uk/job/DUA471/ref-impact-associate",
+   "employer": "University of Oxford",
+   "location": "Oxford",
+   "deadline": "2027-01-11",
+   "snippet": "Salary: £40,178 to £48,700 per annum: Grade 07S",
+   "source": "jobs_ac_uk_jobs",
+   "score": 50,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 50/100. Strengths: Pay about Rs 454,533 a month. Check: Oxford: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "university-of-oxford_ref-impact-associate",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Oxford: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 454,533 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 35,
+    "career": 47,
+    "security": 85
+   },
+   "strengths": [
+    "Pay about Rs 454,533 a month"
+   ],
+   "gaps": [
+    "Oxford: silence is not permission; check visa sponsorship"
+   ],
+   "id": "90932fc4c9c0",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -3608,6 +4605,100 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Nuffield / Swiss National Science Foundation Research Officer in AI and Computational Social Science",
+   "url": "https://www.jobs.ac.uk/job/DTZ563/nuffield-swiss-national-science-foundation-research-officer-in-ai-and-computational-social-science",
+   "employer": "Nuffield College",
+   "location": "Oxford",
+   "deadline": "2027-01-15",
+   "snippet": "Salary: £34,495 to £46,569 per annum",
+   "source": "jobs_ac_uk_jobs",
+   "score": 63,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 434,644 a month. Check: Oxford: silence is not permission; check visa sponsorship.",
+   "blockers": [],
+   "key": "nuffield-college_nuffield-swiss-national-science-foundation-research-o-8c0f6c0a",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Oxford: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "PASS",
+     "note": "Pays about Rs 434,644 a month"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 85,
+    "career": 47,
+    "security": 85
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Pay about Rs 434,644 a month"
+   ],
+   "gaps": [
+    "Oxford: silence is not permission; check visa sponsorship"
+   ],
+   "id": "6e0b84493cbb",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "PhD position Climate neutral mobility",
+   "url": "https://www.academictransfer.com/en/jobs/366631/phd-position-climate-neutral-mobility/",
+   "employer": "University of Groningen",
+   "location": "Groningen",
+   "deadline": "2027-01-16",
+   "snippet": "Are you excited about applying theoretical knowledge to real-life problems? Do you want to contribute to research addressing a societal transition towards climate neutral mobility and collaborate in an interdisciplinary project including many practitioners? T…",
+   "source": "academictransfer",
+   "detail_read": true,
+   "score": 55,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "PhD 55/100. Strengths: Topic: behaviour change. Check: International fees and stipend not confirmed in the post.",
+   "blockers": [],
+   "key": "university-of-groningen_phd-position-climate-neutral-mobility",
+   "track": "phd",
+   "gates": [
+    {
+     "gate": "funding",
+     "verdict": "UNVERIFIED",
+     "note": "International fees and stipend not confirmed in the post"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "research": 53,
+    "supervisor": 40,
+    "funding": 60,
+    "eligibility": 65,
+    "career": 64
+   },
+   "strengths": [
+    "Topic: behaviour change"
+   ],
+   "gaps": [
+    "International fees and stipend not confirmed in the post"
+   ],
+   "id": "265388e61dbf",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "Research Fellow in Applied Economics and Policy Evaluation",
    "url": "https://www.jobs.ac.uk/job/DUA432/research-fellow-in-applied-economics-and-policy-evaluation",
    "employer": "University of Warwick",
@@ -3705,6 +4796,108 @@
     "Pay not stated; ask before applying"
    ],
    "id": "5f2261f9173e",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Examinations Coordinator to the Stockholm School of Economics",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31892581",
+   "employer": "Handelshögskolan i Stockholm",
+   "location": "Stockholm, Sweden",
+   "deadline": "2027-01-17",
+   "snippet": "The Education Office (EdO) is one of SSE’s Professional Services units and consists of around 58 colleagues. As a central part of the SSE journey, we support and develop key academic services for students and stakeholders across our BSc, MSc, and PhD programs. Our work spans asse",
+   "source": "platsbanken",
+   "score": 60,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 60/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: stakeholder. Check: Short or unpaid terms (intern); Stockholm, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "handelsh-gskolan-i-stockholm_examinations-coordinator-to-the-stockholm-b4006c13",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Stockholm, Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 75,
+    "career": 83,
+    "security": 35
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: stakeholder"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Stockholm, Sweden: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "cb3331b76b7b",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Digital Examination Operations Coordinator",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31892688",
+   "employer": "Handelshögskolan i Stockholm",
+   "location": "Stockholm, Sweden",
+   "deadline": "2027-01-17",
+   "snippet": "The Education Office (EdO) is one of SSE’s Professional Services units and consists of around 58 colleagues. As a central part of the SSE journey, we support and develop key academic services for students and stakeholders across our BSc, MSc, and PhD programs. Our work spans asse",
+   "source": "platsbanken",
+   "score": 57,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 57/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: stakeholder. Check: Short or unpaid terms (intern); Stockholm, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "handelsh-gskolan-i-stockholm_digital-examination-operations-coordinator",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Stockholm, Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 75,
+    "career": 71,
+    "security": 35
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: stakeholder"
+   ],
+   "gaps": [
+    "Short or unpaid terms (intern)",
+    "Stockholm, Sweden: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "58b06e28738e",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -3965,6 +5158,56 @@
    "last_seen": "2026-12-22"
   },
   {
+   "title": "Educational Impact Evaluation Researcher",
+   "url": "https://www.jobs.ac.uk/job/DTX879/educational-impact-evaluation-researcher",
+   "employer": "Oxford Brookes University",
+   "location": "Oxford",
+   "deadline": "2027-01-19",
+   "snippet": "Salary: £37,369 rising annually to £40,704 pro rata",
+   "source": "jobs_ac_uk_jobs",
+   "score": 64,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "Job 64/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation. Check: Oxford: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "oxford-brookes-university_educational-impact-evaluation-researcher",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Oxford: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 85,
+    "career": 71,
+    "security": 55
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation"
+   ],
+   "gaps": [
+    "Oxford: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "6217cd3a5a66",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
    "title": "PARTNERSHIPS OFFICER, P4",
    "url": "https://careers.un.org/jobSearchDescription/289286?language=en",
    "employer": "United Nations, Resident Coordinator System",
@@ -4180,6 +5423,51 @@
     "Geneva: silence is not permission; check visa sponsorship"
    ],
    "id": "306d89abc0e9",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "PhD position in low-power edge AI for wildlife monitoring",
+   "url": "https://www.academictransfer.com/en/jobs/366593/phd-position-in-low-power-edge-ai-for-wildlife-monitoring/",
+   "employer": "University of Twente (UT)",
+   "location": "Enschede",
+   "deadline": "2027-01-31",
+   "snippet": "How can a network of wildlife sensors adapt to fluctuations in available energy and connectivity without introducing bias into ecological observations? A camera that conserves power by sampling less often at night, for example, may systematically underestimat…",
+   "source": "academictransfer",
+   "detail_read": true,
+   "score": 65,
+   "rating": "COMPETITIVE",
+   "provisional": true,
+   "why": "PhD 65/100. Strengths: Topic: wildlife, conservation, biodiversity, camera trap. Check: International fees and stipend not confirmed in the post.",
+   "blockers": [],
+   "key": "university-of-twente-ut_phd-position-in-low-power-edge-ai-for-wildlife-75a4872a",
+   "track": "phd",
+   "gates": [
+    {
+     "gate": "funding",
+     "verdict": "UNVERIFIED",
+     "note": "International fees and stipend not confirmed in the post"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "research": 79,
+    "supervisor": 60,
+    "funding": 60,
+    "eligibility": 65,
+    "career": 52
+   },
+   "strengths": [
+    "Topic: wildlife, conservation, biodiversity, camera trap"
+   ],
+   "gaps": [
+    "International fees and stipend not confirmed in the post"
+   ],
+   "id": "7b676b9a08d8",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
@@ -4429,6 +5717,62 @@
     "Pay not stated; ask before applying"
    ],
    "id": "b704ac72f2e2",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22"
+  },
+  {
+   "title": "Senior Scientist, Oligonucleotide Therapeutics",
+   "url": "https://arbetsformedlingen.se/platsbanken/annonser/31877404",
+   "employer": "BioArctic AB",
+   "location": "Stockholm, Sweden",
+   "deadline": "2027-06-18",
+   "snippet": "Would you like to contribute to the development of oligonucleotide therapeutics for diseases of the brain? BioArctic is expanding its research activities within oligonucleotide therapeutics, exploring the potential of combining these modalities with its proprietary BrainTransport",
+   "source": "platsbanken",
+   "score": 68,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 68/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation. Check: Senior title; years asked not stated; Stockholm, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "bioarctic-ab_senior-scientist-oligonucleotide-therapeutics",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "experience",
+     "verdict": "FLAG",
+     "note": "Senior title; years asked not stated"
+    },
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Stockholm, Sweden: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 47,
+    "experience": 75,
+    "career": 83,
+    "security": 65
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work",
+    "Skills named: evaluation"
+   ],
+   "gaps": [
+    "Senior title; years asked not stated",
+    "Stockholm, Sweden: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "c5f423ab5990",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22"
   },
