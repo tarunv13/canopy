@@ -7,7 +7,7 @@
 
 **Website:** [tarunv13.github.io/jobs4conservation](https://tarunv13.github.io/jobs4conservation/) · **Live demo:** [radar with made-up posts](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json)
 
-**A weekly job and PhD radar for wildlife, conservation and environment careers.**
+**A weekly job and PhD radar for wildlife, conservation and environment careers: an AI for social good initiative.**
 
 Jobs4Conservation reads the job boards and the newsletters you already receive, throws out what you cannot take
 (wrong language, no visa, pay below your floor, deadline passed), and scores the rest against your own

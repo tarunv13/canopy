@@ -1,5 +1,8 @@
 # Why Jobs4Conservation exists
 
+Jobs4Conservation is an AI for social good initiative, and part of a wider effort to build a community network
+that links conservation work to the people who can do it.
+
 ## Vision
 
 Every paid opening in wildlife, conservation and environment work reaches the people who can take it, in time,
@@ -32,6 +35,11 @@ Jobs4Conservation cannot create jobs, and it does not pretend to. It works on li
 newsletters you already receive, in one place, every week. It checks the deal-breakers first, and when a post says
 nothing about visas or funding, it marks that as "not stated" rather than as a yes. It then ranks the rest against
 your own profile, so the few posts worth an evening of work reach the top.
+
+AI has a narrow and stated role in this. Plain, checkable rules do the gating and the scoring, so anyone can see
+why a post ranked where it did. AI comes in at the end: Claude reads the few top posts in full and explains what
+they ask for, so a person spends the evening on the right applications. It is AI for social good in that bounded
+sense: it saves the reader's time and widens who sees an opening; it does not decide who gets the job.
 
 Three commitments follow from the vision:
 

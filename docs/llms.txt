@@ -1,6 +1,6 @@
 # Jobs4Conservation
 
-> Free, open-source weekly job and PhD radar for wildlife, conservation and environment careers. It reads public job boards and the conservation newsletters in a user's own inbox, removes posts the user cannot take (work rights, pay floor, funding for international students, language, deadline), and ranks the rest against the user's profile. Runs on GitHub Actions; MIT licence.
+> An AI for social good initiative. Free, open-source weekly job and PhD radar for wildlife, conservation and environment careers. It reads public job boards and the conservation newsletters in a user's own inbox, removes posts the user cannot take (work rights, pay floor, funding for international students, language, deadline), and ranks the rest against the user's profile. Runs on GitHub Actions; MIT licence.
 
 Jobs4Conservation does not host jobs and does not apply for jobs. It is a personal filter that sits on top of many sources at once. Machine ratings are capped at COMPETITIVE; a person, or Claude reading the full posting, decides STRONG.
 
