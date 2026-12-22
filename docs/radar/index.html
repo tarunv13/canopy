@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jobs4Conservation demo: a sifted feed of conservation jobs and PhDs</title>
-<meta name="description" content="Live demo of the Jobs4Conservation radar with made-up posts: filter jobs and PhDs by rating, see gates, scores, strengths and what to check.">
+<title>This week's conservation jobs and PhDs | Jobs4Conservation</title>
+<meta name="description" content="Wildlife, conservation and environment jobs and PhDs gathered this week from public boards and newsletters. Search them, filter jobs or PhDs, and sort by closing date.">
 <link rel="canonical" href="https://tarunv13.github.io/jobs4conservation/radar/">
-<meta property="og:title" content="Jobs4Conservation demo radar">
-<meta property="og:description" content="A sifted feed of conservation jobs and PhDs, with gates and scores. Made-up posts.">
+<meta property="og:title" content="This week's conservation jobs and PhDs">
+<meta property="og:description" content="Wildlife, conservation and environment jobs and PhDs in one weekly list.">
 <meta property="og:image" content="https://tarunv13.github.io/jobs4conservation/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -35,36 +35,21 @@
   input[type=search], select { font: inherit; color: var(--ink); background: var(--card);
          border: 1px solid var(--line); border-radius: 2px; padding: 6px 14px; }
   input[type=search] { flex: 1 1 220px; }
-  label.chk { color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
   main { max-width: 980px; margin: 0 auto; padding: 12px 20px 60px; }
   .stats { color: var(--muted); margin: 6px 0 14px; }
   .card { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 2px; padding: 16px 18px;
           margin: 0 0 12px; transition: border-color .26s cubic-bezier(.2,.7,.1,1), box-shadow .26s cubic-bezier(.2,.7,.1,1); }
-  .card.r-COMPETITIVE, .card.r-STRONG { border-left-color: var(--pine); }
-  .card.r-STRETCH { border-left-color: #B9C4BB; }
   .card:hover { box-shadow: 0 6px 18px rgba(23,33,27,.07); }
   #list { min-height: 100vh; }
-  .sbar { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-family: "Plex Mono", ui-monospace, monospace; font-size: 14px; color: var(--pine); font-weight: 500; }
-  .sbar i { display: block; width: 64px; height: 5px; background: #E3E7E0; position: relative; }
-  .sbar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--pine); }
   .ctop { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
   .chip { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 2px; white-space: nowrap; }
-  .COMPETITIVE, .STRONG { background: var(--pine-soft); color: var(--pine); }
-  .STRETCH { background: var(--amber-soft); color: var(--amber); }
-  .LOW { background: var(--grey-soft); color: var(--muted); }
   .track { background: var(--grey-soft); color: var(--ink); }
-  .score { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .from { color: var(--pine); border: 1px solid var(--line); }
   .title { display: inline-block; padding: 3px 0; font-family: "Plex Mono", ui-monospace, monospace; font-size: 16.5px; font-weight: 500; color: var(--ink); text-decoration: none;
            background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .32s cubic-bezier(.2,.7,.1,1); }
   .title:hover, .title:focus-visible { background-size: 100% 1.5px; }
+  .title, #src { overflow-wrap: anywhere; }
   .meta { color: var(--muted); margin: 4px 0 8px; }
-  .why { margin: 0 0 10px; }
-  .gates { display: flex; flex-wrap: wrap; gap: 6px; }
-  .gate { font-size: 12.5px; padding: 2px 8px; border-radius: 2px; cursor: help; }
-  .gate.PASS { color: var(--pine); padding-left: 0; }
-  .gate.PASS::before { content: "\2713  "; }
-  .gate.FLAG, .gate.UNVERIFIED, .gate.FAIL { color: var(--amber); background: var(--amber-soft); border: 1.5px solid var(--amber); rotate: -2deg; }
-  .gate.FAIL { text-decoration: line-through; }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
   main a { color: var(--pine); }
 </style>
@@ -81,8 +66,6 @@
   .seg button, input, select { min-height: 36px; }
   .card { font-family: "Atkinson", system-ui, sans-serif; }
   .card h2, .card h3 { font-family: "Plex Mono", ui-monospace, monospace; font-weight: 500; letter-spacing: 0; }
-  .gate { font-family: "Plex Mono", ui-monospace, monospace; }
-  .chk { cursor: pointer; }
   @media (max-width: 700px) { .bar { position: static; } }
 </style>
 </head>
@@ -97,18 +80,16 @@
     <nav class="nav" aria-label="Main">
       <a class="wide" href="../#how">How it works</a>
       <a class="opt" href="../#why">Why</a>
-      <a class="opt" href="../#ai">AI</a>
-      <a href="./" aria-current="page">Demo</a>
-      <a class="opt" href="../brand/">Brand kit</a>
+      <a href="./" aria-current="page">Jobs</a>
       <a href="https://github.com/tarunv13/jobs4conservation">GitHub</a>
     </nav>
   </header>
 </div>
 <div class="intro">
-  <p class="label" style="margin:0 0 10px">Live demo</p>
-  <h1>This week's feed, sifted.</h1>
-  <p class="sub">Wildlife, conservation and environment jobs and PhDs, checked against a profile.
-    Machine ratings are a first sift: open a post before you trust one.</p>
+  <p class="label" style="margin:0 0 10px">Updated every Monday</p>
+  <h1>This week's conservation jobs and PhDs.</h1>
+  <p class="sub">Gathered from public boards and newsletters. Duplicates, courses and volunteer posts are removed.
+    Open a post and read it in full before you apply.</p>
 </div>
 <div class="bar"><div class="controls">
   <div class="seg" role="group" aria-label="Track">
@@ -116,13 +97,11 @@
     <button data-track="job" aria-pressed="false">Jobs</button>
     <button data-track="phd" aria-pressed="false">PhDs</button>
   </div>
-  <input type="search" id="q" placeholder="Search title, employer, place, why" aria-label="Search">
+  <input type="search" id="q" placeholder="Search title, employer, place" aria-label="Search">
   <select id="sort" aria-label="Sort">
-    <option value="score">Best score first</option>
     <option value="deadline">Closing soonest</option>
     <option value="new">Newest first</option>
   </select>
-  <label class="chk"><input type="checkbox" id="low"> show LOW</label>
 </div></div>
 <main id="main">
   <p class="stats" id="stats">Loading the feed...</p>
@@ -133,7 +112,6 @@
     <p class="word" aria-hidden="true"><b>Jobs4</b>Conservation</p>
     <nav aria-label="Footer">
       <a href="../">Home</a>
-      <a href="../brand/">Brand kit</a>
       <a href="https://github.com/tarunv13/jobs4conservation">Source on GitHub</a>
     </nav>
     <p class="fine"><span>Feed: <span id="src"></span></span><span>An AI for social good initiative</span><span>MIT licence</span></p>
@@ -152,9 +130,8 @@
     }
     return "../../out/opportunities.json";
   }
-  var state = { track: "all", q: "", sort: "score", low: false, items: [] };
+  var state = { track: "all", q: "", sort: "deadline", items: [] };
   var list = document.getElementById("list"), stats = document.getElementById("stats");
-  var RANK = { STRONG: 0, COMPETITIVE: 1, STRETCH: 2, LOW: 3 };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -162,18 +139,17 @@
     if (text != null) n.textContent = text;  // posts are untrusted: never innerHTML
     return n;
   }
+  var SOURCE = { un_careers: "UN Careers", unesco: "UNESCO", unicef: "UNICEF", cimmyt: "CIMMYT", jobs_ac_uk: "jobs.ac.uk", jobs_ac_uk_jobs: "jobs.ac.uk",
+    academictransfer: "AcademicTransfer", nature_careers: "Nature Careers", tudelft: "TU Delft", platsbanken: "Platsbanken",
+    bluesky: "Bluesky", email_alerts: "email alert" };
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
 
   function card(it) {
-    var c = el("article", "card r-" + (it.rating || "LOW"));
+    var c = el("article", "card");
     var top = el("div", "ctop");
-    top.appendChild(el("span", "chip " + (it.rating || "LOW"), it.rating || "LOW"));
     top.appendChild(el("span", "chip track", it.track === "phd" ? "PhD" : it.track === "job" ? "Job" : "Other"));
-    if (it.newsletter) top.appendChild(el("span", "chip track", it.newsletter));
-    var sb = el("span", "sbar"); var bar = el("i"); bar.style.setProperty("--w", (it.score || 0) + "%");
-    sb.appendChild(bar); sb.appendChild(el("span", "", it.score != null ? String(it.score) : "?"));
-    sb.setAttribute("aria-label", "score " + (it.score != null ? it.score : "unknown") + " out of 100");
-    top.appendChild(sb);
+    var from = it.newsletter || SOURCE[it.source] || it.source;
+    if (from) top.appendChild(el("span", "chip from", from));
     c.appendChild(top);
     var href = safeUrl(it.url);
     var t = el(href ? "a" : "span", "title", it.title || "Untitled");
@@ -181,15 +157,6 @@
     c.appendChild(t);
     c.appendChild(el("div", "meta", [it.employer || "Employer not given", it.location || "place not given",
       it.deadline ? "closes\u00a0" + String(it.deadline).replace(/-/g, "\u2011") : "deadline not found"].join("  ·  ")));
-    if (it.why) c.appendChild(el("p", "why", it.why));
-    var g = el("div", "gates");
-    (it.gates || []).forEach(function (x) {
-      var words = { PASS: x.gate + " ok", UNVERIFIED: x.gate + " not stated", FLAG: x.gate + ": check", FAIL: x.gate + " fails" };
-      var p = el("span", "gate " + x.verdict, words[x.verdict] || (x.gate + ": " + x.verdict));
-      p.title = x.note || "";
-      g.appendChild(p);
-    });
-    c.appendChild(g);
     return c;
   }
 
@@ -197,17 +164,15 @@
     var q = state.q.toLowerCase();
     var rows = state.items.filter(function (it) {
       if (state.track !== "all" && it.track !== state.track) return false;
-      if (!state.low && it.rating === "LOW") return false;
       if (!q) return true;
-      return [it.title, it.employer, it.location, it.why].join(" ").toLowerCase().indexOf(q) !== -1;
+      return [it.title, it.employer, it.location, it.newsletter, it.source].join(" ").toLowerCase().indexOf(q) !== -1;
     });
     rows.sort(function (a, b) {
-      if (state.sort === "deadline") return (a.deadline || "9999").localeCompare(b.deadline || "9999");
       if (state.sort === "new") return (b.first_seen || "").localeCompare(a.first_seen || "");
-      return (RANK[a.rating] - RANK[b.rating]) || ((b.score || 0) - (a.score || 0));
+      return (a.deadline || "9999").localeCompare(b.deadline || "9999");
     });
     list.replaceChildren.apply(list, rows.map(card));
-    if (!rows.length) list.appendChild(el("p", "empty", "Nothing matches. Try All, clear the search, or show LOW."));
+    if (!rows.length) list.appendChild(el("p", "empty", "Nothing matches. Try All, or clear the search."));
     var jobs = state.items.filter(function (i) { return i.track === "job"; }).length;
     var other = state.items.length - jobs;
     stats.textContent = (state.note || "") + rows.length + " shown of " + state.items.length + " open posts (" + jobs + (jobs === 1 ? " job, " : " jobs, ") +
@@ -223,7 +188,6 @@
   });
   document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
   document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
-  document.getElementById("low").addEventListener("change", function (e) { state.low = e.target.checked; render(); });
 
   var url = feedUrl();
   document.getElementById("src").textContent = url;

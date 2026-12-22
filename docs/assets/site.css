@@ -79,25 +79,19 @@ p a:hover, li a:hover, dd a:hover, details a:hover { text-decoration-thickness: 
 .digest li.is-struck .t { color: #5E6A62; }
 .digest li.is-struck .t::after { transform: scaleX(1); }
 .digest .tag { font-size: 12px; white-space: nowrap; }
+.digest .src { color: var(--canopy); font-weight: 500; }
 .digest .stamp { color: var(--ochre); border: 1.5px solid var(--ochre); padding: 1px 6px; border-radius: var(--r); background: var(--ochre-soft); opacity: 0; }
 .digest li.is-gated .stamp { opacity: 1; }
 .digest li.is-gated .t { color: #5E6A62; }
-.digest .score { display: inline-flex; align-items: center; gap: 8px; color: var(--canopy); font-weight: 500; opacity: 0; }
-.digest .bar { width: 56px; height: 6px; background: var(--canopy-soft); border-radius: 1px; overflow: hidden; }
-.digest .bar i { display: block; height: 100%; background: var(--canopy); width: var(--w, 0%); transform-origin: left; }
 .digest li.is-kept { font-weight: 500; }
 .digest li.is-kept .t { color: var(--bark); }
-.digest li.is-kept .score { opacity: 1; }
-.digest li.is-low .t { color: #5E6A62; }
-.digest li.is-low .score { opacity: 1; color: var(--lichen); }
-.digest li.is-low .bar i { background: var(--lichen); }
 .digest li.is-kept::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; background: var(--canopy); }
 .reader { position: absolute; left: 0; right: 0; height: 2px; background: var(--canopy); opacity: 0; pointer-events: none; }
 .digest-foot { padding: 10px 16px 12px; border-top: 1px dashed var(--rule); font-family: var(--mono); font-size: 12.5px; color: var(--lichen); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 1px; }
 .legend .k::before { background: var(--canopy); } .legend .g::before { background: var(--ochre); } .legend .s::before { background: var(--lichen); }
-@media (max-width: 520px) { .digest li { font-size: 12.5px; padding: 6px 12px; } .digest .bar { width: 34px; } }
+@media (max-width: 520px) { .digest li { font-size: 12.5px; padding: 6px 12px; } }
 
 /* sections */
 section { padding: clamp(56px, 8vw, 112px) 0; border-top: 1px solid var(--rule); }

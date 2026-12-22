@@ -5,14 +5,14 @@
   var list = digest.querySelector("ol");
   var reader = digest.querySelector(".reader");
   var rows = Array.prototype.slice.call(list.children);
-  var order = { kept: 0, low: 1, gated: 2, struck: 3 };
+  var order = { kept: 0, gated: 1, struck: 2 };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gsap = window.gsap;
 
   function sorted() {
     return rows.slice().sort(function (a, b) {
       var k = order[a.dataset.kind] - order[b.dataset.kind];
-      return k || (+b.dataset.score || 0) - (+a.dataset.score || 0);
+      return k || rows.indexOf(a) - rows.indexOf(b);
     });
   }
   function settleOrder() { sorted().forEach(function (r) { list.appendChild(r); }); }
@@ -24,7 +24,7 @@
   // From here the page plays the sift. Reset every row to "unread".
   digest.classList.add("js");
   rows.forEach(function (r) {
-    r.classList.remove("is-struck", "is-gated", "is-kept", "is-low");
+    r.classList.remove("is-struck", "is-gated", "is-kept");
     var s = document.createElement("span");
     s.className = "strike"; s.setAttribute("aria-hidden", "true");
     r.querySelector(".t").appendChild(s);
@@ -33,7 +33,7 @@
   style.textContent =
     ".digest.js .t::after{display:none}" +
     ".digest .strike{position:absolute;left:0;right:0;top:52%;height:1.5px;background:#59665D;transform:scaleX(0);transform-origin:left}" +
-    ".digest.js li .score,.digest.js li .stamp{opacity:0}";
+    ".digest.js li .src,.digest.js li .stamp{opacity:0}";
   document.head.appendChild(style);
 
   function rowY(r) { return r.offsetTop + list.offsetTop + r.offsetHeight - 3; }
@@ -56,14 +56,12 @@
         .to(r.querySelector(".t"), { color: "#5E6A62", duration: 0.3 }, at + 0.1)
         .add(function () { r.classList.add("is-gated"); }, at + 0.4);
     } else {
-      var sc = r.querySelector(".score"), bar = r.querySelector(".bar i");
-      tl.to(sc, { opacity: 1, duration: 0.26 }, at + 0.05)
-        .fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 0.52 }, at + 0.05)
-        .add(function () { r.classList.add(kind === "kept" ? "is-kept" : "is-low"); }, at + 0.3);
+      tl.fromTo(r.querySelector(".src"), { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.32 }, at + 0.05)
+        .add(function () { r.classList.add("is-kept"); }, at + 0.3);
     }
   });
 
-  // FLIP: the kept lines rise to the top, best first.
+  // FLIP: the kept lines rise to the top, in the order they were read.
   tl.to(reader, { opacity: 0, duration: 0.2 }, "+=0.15");
   tl.add(function () {
     var first = rows.map(function (r) { return r.getBoundingClientRect().top; });

@@ -5,31 +5,26 @@
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tarunv13/jobs4conservation)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2f6b45.svg)](LICENSE)
 
-**Website:** [tarunv13.github.io/jobs4conservation](https://tarunv13.github.io/jobs4conservation/) · **Live demo:** [radar with made-up posts](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json) · **Brand kit:** [logo, colours, social images](https://tarunv13.github.io/jobs4conservation/brand/)
+**Website:** [tarunv13.github.io/jobs4conservation](https://tarunv13.github.io/jobs4conservation/) · **This week's jobs:** [the live list](https://tarunv13.github.io/jobs4conservation/radar/)
 
 **A weekly job and PhD radar for wildlife, conservation and environment careers: an AI for social good initiative.**
 
-Jobs4Conservation reads the job boards and the newsletters you already receive, throws out what you cannot take
-(wrong language, no visa, pay below your floor, deadline passed), and scores the rest against your own
-profile. Every Monday you get one short digest: the posts worth opening, why each one made the cut, and
-what to check before you apply.
+Jobs4Conservation reads the job boards and the newsletters you already receive, removes duplicates, courses,
+volunteer posts and everything outside your fields, and throws out what you cannot take (wrong language,
+no visa, pay below your floor, deadline passed). Every Monday you get one short list, closing soonest
+first, with a link to each post.
 
 It runs free on GitHub Actions, uses only the Python standard library plus BeautifulSoup, and never
 logs in to a job site or works around a bot check.
 
 ```
-[COMPETITIVE] [JOB] Programme Officer, Wildlife Trade
+[JOB] Programme Officer, Wildlife Trade
   TRAFFIC; New Delhi, India; deadline 2027-01-20
-  Job 78/100. Strengths: Employer on your list: TRAFFIC; Matches your wildlife trade and crime work;
-  Skills named: monitoring; Pay about Rs 150,000 a month.
+  from YETI: https://example.org/programme-officer
 
-[STRETCH] [PhD] Fully funded PhD studentship: people, rivers and the values of a wild plant
+[PhD] Fully funded PhD studentship: people, rivers and the values of a wild plant
   Example University; Christchurch, New Zealand; deadline 2027-01-31
-  PhD 56/100. Strengths: Topic: conservation, biodiversity.
-  Check: International fees and stipend not confirmed in the post.
-
-[LOW] [JOB] Postdoctoral Research Scientist, Wetland Carbon
-  Not scored: Needs a completed PhD.
+  from jobs.ac.uk: https://example.org/phd-rivers
 ```
 
 *(Example output with made-up posts.)*
@@ -44,8 +39,7 @@ people who can take it, in time, with the facts that decide whether they can. Re
 [vision and the evidence behind it](VISION.md).
 
 Jobs4Conservation treats your inbox as a source, not a pile. It parses the newsletters line by line, then applies
-the discipline a selection panel would: deal-breakers first, scoring second, and silence counted as
-"not stated" rather than as a yes.
+your own deal-breakers, with silence counted as "not stated" rather than as a yes.
 
 ## What it reads
 
@@ -72,11 +66,10 @@ fields in your profile. UNV is not read: its listings sit behind its sign-in app
 Adding a newsletter takes one line of config and, for a new layout, one small parser. See
 [docs/ADDING_A_NEWSLETTER.md](docs/ADDING_A_NEWSLETTER.md).
 
-## How a post is judged
+## Which posts stay on the list
 
-Jobs4Conservation sorts each post into a **job** or a **PhD**, then runs two stages.
-
-**1. Gates (pass, fail, flag or unverified).** A failed gate ends the scoring.
+Jobs4Conservation sorts each post into a **job** or a **PhD**. A post stays when it is in one of your
+lines of work and breaks none of your deal-breakers:
 
 | Jobs | PhDs |
 | :--- | :--- |
@@ -89,16 +82,10 @@ Jobs4Conservation sorts each post into a **job** or a **PhD**, then runs two sta
 | Pay at or above your floor, converted to your currency | Grade bar stated (flagged, so you read their equivalence) |
 | No language you do not speak | No language you do not speak |
 
-**2. Rubric (0 to 100).** Jobs: skills 25, experience by line of work 25, career fit 25, security and pay 25.
-PhDs: research fit 30, supervisor signal 20, funding certainty 20, eligibility 15, career 15.
-
 Lines of work in the example profile: wildlife trade and crime; wildlife and protected areas; monitoring,
 evaluation and research; behaviour change and engagement; biodiversity, sustainability and ESG;
-conservation data, GIS and AI; climate, environment and policy; communication and media. A list of
-target employers (WWF, WCS, TRAFFIC, IUCN, UNEP, ATREE, NCF and about fifty more) adds to career fit.
-
-Bands: COMPETITIVE 60+, STRETCH 45 to 59, LOW below 45. **The machine never says STRONG.** That word is
-kept for a person, or for Claude reading the whole posting (see below).
+conservation data, GIS and AI; climate, environment and policy; communication and media. Change them in
+your profile, and add the employers you would like to hear from.
 
 ## Quick start
 
@@ -120,22 +107,22 @@ Run it on your own machine:
 ```bash
 pip install -r requirements.txt
 python -m jobs4conservation.run --out out        # writes out/opportunities.json and out/digest.txt
-python -m pytest tests -q             # 38 tests, no network
+python -m pytest tests -q             # 45 tests, no network
 ```
 
-## The dashboard
+## The list page
 
-`docs/radar/index.html` is a single-file dashboard: filter by jobs or PhDs, search, sort by score or deadline,
-and see every gate as a coloured pill. Turn on GitHub Pages (Settings, Pages, branch `main`, folder
+`docs/radar/index.html` is a single-file page of the week's posts: filter by jobs or PhDs, search, and sort by
+closing date or newest. Turn on GitHub Pages (Settings, Pages, branch `main`, folder
 `/docs`) and the radar at `/radar/` finds your feed on the `data` branch by itself. Or open it locally and add
 `?feed=out/opportunities.json`. To see it before you set anything up, open
 `docs/radar/index.html?feed=sample-feed.json`, a demo feed of made-up posts.
 
 ## Read the best posts in full with Claude Code
 
-A machine reading a listing line can only sift. `.claude/commands/rank.md` adds a `/rank` command for
-[Claude Code](https://claude.com/claude-code): it opens your top twenty posts in full, runs the gates
-again on the whole text, and writes a panel-style rating with its reasons. It never applies, messages
+A machine reading a listing line can only sift. `.claude/commands/read.md` adds a `/read` command for
+[Claude Code](https://claude.com/claude-code): it opens the posts you pick in full, checks your deal-breakers
+again on the whole text, and sets out what each one asks for. It never applies, messages
 or signs in for you, and it stops at any bot check.
 
 ## Privacy and good manners
@@ -156,12 +143,12 @@ Security reports go through private vulnerability reporting; see [SECURITY.md](S
 ## Questions people ask
 
 **How is Jobs4Conservation different from a conservation job board?**
-It hosts no jobs. It reads many boards and newsletters at once and judges each post against your own
-deal-breakers, with a score out of 100, its strengths and what to check.
+It hosts no jobs. It reads many boards and newsletters at once, keeps the posts in your fields, drops the
+ones that break your deal-breakers, and gives you one list, closing soonest first.
 
 **How do I find conservation and wildlife jobs in India?**
 Many Indian openings are shared on lists such as YETI. Point
-Jobs4Conservation at the inbox that receives them, set your pay floor in rupees, and it ranks those
+Jobs4Conservation at the inbox that receives them, set your pay floor in rupees, and it lists those
 posts with everything else each Monday.
 
 **Where are conservation and wildlife PhD positions posted?**
@@ -174,7 +161,7 @@ e-mail addresses and phone numbers before saving.
 
 **How does Jobs4Conservation use AI?**
 Plain, checkable rules do the gating and scoring. At the last step, Claude reads the top few posts in full and sets
-out what each asks for (see the `/rank` section above). The AI never applies and never makes the final call; that bounded use is
+out what each asks for (see the `/read` section above). The AI never applies and never makes the final call; that bounded use is
 what "an AI for social good initiative" means here.
 
 **What can it not do yet?**
@@ -199,7 +186,7 @@ the same layout, never from a real person's mail.
 
 ## Credits
 
-The gates-then-rubric method, "silence is not permission" and the rule that dates are never guessed come
+The deal-breakers-first method, "silence is not permission" and the rule that dates are never guessed come
 from [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) (MIT). The Platsbanken approach
 was first seen in career-ops (MIT). No code was copied from either.
 

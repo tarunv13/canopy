@@ -36,14 +36,14 @@ SOURCES = {
     "un_careers": {"kind": "un_careers", "url": "https://careers.un.org/api/public/opening/jo/list/filteredV2/en",
                    "min_items": 50,
                    "title_match": r"environment|biodiversity|conservation|wildlife|climate|nature|ecosystem|"
-                                  r"sustainab|evaluation|monitoring|communicat|public information|behavio|outreach"},
+                                  r"sustainab|evaluation|monitoring|\bcommunicat|public information|behavio|outreach"},
     "unesco": {"kind": "unesco", "min_items": 5,
                "urls": ["https://careers.unesco.org/search/?q=&locationsearch=India",
                         "https://careers.unesco.org/search/?q=&sortColumn=referencedate&sortDirection=desc"]},
     "unicef": {"kind": "sitemap", "sitemap": "https://jobs.unicef.org/sitemap.xml", "employer": "UNICEF",
                "min_items": 3, "match": r"india|social-behavio|communication|environment|climate|evaluation|research"},
     "cimmyt": {"kind": "workable", "accounts": ["cimmyt-1"], "min_items": 5,
-               "title_match": r"social|behavio|communicat|evaluation|impact|monitoring|gender|policy|knowledge|"
+               "title_match": r"social|behavio|\bcommunicat|evaluation|impact|monitoring|gender|policy|knowledge|"
                               r"engagement|outreach|scaling"},
     "bluesky": {"kind": "bluesky", "min_items": 1,
                 "queries": ["PhD position conservation", "PhD position biodiversity", "PhD position wildlife",

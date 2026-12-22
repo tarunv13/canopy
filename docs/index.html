@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://tarunv13.github.io/jobs4conservation/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jobs4Conservation: a job and PhD radar for wildlife and environment careers">
-<meta property="og:description" content="Reads the boards and your newsletters, checks the deal-breakers first, scores the rest against your profile. Free and open source.">
+<meta property="og:description" content="Gathers wildlife, conservation and environment jobs and PhDs from the boards and your newsletters into one weekly list. Free and open source.">
 <meta property="og:url" content="https://tarunv13.github.io/jobs4conservation/">
 <meta property="og:image" content="https://tarunv13.github.io/jobs4conservation/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "Job search",
       "operatingSystem": "GitHub Actions, Windows, macOS, Linux",
-      "description": "An AI for social good initiative: a free, open-source weekly job and PhD radar for wildlife, conservation and environment careers. It reads public job boards and conservation newsletters, applies deal-breaker gates (visa, pay floor, funding, language, deadline), and ranks the remaining posts against the user's own profile.",
+      "description": "An AI for social good initiative: a free, open-source weekly job and PhD radar for wildlife, conservation and environment careers. It reads public job boards and conservation newsletters, removes duplicates, courses, volunteer posts and posts that break the user's deal-breakers (work rights, pay floor, funding, language, deadline), and lists the rest, closing soonest first.",
       "url": "https://tarunv13.github.io/jobs4conservation/",
       "codeRepository": "https://github.com/tarunv13/jobs4conservation",
       "license": "https://opensource.org/licenses/MIT",
@@ -39,9 +39,9 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "What is Jobs4Conservation?",
-         "acceptedAnswer": {"@type": "Answer", "text": "A free, open-source tool that collects wildlife, conservation and environment jobs and PhD positions from public job boards and from newsletters in your own inbox, removes the posts you cannot take, and ranks the rest against your profile. It runs every week on GitHub Actions and emails you a short digest."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "A free, open-source tool that collects wildlife, conservation and environment jobs and PhD positions from public job boards and from newsletters in your own inbox, removes duplicates and the posts you cannot take, and gives you one list, closing soonest first. It runs every week on GitHub Actions and emails you a short digest."}},
         {"@type": "Question", "name": "How is it different from a conservation job board?",
-         "acceptedAnswer": {"@type": "Answer", "text": "It does not host jobs. It sits on top of many boards and newsletters at once and judges each post against your own deal-breakers: work rights, pay floor, funding for international students, language and deadline. Each post gets a score out of 100 with its strengths and what to check."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "It does not host jobs. It sits on top of many boards and newsletters at once, keeps the posts in your fields, and drops the ones that break your deal-breakers: work rights, pay floor, funding for international students, language and deadline. You read the rest in one list."}},
         {"@type": "Question", "name": "Which newsletters and lists can it read?",
          "acceptedAnswer": {"@type": "Answer", "text": "The YETI mailing list, the ECOLOG-L daily digest, Remote Jobs in Sustainability and other beehiiv job letters, the WILDLABS digest, employer job agents (SuccessFactors, Workday, iCIMS), and alerts from FindAPhD, jobs.ac.uk, EURAXESS, LinkedIn and Google. New newsletters take one line of configuration."}},
         {"@type": "Question", "name": "Does it apply for jobs or read all my email?",
@@ -76,9 +76,7 @@
     <nav class="nav" aria-label="Main">
       <a class="wide" href="#how">How it works</a>
       <a class="opt" href="#why">Why</a>
-      <a class="opt" href="#ai">AI</a>
-      <a href="radar/?feed=sample-feed.json">Demo</a>
-      <a class="opt" href="brand/">Brand kit</a>
+      <a href="radar/">Jobs</a>
       <a href="https://github.com/tarunv13/jobs4conservation">GitHub</a>
     </nav>
   </header>
@@ -88,9 +86,9 @@
       <div class="hero-copy">
         <p class="label">An AI for social good initiative</p>
         <h1><span><span class="four">Jobs4</span></span><span>Conservation</span></h1>
-        <p class="lede">The openings are already out there, scattered across digests, lists and small boards. Jobs4Conservation sifts them every week: deal-breakers first, then a score against your own profile.</p>
+        <p class="lede">The openings are already out there, scattered across digests, lists and small boards. Jobs4Conservation gathers them into one list every week: duplicates, courses and volunteer posts out, your fields and deal-breakers in.</p>
         <div class="cta">
-          <a class="btn solid" href="radar/?feed=sample-feed.json">See the live demo <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn solid" href="radar/">See this week's jobs <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn" href="https://github.com/tarunv13/jobs4conservation">Use it free on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
@@ -100,24 +98,24 @@
           <div class="digest-head"><span>Daily digest · 16 posts</span><span aria-hidden="true">jobs4conservation.sift()</span></div>
           <ol>
             <li class="is-struck" data-kind="struck"><span class="t">FIELD COURSE: Small mammal trapping, spring 2027</span><span class="tag">course</span></li>
-            <li class="is-kept" data-kind="kept" data-score="81"><span class="t">Research Associate, Human-wildlife conflict, Karnataka</span><span class="tag score"><span class="bar"><i style="--w:81%"></i></span>81</span></li>
+            <li class="is-kept" data-kind="kept"><span class="t">Research Associate, Human-wildlife conflict, Karnataka</span><span class="tag src">YETI</span></li>
             <li class="is-struck" data-kind="struck"><span class="t">Volunteer: Sea turtle nesting monitoring</span><span class="tag">volunteer</span></li>
-            <li class="is-kept" data-kind="kept" data-score="78"><span class="t">Funded PhD: Wildlife trade and online markets</span><span class="tag score"><span class="bar"><i style="--w:78%"></i></span>78</span></li>
+            <li class="is-kept" data-kind="kept"><span class="t">Funded PhD: Wildlife trade and online markets</span><span class="tag src">jobs.ac.uk</span></li>
             <li class="is-struck" data-kind="struck"><span class="t">Volunteer research, cloud forest station</span><span class="tag">volunteer</span></li>
             <li class="is-gated" data-kind="gated"><span class="t">Field Technician, seabird monitoring</span><span class="tag stamp">citizens only</span></li>
-            <li class="is-low" data-kind="low" data-score="41"><span class="t">Postdoc: Remote sensing of grasslands</span><span class="tag score"><span class="bar"><i style="--w:41%"></i></span>41</span></li>
+            <li class="is-kept" data-kind="kept"><span class="t">Postdoc: Remote sensing of grasslands</span><span class="tag src">AcademicTransfer</span></li>
             <li class="is-struck" data-kind="struck"><span class="t">Live and teach at a rainforest field school</span><span class="tag">placement</span></li>
-            <li class="is-kept" data-kind="kept" data-score="74"><span class="t">Programme Officer, Protected areas, Rs 1.2 lakh</span><span class="tag score"><span class="bar"><i style="--w:74%"></i></span>74</span></li>
-            <li class="is-low" data-kind="low" data-score="38"><span class="t">PhD scholarship, Plant physiology</span><span class="tag score"><span class="bar"><i style="--w:38%"></i></span>38</span></li>
+            <li class="is-kept" data-kind="kept"><span class="t">Programme Officer, Protected areas, Rs 1.2 lakh</span><span class="tag src">email alert</span></li>
+            <li class="is-struck" data-kind="struck"><span class="t">PhD scholarship, Plant physiology</span><span class="tag">other field</span></li>
             <li class="is-struck" data-kind="struck"><span class="t">WORKSHOP: Camera-trap data in R</span><span class="tag">course</span></li>
-            <li class="is-kept" data-kind="kept" data-score="69"><span class="t">Communications Lead, Marine conservation, remote</span><span class="tag score"><span class="bar"><i style="--w:69%"></i></span>69</span></li>
-            <li class="is-gated" data-kind="gated"><span class="t">Seasonal Botanist, national park</span><span class="tag stamp">pay not stated</span></li>
-            <li class="is-low" data-kind="low" data-score="35"><span class="t">Faculty position, Biology, tenure track</span><span class="tag score"><span class="bar"><i style="--w:35%"></i></span>35</span></li>
-            <li class="is-kept" data-kind="kept" data-score="66"><span class="t">Policy Analyst, Climate and forests, Delhi</span><span class="tag score"><span class="bar"><i style="--w:66%"></i></span>66</span></li>
-            <li class="is-gated" data-kind="gated"><span class="t">Funded MSc by research, Freshwater ecology</span><span class="tag stamp">visa not stated</span></li>
+            <li class="is-kept" data-kind="kept"><span class="t">Communications Lead, Marine conservation, remote</span><span class="tag src">ECOLOG-L</span></li>
+            <li class="is-gated" data-kind="gated"><span class="t">Seasonal Botanist, national park</span><span class="tag stamp">pay below floor</span></li>
+            <li class="is-struck" data-kind="struck"><span class="t">Faculty position, Biology, tenure track</span><span class="tag">other field</span></li>
+            <li class="is-kept" data-kind="kept"><span class="t">Policy Analyst, Climate and forests, Delhi</span><span class="tag src">UN Careers</span></li>
+            <li class="is-gated" data-kind="gated"><span class="t">Funded MSc by research, Freshwater ecology</span><span class="tag stamp">deadline passed</span></li>
           </ol>
           <div class="reader" aria-hidden="true"></div>
-          <div class="digest-foot"><span class="legend"><span class="k">kept</span><span class="g">gate</span><span class="s">not a role</span></span><span>5 worth an evening</span></div>
+          <div class="digest-foot"><span class="legend"><span class="k">kept</span><span class="g">deal-breaker</span><span class="s">not for you</span></span><span>6 to read</span></div>
         </div>
         <figcaption id="digest-cap" class="label" style="margin-top:12px;text-transform:none;letter-spacing:.01em">Made-up posts in the same mix as a real ECOLOG-L digest of 22 Dec 2026: 16 posts, of which 2 were courses and 3 volunteer or teaching placements.</figcaption>
       </figure>
@@ -144,12 +142,11 @@
 
     <section id="how" aria-labelledby="how-h">
       <p class="label">How does Jobs4Conservation work?</p>
-      <h2 id="how-h">Four steps, every Monday.</h2>
+      <h2 id="how-h">Three steps, every Monday.</h2>
       <ol class="index">
-        <li><span class="no">01</span><h3>Read</h3><p>Public boards (jobs.ac.uk, EURAXESS, AcademicTransfer, Nature Careers and more) and the newsletters in your inbox: YETI, ECOLOG-L, WILDLABS, beehiiv job letters and employer job agents.</p></li>
-        <li><span class="no">02</span><h3>Gate</h3><p>Work rights, a pay floor in your currency, funding that covers international students, language, degree and deadline. A failed gate ends the scoring, and a missing fact is marked "not stated", never read as a yes.</p></li>
-        <li><span class="no">03</span><h3>Score</h3><p>Jobs out of 100 on skills, experience, career fit and pay; PhDs on research fit, supervisor, funding, eligibility and career. Each post shows its strengths and what to check.</p></li>
-        <li><span class="no">04</span><h3>Digest</h3><p>One email on Monday morning and a dashboard you can filter. It never applies for anything and never signs in anywhere.</p></li>
+        <li><span class="no">01</span><h3>Read</h3><p>Public boards (jobs.ac.uk, AcademicTransfer, Nature Careers, UN Careers, UNESCO, UNICEF, CIMMYT and more) and the newsletters in your inbox: YETI, ECOLOG-L, WILDLABS, beehiiv job letters and employer job agents.</p></li>
+        <li><span class="no">02</span><h3>Sift</h3><p>Duplicates, courses, volunteer posts and other fields go. So do posts that break one of your deal-breakers: no work rights, pay below your floor, no funding for international students, deadline passed. A missing fact is marked "not stated", never read as a yes.</p></li>
+        <li><span class="no">03</span><h3>List</h3><p>One list, closing soonest first: an email on Monday morning and a page you can search. It never applies for anything and never signs in anywhere.</p></li>
       </ol>
     </section>
 
@@ -157,8 +154,8 @@
       <p class="label">How does Jobs4Conservation use AI?</p>
       <h2 id="ai-h">AI reads. People decide.</h2>
       <div class="trio">
-        <div><span class="label">Rules gate and score</span><p>Plain, checkable rules do the gating and the scoring, so you can see why a post ranked where it did. The machine never rates a post above COMPETITIVE.</p></div>
-        <div><span class="label">Claude reads the top few</span><p>At the last step, Claude reads the best posts in full and sets out what each one asks for, so an evening goes on the right applications.</p></div>
+        <div><span class="label">Rules do the sifting</span><p>Plain, checkable rules decide what stays on the list, so you can always see why a post was dropped.</p></div>
+        <div><span class="label">Claude reads in full, if you ask</span><p>With Claude Code, it opens the posts you pick and sets out what each one asks for, so an evening goes on the right applications.</p></div>
         <div><span class="label">You make the call</span><p>Nothing is sent, applied for or decided on your behalf. That bounded use is what we mean by an AI for social good initiative.</p></div>
       </div>
     </section>
@@ -190,9 +187,9 @@
       <div class="col-l"><p class="label">Questions</p><h2 id="faq-h">What people ask first.</h2></div>
       <div class="col-r">
         <details open><summary>Is Jobs4Conservation a job board?</summary>
-          <p>No. It hosts no jobs. It reads many boards and newsletters at once and judges each post against your own deal-breakers, with a score out of 100, its strengths and what to check.</p></details>
+          <p>No. It hosts no jobs. It reads many boards and newsletters at once, keeps the posts in your fields, drops the ones that break your deal-breakers, and gives you one list, closing soonest first.</p></details>
         <details><summary>Which newsletters and lists can it read?</summary>
-          <p>YETI, the ECOLOG-L daily digest, Remote Jobs in Sustainability and other beehiiv job letters, the WILDLABS digest, employer job agents (SuccessFactors, Workday, iCIMS), and alerts from FindAPhD, jobs.ac.uk, EURAXESS, LinkedIn and Google.</p></details>
+          <p>YETI, the ECOLOG-L daily digest, Remote Jobs in Sustainability and other beehiiv job letters, the WILDLABS digest, employer job agents (SuccessFactors, Workday, iCIMS), and alerts from FindAPhD, jobs.ac.uk, EURAXESS, LinkedIn and Google. UN Careers, UNESCO, UNICEF and CIMMYT are read from their public listings.</p></details>
         <details><summary>Does it apply for jobs or read all my email?</summary>
           <p>No. It never applies, sends messages or signs in to job sites. It opens only mail from senders you list, read-only, and removes e-mail addresses and phone numbers from list posts before saving anything.</p></details>
         <details><summary>Can I use it outside India?</summary>
@@ -225,10 +222,9 @@
   <div class="wrap foot">
     <p class="word" aria-hidden="true"><b>Jobs4</b>Conservation</p>
     <nav aria-label="Footer">
-      <a href="radar/?feed=sample-feed.json">Live demo</a>
+      <a href="radar/">This week's jobs</a>
       <a href="https://github.com/tarunv13/jobs4conservation">Source on GitHub</a>
       <a href="https://github.com/tarunv13/jobs4conservation/blob/main/VISION.md">Vision and sources</a>
-      <a href="brand/">Brand kit</a>
       <a href="llms.txt">llms.txt</a>
     </nav>
     <p class="fine"><span>An AI for social good initiative</span><span>MIT licence</span><span>DOI 10.5281/zenodo.25530778</span><span>Built in India</span></p>

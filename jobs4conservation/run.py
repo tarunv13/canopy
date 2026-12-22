@@ -165,23 +165,23 @@ def digest_text(today, new, health, people, total_open):
             lines.append("  " + note + (f"; {row['errors'][0][:120]}" if row["errors"] else ""))
         lines.append("")
     if new:
-        lines.append(f"{len(new)} new post(s) that may fit. Gates run first (funding, visa, pay, degree, language, "
-                     "deadline), then a weighted score out of 100. Ratings are machine-read first sifts, never "
-                     "STRONG: read each post before trusting one.")
-        for it in sorted(new, key=lambda x: (x["rating"] == "LOW", -x["score"])):
+        lines.append(f"{len(new)} new post(s) in your fields this week, closing soonest first. Duplicates, courses, "
+                     "volunteer posts and posts that break your deal-breakers are already out. Read each post in full "
+                     "before you apply.")
+        for it in sorted(new, key=lambda x: x.get("deadline") or "9999"):
             label = {"job": "JOB", "phd": "PhD"}.get(it.get("track"), "?")
-            lines += ["", f"[{it['rating']}] [{label}] {it['title']}",
+            lines += ["", f"[{label}] {it['title']}",
                       f"  {it['employer'] or 'Employer not given'}; {it['location'] or 'place not given'}; "
                       f"deadline {it['deadline'] or 'NOT FOUND, check the post'}",
-                      f"  {it['why']}", f"  {it['url']}"]
+                      f"  from {it.get('newsletter') or it.get('source') or 'unknown source'}: {it['url']}"]
     else:
-        lines.append("No new post passed the fit test this week.")
+        lines.append("No new post in your fields this week.")
     if people:
         lines += ["", "Publication watch (recent last authors on your topics; no vacancy implied, "
                       "so check each person before any approach):"]
         for p in people:
             lines.append(f"  {p['name']}, {p['institution']} ({p['country']}), {p['latest_year']}: {p['latest_title']}")
-    lines += ["", f"{total_open} fitting post(s) open in the feed.",
+    lines += ["", f"{total_open} post(s) still open in the feed.",
               "Full feed: data/opportunities.json on the data branch."]
     return "\n".join(lines) + "\n"
 
