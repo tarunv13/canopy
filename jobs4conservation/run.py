@@ -8,7 +8,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import config, mail, parsers, ranking, scoring, watch
 
@@ -129,6 +129,24 @@ def health_entry(name, cfg, raw, errors, tried, valid, previous):
             "consecutive_failures": fails}
 
 
+def archive_split(items, today, unseen_days):
+    """Split posts into those still open and those to archive: a deadline that has passed, or (with no
+    deadline) a post no source has listed for unseen_days. Archived posts keep every field, plus when and why."""
+    today_s = today.isoformat()
+    cut = (today - timedelta(days=unseen_days)).isoformat()
+    keep, gone = [], []
+    for i in items:
+        if i.get("deadline") and i["deadline"] < today_s:
+            reason = "deadline passed"
+        elif not i.get("deadline") and (i.get("last_seen") or i.get("first_seen") or today_s) < cut:
+            reason = f"not listed for {unseen_days} days"
+        else:
+            keep.append(i)
+            continue
+        gone.append(dict(i, archived_on=today_s, archive_reason=reason))
+    return keep, gone
+
+
 def load_json(path, default):
     try:
         with open(path, encoding="utf-8") as fh:
@@ -176,6 +194,9 @@ def run(out_dir, send=False, force_watch=False, today=None):
     state = load_json(state_path, {"items": [], "watch_seen": [], "health": {}})
     previous = state.get("health", {})
     known = {i["id"]: i for i in state.get("items", [])}
+    archive_path = os.path.join(out_dir, "archive.json")
+    archive = load_json(archive_path, {"items": []})
+    archived_ids = {i["id"] for i in archive["items"]}
     seen_titles = {title_key(i) for i in known.values()}
     health, candidates = {}, []
 
@@ -202,7 +223,7 @@ def run(out_dir, send=False, force_watch=False, today=None):
         except Exception as exc:
             mail_row["errors"] = [type(exc).__name__]
     else:
-        mail_row["errors"] = ["email secrets not set"]
+        mail_row.update(status="off", errors=["email not set up"], consecutive_failures=0)
     health["email_alerts"] = mail_row
 
     profile = ranking.load_profile()
@@ -212,6 +233,8 @@ def run(out_dir, send=False, force_watch=False, today=None):
         if iid in known:
             known[iid]["last_seen"] = today_s
             known[iid]["deadline"] = known[iid].get("deadline") or item.get("deadline")
+            continue
+        if iid in archived_ids:  # archived before: a post that is still listed stays in the archive
             continue
         kind = ranking.track(item)
         if tkey in seen_titles or tkey in run_titles or kind is None:
@@ -254,11 +277,15 @@ def run(out_dir, send=False, force_watch=False, today=None):
             ranked = ranking.rank(i, today, profile)
             ranked.pop("relevant", None)
             i.update(ranked)
-    openings = [i for i in known.values() if not i.get("deadline") or i["deadline"] >= today_s]
+    openings, gone = archive_split(known.values(), today, config.ARCHIVE_UNSEEN_DAYS)
+    archive["items"] += [g for g in gone if g["id"] not in archived_ids]
+    archive["updated_at"] = today_s
+    with open(archive_path, "w", encoding="utf-8") as fh:
+        json.dump(archive, fh, ensure_ascii=False, indent=1)
     openings.sort(key=lambda i: (i.get("deadline") or "9999", -i["score"]))
     text = digest_text(today, new, health, people, len(openings))
     payload = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "health": health,
-               "new_this_run": [i["id"] for i in new], "items": openings, "people": people, "watch_seen": watch_seen}
+               "new_this_run": [i["id"] for i in new], "archived_this_run": len(gone), "items": openings, "people": people, "watch_seen": watch_seen}
     with open(state_path, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
     with open(os.path.join(out_dir, "digest.txt"), "w", encoding="utf-8") as fh:
