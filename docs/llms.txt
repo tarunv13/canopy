@@ -8,6 +8,7 @@ Jobs4Conservation does not host jobs and does not apply for jobs. It is a person
 
 - [Landing page](https://tarunv13.github.io/jobs4conservation/): what it does, FAQ
 - [Live demo dashboard](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json): made-up posts
+- [Brand kit](https://tarunv13.github.io/jobs4conservation/brand/): logo, colours, type, voice, social images
 - [README and quick start](https://github.com/tarunv13/jobs4conservation#readme)
 - [Example profile](https://github.com/tarunv13/jobs4conservation/blob/main/jobs4conservation/profile.example.json): gates, weights, lines of work, target employers
 

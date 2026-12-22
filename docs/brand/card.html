@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Template that renders the Jobs4Conservation social images at exact sizes.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Jobs4Conservation card template</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  html, body { margin: 0; background: var(--paper); }
+  .card { position: relative; overflow: hidden; background: var(--paper); color: var(--bark); display: grid; }
+  .card.dark { background: var(--night); color: var(--night-ink); }
+  .w { font: 800 var(--ws)/.9 var(--display); letter-spacing: -.045em; margin: 0; }
+  .w b { color: var(--canopy); font-weight: 800; }
+  .dark .w b { color: var(--leaf); }
+  .k { font: 400 var(--ks, 15px)/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--lichen); margin: 0; }
+  .dark .k { color: var(--night-muted); }
+  .line { font: 400 var(--ls)/1.35 var(--body); margin: 0; max-width: 26ch; }
+  .url { font: 500 var(--us, 20px)/1 var(--mono); color: var(--canopy); margin: 0; }
+  .dark .url { color: var(--leaf); }
+  .stat { font: 800 var(--ss)/.82 var(--display); letter-spacing: -.055em; color: var(--canopy); margin: 0 0 0 -.05em; }
+  .stat small { font-size: .32em; }
+  .q { font: 700 var(--qs)/1.08 var(--display); letter-spacing: -.025em; margin: 0; max-width: 18ch; }
+  .src { font: 400 15px/1.4 var(--mono); color: var(--lichen); margin: 0; }
+  /* mini digest */
+  .dg { background: #fff; border: 1px solid var(--rule); border-radius: 2px; box-shadow: 0 30px 60px -36px rgba(23,33,27,.45); font-family: var(--mono); }
+  .dg header { padding: .7em 1em; border-bottom: 1px dashed var(--rule); color: var(--lichen); font-size: .82em; display: flex; justify-content: space-between; }
+  .dg ol { list-style: none; margin: 0; padding: .4em 0; }
+  .dg li span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .dg li > span:last-child { flex: none; }
+  .dg li { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: .42em 1em; white-space: nowrap; position: relative; }
+  .dg li.k1 { color: var(--bark); font-weight: 500; }
+  .dg li.k1::before { content: ""; position: absolute; left: 0; top: .3em; bottom: .3em; width: .22em; background: var(--canopy); }
+  .dg li.s, .dg li.g { color: #5E6A62; }
+  .dg li.s span:first-child { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .dg .bar { display: inline-block; width: 3.4em; height: .4em; background: var(--canopy-soft); margin-right: .6em; vertical-align: middle; position: relative; }
+  .dg .bar i { position: absolute; inset: 0 auto 0 0; background: var(--canopy); }
+  .dg .sc { color: var(--canopy); }
+  .dg .st { color: var(--ochre); border: 1.5px solid var(--ochre); background: var(--ochre-soft); padding: 0 .4em; border-radius: 2px; font-size: .85em; rotate: -2deg; }
+  .mark { display: block; }
+</style>
+</head>
+<body>
+<main><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jobs4Conservation social card template</h1><div id="root"></div></main>
+<script>
+var MARK = '<svg class="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="3" fill="#17211B"/><rect x="12" y="15" width="40" height="5" rx="1" fill="#8FD0A5"/><rect x="12" y="27" width="28" height="4" rx="1" fill="#59665D"/><rect x="12" y="37" width="34" height="4" rx="1" fill="#59665D"/><rect x="12" y="47" width="22" height="4" rx="1" fill="#59665D"/></svg>';
+var DG = '<div class="dg"><header><span>Daily digest · 16 posts</span><span>sifted</span></header><ol>' +
+  '<li class="k1"><span>Research Associate, Human-wildlife conflict</span><span class="sc"><span class="bar"><i style="width:81%"></i></span>81</span></li>' +
+  '<li class="k1"><span>Funded PhD: Wildlife trade and online markets</span><span class="sc"><span class="bar"><i style="width:78%"></i></span>78</span></li>' +
+  '<li class="k1"><span>Programme Officer, Protected areas</span><span class="sc"><span class="bar"><i style="width:74%"></i></span>74</span></li>' +
+  '<li class="g"><span>Funded MSc by research, Freshwater ecology</span><span class="st">visa not stated</span></li>' +
+  '<li class="g"><span>Seasonal Botanist, national park</span><span class="st">pay not stated</span></li>' +
+  '<li class="s"><span>FIELD COURSE: Small mammal trapping</span><span>course</span></li>' +
+  '<li class="s"><span>Volunteer: Sea turtle nesting monitoring</span><span>volunteer</span></li>' +
+  '</ol></div>';
+var WORD = '<p class="w"><b>Jobs4</b>Conservation</p>';
+var TAG = '<p class="k">An AI for social good initiative</p>';
+var URL = '<p class="url">tarunv13.github.io/jobs4conservation</p>';
+var LINE = '<p class="line">A free weekly radar for wildlife, conservation and environment jobs and PhDs.</p>';
+
+var V = {
+  og: { w: 1200, h: 630, html: function () { return '<div style="padding:64px 64px 64px 72px;display:grid;grid-template-columns:540px 1fr;gap:40px;align-items:center;height:100%;box-sizing:border-box">' +
+      '<div style="display:grid;gap:26px;--ws:60px;--ls:27px">' + TAG + WORD + LINE + '<div style="--us:19px">' + URL + '</div></div>' +
+      '<div style="font-size:14px;min-width:0">' + DG + '</div></div>'; } },
+  github: { w: 1280, h: 640, html: function () { return V.og.html().replace('padding:64px 64px 64px 72px', 'padding:72px 72px 72px 80px'); } },
+  bluesky: { w: 1200, h: 675, html: function () { return V.og.html(); } },
+  medium: { w: 1400, h: 788, html: function () { return '<div style="padding:84px 80px 84px 96px;display:grid;grid-template-columns:640px 1fr;gap:56px;align-items:center;height:100%;box-sizing:border-box">' +
+      '<div style="display:grid;gap:30px;--ws:70px;--ls:31px">' + TAG + WORD + '<p class="line" style="max-width:22ch">Why is it so hard to find a conservation job? Scarcity, and a linkage problem.</p>' + URL + '</div>' +
+      '<div style="font-size:16px;min-width:0">' + DG + '</div></div>'; } },
+  linkedin: { w: 1200, h: 1200, html: function () { return '<div style="padding:80px;display:grid;grid-template-rows:auto 1fr auto;height:100%;box-sizing:border-box;gap:36px">' +
+      '<div style="display:flex;align-items:center;gap:16px;--ws:40px"><div style="width:52px">' + MARK + '</div>' + WORD + '</div>' +
+      '<div style="display:grid;align-content:center;gap:22px;--ss:280px;--qs:62px"><p class="stat">43.9<small>%</small></p><p class="q">Fewer than half held a paid job in their field.</p><p class="src">492 early-career marine scientists and conservationists surveyed (Osiecka et al., 2022)</p></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--bark);padding-top:24px"><div style="--ks:16px">' + TAG + '</div>' + URL + '</div></div>'; } },
+  linkedin2: { w: 1200, h: 1200, html: function () { return '<div style="padding:80px;display:grid;grid-template-rows:auto auto 1fr auto;height:100%;box-sizing:border-box;gap:34px">' +
+      '<div style="display:flex;align-items:center;gap:16px;--ws:40px"><div style="width:52px">' + MARK + '</div>' + WORD + '</div>' +
+      '<p class="q" style="--qs:64px;max-width:20ch">The openings are out there. They are scattered.</p>' +
+      '<div style="font-size:19.5px;align-self:center">' + DG + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--bark);padding-top:24px"><div style="--ks:16px">' + TAG + '</div>' + URL + '</div></div>'; } },
+  banner: { w: 1584, h: 396, html: function () { return '<div style="padding:0 64px 0 440px;display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:center;height:100%;box-sizing:border-box">' +
+      '<div style="display:grid;gap:14px;--ws:52px;--ls:21px">' + WORD + '<p class="line" style="max-width:34ch">A free weekly radar for wildlife, conservation and environment jobs and PhDs.</p></div>' +
+      '<div style="font-size:11.5px;margin-top:70px">' + DG + '</div></div>'; } },
+  avatar: { w: 400, h: 400, html: function () { return '<div style="display:grid;place-items:center;height:100%;background:var(--paper)"><div style="width:280px">' + MARK + '</div></div>'; } }
+};
+var v = V[(location.hash || '#og').slice(1)] || V.og;
+var root = document.getElementById('root');
+root.innerHTML = '<div class="card" style="width:' + v.w + 'px;height:' + v.h + 'px">' + v.html() + '</div>';
+document.body.dataset.w = v.w; document.body.dataset.h = v.h;
+</script>
+</body>
+</html>

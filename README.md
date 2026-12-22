@@ -5,7 +5,7 @@
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tarunv13/jobs4conservation)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2f6b45.svg)](LICENSE)
 
-**Website:** [tarunv13.github.io/jobs4conservation](https://tarunv13.github.io/jobs4conservation/) · **Live demo:** [radar with made-up posts](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json)
+**Website:** [tarunv13.github.io/jobs4conservation](https://tarunv13.github.io/jobs4conservation/) · **Live demo:** [radar with made-up posts](https://tarunv13.github.io/jobs4conservation/radar/?feed=sample-feed.json) · **Brand kit:** [logo, colours, social images](https://tarunv13.github.io/jobs4conservation/brand/)
 
 **A weekly job and PhD radar for wildlife, conservation and environment careers: an AI for social good initiative.**
 
