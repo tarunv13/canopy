@@ -1,0 +1,564 @@
+Opportunity digest, 2026-12-22
+
+SOURCES NOT WORKING THIS WEEK (a quiet list may mean a broken source):
+  academictransfer: failed, 0 items, 1 run(s) in a row; URLError: <urlopen error [Errno 101] Network is unreachable>
+
+111 new post(s) that may fit. Gates run first (funding, visa, pay, degree, language, deadline), then a weighted score out of 100. Ratings are machine-read first sifts, never STRONG: read each post before trusting one.
+
+[COMPETITIVE] [JOB] Transformation Programme Manager (CAR008A)
+  University of Aberdeen; Aberdeen; deadline 2027-01-05
+  Job 85/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, stakeholder, monitoring; Pay about Rs 538,216 a month. Check: Aberdeen: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTW134/transformation-programme-manager-car008a
+
+[COMPETITIVE] [JOB] Quality Assurance Officer/Monitor
+  Queen Mary University of London; London; deadline 2027-01-06
+  Job 79/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, monitoring; Pay about Rs 443,800 a month. Check: London: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTV827/quality-assurance-officer-monitor
+
+[COMPETITIVE] [PhD] PhD Studentship: Automated AI-based Monitoring of Interaction Networks for Biodiversity Conservation
+  University of Exeter; Exeter; deadline 2027-01-07
+  PhD 78/100. Strengths: Topic: conservation, biodiversity. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ549/phd-studentship-automated-ai-based-monitoring-of-interaction-networks-for-biodiversity-conservation
+
+[COMPETITIVE] [JOB] Evaluation Consultant for the Terminal Evaluation of the UNEP/GEF project Support the shift towards low-carbon electric mobility in Ecuador
+  United Nations, United Nations Environment Programme; Nairobi; deadline 2027-01-08
+  Job 78/100. Strengths: Employer on your list: UNEP; Matches your monitoring, evaluation and research work; Skills named: evaluation, survey, qualitative, interview. Check: Short or unpaid terms (intern); Contract length not stated; Nairobi: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290169?language=en
+
+[COMPETITIVE] [JOB] Evaluation Consultant for the Terminal Evaluation of the UNEP project Seed Capital Assistance Facility II
+  United Nations, United Nations Environment Programme; Nairobi; deadline 2026-12-25
+  Job 78/100. Strengths: Employer on your list: UNEP; Matches your monitoring, evaluation and research work; Skills named: evaluation, survey, qualitative, interview. Check: Short or unpaid terms (intern); Contract length not stated; Nairobi: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/289428?language=en
+
+[COMPETITIVE] [JOB] Regional Adaptation Specialist
+  United Nations, United Nations Environment Programme; Panama City; deadline 2026-12-24
+  Job 76/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, thematic, stakeholder, field. Check: Short or unpaid terms (intern); Panama City: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://careers.un.org/jobSearchDescription/290409?language=en
+
+[COMPETITIVE] [PhD] PhD Studentship: Can we Trust AI to Help Save Biodiversity?
+  University of Exeter; Devon, Exeter; deadline 2027-01-07
+  PhD 75/100. Strengths: Topic: biodiversity, conservation. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ233/phd-studentship-can-we-trust-ai-to-help-save-biodiversity
+
+[COMPETITIVE] [JOB] Research Culture and Development Support Officer
+  Aston University; Cardiff; deadline 2027-01-18
+  Job 75/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, stakeholder; Pay about Rs 348,777 a month. Check: Short or unpaid terms (intern); Cardiff: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DUA425/research-culture-and-development-support-officer
+
+[STRETCH] [JOB] Senior Technical Consultant for the Brazilian Emissions Trading System (SBCE): Sectoral Baseline Study for the Glass and Ceramics Sector
+  United Nations, United Nations Environment Programme; Panama City; deadline 2027-01-01
+  Job 75/100. Strengths: Matches your behaviour change and engagement work; Skills named: baseline, stakeholder, monitoring. Check: Short or unpaid terms (intern); Senior title; years asked not stated; Panama City: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290810?language=en
+
+[STRETCH] [JOB] Senior Technical Consultant for the Brazilian Emissions Trading System (SBCE): Sectoral Baseline Study for the Chemicals Sector
+  United Nations, United Nations Environment Programme; Panama City; deadline 2026-12-29
+  Job 75/100. Strengths: Matches your behaviour change and engagement work; Skills named: baseline, qualitative, stakeholder, field. Check: Short or unpaid terms (intern); Asks for 7 years, above your 4: a stretch; Panama City: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290594?language=en
+
+[STRETCH] [JOB] IRS26359 - Associate Program Director: Systems Development and Scaling
+  CIMMYT; Texcoco, Mexico; deadline NOT FOUND, check the post
+  Job 75/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, field, monitoring. Check: Short or unpaid terms (intern); Senior title; years asked not stated; Texcoco, Mexico: silence is not permission; check visa sponsorship.
+  https://apply.workable.com/j/851AC0AAD5
+
+[COMPETITIVE] [JOB] Researcher
+  Högskolan i Halmstad; Halmstad, Sweden; deadline 2026-12-27
+  Job 72/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: stakeholder, field, monitoring. Check: Short or unpaid terms (intern, temporary); Halmstad, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31849760
+
+[COMPETITIVE] [PhD] PhD Studentship - Sentinels of the Sea: What can Marine Mammals tell us about Biodiversity Change in UK Waters?
+  University of Exeter; Exeter; deadline 2027-01-07
+  PhD 72/100. Strengths: Topic: biodiversity, conservation. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ460/phd-studentship-sentinels-of-the-sea-what-can-marine-mammals-tell-us-about-biodiversity-change-in-uk-waters
+
+[COMPETITIVE] [PhD] PhD Studentship: When does ecosystem engineering create ecological opportunity? How landscape context shapes biodiversity and ecological networks following beaver restoration
+  University of Exeter; Exeter; deadline 2027-01-07
+  PhD 72/100. Strengths: Topic: biodiversity, conservation, wildlife. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ425/phd-studentship-when-does-ecosystem-engineering-create-ecological-opportunity-how-landscape-context-shapes-biodiversity-and-ecological-networks-following-beaver-restoration
+
+[COMPETITIVE] [PhD] PhD Studentship: How do Invasive Non-native Species Transform Ecological Connectivity Across Landscapes and Ecosystems, and What are the Consequences for Biodiversity, Ecosystems, and Ecosystem Services?
+  University of Exeter; Devon, Exeter; deadline 2027-01-07
+  PhD 72/100. Strengths: Topic: biodiversity, conservation, science communication. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ162/phd-studentship-how-do-invasive-non-native-species-transform-ecological-connectivity-across-landscapes-and-ecosystems-and-what-are-the-consequences-for-biodiversity-ecosystems-and-ecosystem-services
+
+[COMPETITIVE] [PhD] PhD Studentship: CENTA 2027-B07 Biodiversity Digital Twin: Leveraging Environmental DNA and Artificial Intelligence for Monitoring Biodiversity Loss
+  University of Birmingham; Birmingham; deadline 2027-01-06
+  PhD 72/100. Strengths: Topic: biodiversity, conservation. Check: 15 days left: you submit 10 days early and referees need 7; States a grade bar; read their India equivalence (Bachelor's and master's, first division (edit to your own wording and scale)).
+  https://www.jobs.ac.uk/job/DTP793/phd-studentship-centa-2027-b07-biodiversity-digital-twin-leveraging-environmental-dna-and-artificial-intelligence-for-monitoring-biodiversity-loss
+
+[STRETCH] [JOB] Senior Researcher in Solid State Batteries
+  RISE Research Institutes of Sweden AB; Stockholm, Sweden; deadline 2027-01-08
+  Job 71/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: interview, stakeholder, field. Check: Contract length not stated; Senior title; years asked not stated; Stockholm, Sweden: silence is not permission; check visa sponsorship.
+  https://arbetsformedlingen.se/platsbanken/annonser/31872074
+
+[COMPETITIVE] [JOB] M26389 Donor Data and Analytics Specialist (Locally Recruited)
+  CIMMYT; Texcoco, Mexico; deadline NOT FOUND, check the post
+  Job 71/100. Strengths: Matches your conservation data, gis and ai work; Skills named: python, data analysis, stakeholder, field. Check: Short or unpaid terms (intern); Texcoco, Mexico: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://apply.workable.com/j/FE07DF1BC8
+
+[COMPETITIVE] [JOB] Consultant Climate Adaptation Finance Specialist
+  United Nations, United Nations Environment Programme; Panama City; deadline 2026-12-31
+  Job 70/100. Strengths: Matches your biodiversity, sustainability and esg work; Skills named: interview, thematic, stakeholder. Check: Short or unpaid terms (intern); Panama City: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://careers.un.org/jobSearchDescription/290537?language=en
+
+[COMPETITIVE] [JOB] PUBLIC INFORMATION OFFICER, P3
+  United Nations, Office of the High Commissioner for Human Rights; Geneva; deadline 2027-01-14
+  Job 70/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, stakeholder, field, monitoring. Check: Short or unpaid terms (intern); Contract length not stated; Geneva: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/286852?language=en
+
+[COMPETITIVE] [PhD] PhD Studentship: Integrating Migration Dynamics into Biodiversity Forecasts
+  University of East Anglia; Norwich; deadline 2027-02-24
+  PhD 69/100. Strengths: Topic: biodiversity, conservation. Check: International fees and stipend not confirmed in the post; States a grade bar; read their India equivalence (Bachelor's and master's, first division (edit to your own wording and scale)).
+  https://www.jobs.ac.uk/job/DTM747/phd-studentship-integrating-migration-dynamics-into-biodiversity-forecasts
+
+[COMPETITIVE] [JOB] Research Assistant in Economic Evaluation
+  London School of Hygiene & Tropical Medicine; London; deadline 2027-01-05
+  Job 69/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation; Pay about Rs 435,335 a month. Check: London: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTY317/research-assistant-in-economic-evaluation
+
+[COMPETITIVE] [JOB] Research Fellow in Applied Economics and Policy Evaluation
+  University of Warwick; Coventry, Warwick; deadline 2027-01-17
+  Job 69/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation; Pay about Rs 438,387 a month. Check: Coventry, Warwick: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DUA432/research-fellow-in-applied-economics-and-policy-evaluation
+
+[COMPETITIVE] [JOB] International Consultant: Social and Environmental Safeguards Expert
+  United Nations, International Trade Centre; Geneva; deadline 2027-01-04
+  Job 69/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: baseline, interview, stakeholder, field. Check: Short or unpaid terms (intern, unpaid); Contract length not stated; Geneva: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/289640?language=en
+
+[COMPETITIVE] [PhD] PhD Studentship: CENTA 2027-B03 Managing Contrasting Landscapes for Soil Carbon Sequestration, Soil Biodiversity and Tree Health
+  University of Birmingham; Birmingham; deadline 2027-01-06
+  PhD 68/100. Strengths: Topic: biodiversity. Check: 15 days left: you submit 10 days early and referees need 7; States a grade bar; read their India equivalence (Bachelor's and master's, first division (edit to your own wording and scale)).
+  https://www.jobs.ac.uk/job/DTP773/phd-studentship-centa-2027-b03-managing-contrasting-landscapes-for-soil-carbon-sequestration-soil-biodiversity-and-tree-health
+
+[COMPETITIVE] [PhD] PhD Studentship: Autonomous Satellite-linked Acoustic Monitoring of Biodiversity and Threats in the Celtic Sea
+  University of Exeter; Exeter; deadline 2027-01-07
+  PhD 67/100. Strengths: Topic: biodiversity. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ201/phd-studentship-autonomous-satellite-linked-acoustic-monitoring-of-biodiversity-and-threats-in-the-celtic-sea
+
+[COMPETITIVE] [JOB] Project Associate / Researcher
+  United Nations, United Nations Environment Programme; Geneva; deadline 2026-12-31
+  Job 67/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: stakeholder, monitoring. Check: Short or unpaid terms (intern); Contract length not stated; Geneva: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290793?language=en
+
+[COMPETITIVE] [JOB] Swedish House of Finance is looking for a Data Scientist / Developer
+  Handelshögskolan i Stockholm; Stockholm, Sweden; deadline 2027-01-17
+  Job 66/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, python. Check: Short or unpaid terms (intern); Stockholm, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31841832
+
+[COMPETITIVE] [JOB] Consultant for Malaysia Implementation
+  United Nations, United Nations Office on Drugs and Crime; Bangkok; deadline 2026-12-31
+  Job 66/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, survey, interview, stakeholder. Check: Short or unpaid terms (intern); Contract length not stated; Bangkok: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290752?language=en
+
+[COMPETITIVE] [JOB] Digital Communications and Engagement Specialist
+  United Nations, Office of the Special Adviser on Africa; New York; deadline 2026-12-28
+  Job 66/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, baseline, stakeholder, field. Check: Short or unpaid terms (intern); Contract length not stated; New York: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290818?language=en
+
+[COMPETITIVE] [JOB] R&D Specialist - Dielectrics and Insulation
+  Hitachi Energy Sweden AB; Ludvika, Sweden; deadline 2027-06-04
+  Job 64/100. Strengths: Matches your climate, environment and policy work; Skills named: field. Check: Short or unpaid terms (intern); Ludvika, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31820763
+
+[COMPETITIVE] [PhD] PhD Studentship - From Catchment to Coast: eDNA Surveillance of Eukaryotic Parasites in Aquatic Environments
+  University of Exeter; Exeter; deadline 2027-01-07
+  PhD 64/100. Strengths: Topic: conservation, biodiversity. Check: International fees and stipend not confirmed in the post; 16 days left: you submit 10 days early and referees need 7.
+  https://www.jobs.ac.uk/job/DTQ519/phd-studentship-from-catchment-to-coast-edna-surveillance-of-eukaryotic-parasites-in-aquatic-environments
+
+[COMPETITIVE] [JOB] Stakeholders Engagement and Environmental Projects Specialist - Level A
+  United Nations, United Nations Environment Programme; Vienna; deadline 2026-12-31
+  Job 64/100. Strengths: Matches your wildlife and protected areas work; Skills named: stakeholder, field. Check: Short or unpaid terms (intern); Contract length not stated; Vienna: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290751?language=en
+
+[COMPETITIVE] [JOB] Consultant - Renewables Environmental Research Initiative (RERI) - Phase 2
+  United Nations, United Nations Environment Programme; Bonn; deadline 2027-01-21
+  Job 64/100. Strengths: Matches your wildlife and protected areas work; Skills named: stakeholder, field. Check: Short or unpaid terms (intern); Contract length not stated; Bonn: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290530?language=en
+
+[STRETCH] [JOB] Individual consultancy services long term agreement lta for engagement of senior individual consultants in emergency preparedness and response in brazil monitoring and evaluation brazil
+  UNICEF; Brazil; deadline NOT FOUND, check the post
+  Job 64/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, monitoring. Check: Senior title; years asked not stated; Brazil: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/individual-consultancy-services-long-term-agreement-lta-for-engagement-of-senior-individual-consultants-in-emergency-preparedness-and-response-in-brazil-monitoring-and-evaluation-brazil
+
+[COMPETITIVE] [JOB] Research Associate/Fellow in 4D Printing of Shape Change Structures for Drug Delivery (Fixed term)
+  University of Nottingham; Nottingham; deadline 2027-01-05
+  Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 451,145 a month. Check: Nottingham: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTV307/research-associate-fellow-in-4d-printing-of-shape-change-structures-for-drug-delivery-fixed-term
+
+[COMPETITIVE] [JOB] Research Assistant
+  Birkbeck, University of London; London; deadline 2027-01-15
+  Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 421,232 a month. Check: London: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTV450/research-assistant
+
+[COMPETITIVE] [JOB] Research Assistant - SAFER AI
+  Edinburgh Napier University; Edinburgh; deadline 2027-01-07
+  Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 297,369 a month. Check: Edinburgh: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DUA367/research-assistant-safer-ai
+
+[STRETCH] [JOB] Senior Research Associate in Structural Materials
+  University of Bristol; Bristol; deadline 2027-01-10
+  Job 63/100. Strengths: Matches your monitoring, evaluation and research work; Pay about Rs 478,408 a month. Check: Senior title; years asked not stated; Bristol: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTX442/senior-research-associate-in-structural-materials
+
+[COMPETITIVE] [JOB] Program management associate
+  United Nations, United Nations Environment Programme; Nairobi; deadline 2026-12-28
+  Job 63/100. Strengths: Matches your biodiversity, sustainability and esg work; Skills named: stakeholder, field, monitoring. Check: Short or unpaid terms (intern); Contract length not stated; Nairobi: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290176?language=en
+
+[STRETCH] [JOB] HEAD OF RESIDENT COORDINATOR OFFICE, P4
+  United Nations, Resident Coordinator System; Tbilisi; deadline 2026-12-29
+  Job 62/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, thematic, stakeholder, field. Check: Short or unpaid terms (intern, six months); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/289186?language=en
+
+[STRETCH] [JOB] Legal Environmental Consultant
+  United Nations, United Nations Environment Programme; Beirut; deadline 2026-12-31
+  Job 61/100. Strengths: Matches your wildlife trade and crime work; Skills named: stakeholder, monitoring. Check: Short or unpaid terms (intern); Asks for 7 years, above your 4: a stretch; Beirut: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290448?language=en
+
+[COMPETITIVE] [JOB] Digital Solutions Design Consultant
+  United Nations, United Nations Environment Programme; Geneva; deadline 2027-01-08
+  Job 60/100. Strengths: Matches your biodiversity, sustainability and esg work; Skills named: thematic, stakeholder. Check: Short or unpaid terms (intern); Contract length not stated; Pay not stated; ask before applying.
+  https://careers.un.org/jobSearchDescription/290457?language=en
+
+[STRETCH] [JOB] Impact evaluation specialist p 4 ft evaluation office outposted to nairobi kenya kenya
+  UNICEF; Kenya; deadline NOT FOUND, check the post
+  Job 59/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation. Check: Contract length not stated; Kenya: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/impact-evaluation-specialist-p-4-ft-00139065-evaluation-office-outposted-to-nairobi-kenya-kenya
+
+[STRETCH] [JOB] Evaluation specialist impact evaluation p 3 ta 364 days evaluation office nairobi kenya kenya
+  UNICEF; Kenya; deadline NOT FOUND, check the post
+  Job 59/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation. Check: Contract length not stated; Kenya: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/evaluation-specialist-impact-evaluation-p-3-ta-364-days-00139097-evaluation-office-nairobi-kenya-kenya
+
+[STRETCH] [JOB] Scientist, LC-MS
+  Cytiva Sweden AB; Uppsala, Sweden; deadline 2027-01-03
+  Job 58/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation. Check: Short or unpaid terms (temporary); Contract length not stated; Uppsala, Sweden: silence is not permission; check visa sponsorship.
+  https://arbetsformedlingen.se/platsbanken/annonser/31814522
+
+[STRETCH] [JOB] Research Associate: Making an Impact
+  University of Sheffield; Sheffield, Hybrid; deadline 2027-01-06
+  Job 58/100. Strengths: Matches your monitoring, evaluation and research work. Check: Sheffield, Hybrid: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://www.jobs.ac.uk/job/DTX474/research-associate-making-an-impact
+
+[STRETCH] [JOB] Sustainable Development Officer, Sectoral Policy Specialist, Energy, P4
+  United Nations, Resident Coordinator System; New York; deadline 2027-01-05
+  Job 58/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: evaluation, thematic, stakeholder, field. Check: Short or unpaid terms (intern, temporary); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/288763?language=en
+
+[STRETCH] [JOB] Research Assistant / Associate in Geospatial Foundation Modelling
+  University of Cambridge; Cambridge; deadline 2027-01-17
+  Job 56/100. Strengths: Matches your monitoring, evaluation and research work. Check: Cambridge: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://www.jobs.ac.uk/job/DUB238/research-assistant-associate-in-geospatial-foundation-modelling
+
+[STRETCH] [JOB] Research Assistant - Plant-Based Menu Schools
+  University of Sheffield; Doncaster, London, Sheffield, Hybrid; deadline 2027-01-10
+  Job 56/100. Strengths: Matches your monitoring, evaluation and research work. Check: Doncaster, London, Sheffield, Hybrid: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://www.jobs.ac.uk/job/DTY202/research-assistant-plant-based-menu-schools
+
+[STRETCH] [JOB] Research Assistant or Research Associate
+  Imperial College London; London; deadline 2027-01-13
+  Job 56/100. Strengths: Matches your monitoring, evaluation and research work. Check: London: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://www.jobs.ac.uk/job/DTZ877/research-assistant-or-research-associate
+
+[STRETCH] [JOB] Research Associate (Fixed Term)
+  University of Cambridge; Cambridge; deadline 2027-01-03
+  Job 56/100. Strengths: Matches your monitoring, evaluation and research work. Check: Cambridge: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://www.jobs.ac.uk/job/DTV650/research-associate-fixed-term
+
+[STRETCH] [JOB] Communications Assistant, G6
+  United Nations, Department of Global Communications; New York; deadline 2026-12-23
+  Job 56/100. Strengths: Matches your communication and media work; Skills named: data analysis, stakeholder, monitoring. Check: Short or unpaid terms (intern, temporary); New York: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://careers.un.org/jobSearchDescription/287465?language=en
+
+[STRETCH] [JOB] Consultant national sbc social behavior change sbc dakar senegal 12 mois bureau teletravail mission senegal dakar
+  UNICEF; Dakar; deadline NOT FOUND, check the post
+  Job 56/100. Strengths: Matches your behaviour change and engagement work; Skills named: behavior change. Check: Contract length not stated; Dakar: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/consultant-national-sbc-social-behavior-change-sbc-dakar-senegal-12-mois-bureau-teletravail-mission-597662-senegal-dakar
+
+[STRETCH] [JOB] Social behavior change officer no 2 fixed term ha noi viet nam apr viet nam vietnam
+  UNICEF; Vietnam; deadline NOT FOUND, check the post
+  Job 56/100. Strengths: Matches your behaviour change and engagement work; Skills named: behavior change. Check: Contract length not stated; Vietnam: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/social-behavior-change-officer-no-2-fixed-term-00139455-ha-noi-viet-nam-apr-viet-nam-vietnam
+
+[STRETCH] [JOB] Social behavior change specialist no 3 ta 364 days bhubaneshwar india apr only for indian nationals india
+  UNICEF; India; deadline NOT FOUND, check the post
+  Job 56/100. Strengths: Matches your behaviour change and engagement work; Skills named: behavior change. Check: Contract length not stated; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/social-behavior-change-specialist-no-3-ta-364-days-00139933-bhubaneshwar-india-apr-only-for-indian-nationals-india
+
+[STRETCH] [PhD] 📢 Fully funded 4-year PhD position on climate change, cork production, forest resilience and biodiversity in Mediterranean cork oak forests at CTFC (Catalonia, Spain). Please share! ctfc.cat/docs/26-1
+  Bluesky post by educc.bsky.social; place not given; deadline NOT FOUND, check the post
+  PhD 56/100. Strengths: Topic: biodiversity. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://bsky.app/profile/educc.bsky.social/post/3n4chaf3o7s2s
+
+[STRETCH] [JOB] DTU Tenure Track Researcher in Ecology and Conservation of Fishes
+  Technical University of Denmark (DTU); Silkeborg (By), Midtjylland (DK); deadline NOT FOUND, check the post
+  Job 56/100. Strengths: Matches your monitoring, evaluation and research work. Check: Contract length not stated; Silkeborg (By), Midtjylland (DK): silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://www.nature.com/naturecareers/job/12867860/dtu-tenure-track-researcher-in-ecology-and-conservation-of-fishes/
+
+[STRETCH] [JOB] Lead or Senior Researcher - Proteostasis and Muscle-Brain Signaling during Aging
+  St Jude Children's Research Hospital; Memphis, Tennessee; deadline NOT FOUND, check the post
+  Job 56/100. Strengths: Matches your monitoring, evaluation and research work; Skills named: field. Check: Contract length not stated; Senior title; years asked not stated; Memphis, Tennessee: silence is not permission; check visa sponsorship.
+  https://www.nature.com/naturecareers/job/12866848/lead-or-senior-researcher-proteostasis-and-muscle-brain-signaling-during-aging/
+
+[STRETCH] [JOB] Assistant Principal year level 6-9
+  Internationella Engelska Skolan i Sverige AB; Linköping, Sweden; deadline 2026-12-31
+  Job 54/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Short or unpaid terms (intern); Senior title; years asked not stated; Linköping, Sweden: silence is not permission; check visa sponsorship.
+  https://arbetsformedlingen.se/platsbanken/annonser/31684941
+
+[STRETCH] [JOB] Director, Oligonucleotides R&D
+  Cytiva Sweden AB; Uppsala, Sweden; deadline 2026-12-30
+  Job 54/100. Strengths: Skills named: field. Check: Senior title; years asked not stated; Uppsala, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31793892
+
+[STRETCH] [JOB] Strategic Communications and Resource Mobilization Consultant
+  United Nations, United Nations Environment Programme; Bangkok; deadline 2026-12-29
+  Job 54/100. Strengths: Matches your communication and media work; Skills named: thematic, field. Check: Short or unpaid terms (intern); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/290942?language=en
+
+[STRETCH] [JOB] TV/VIDEO ASSISTANT, G6
+  United Nations, United Nations Organization Stabilization Mission in the Democratic Republic of Congo; Goma, Bunia, Beni; deadline 2027-01-05
+  Job 54/100. Strengths: Matches your climate, environment and policy work; Skills named: interview, field, monitoring. Check: Short or unpaid terms (intern); Asks for 7 years, above your 4: a stretch; Goma, Bunia, Beni: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290839?language=en
+
+[STRETCH] [JOB] EXTERNAL RELATIONS OFFICER, P3
+  United Nations, Office of the High Commissioner for Human Rights; Brussels; deadline 2027-01-28
+  Job 54/100. Strengths: Matches your climate, environment and policy work; Skills named: field, monitoring. Check: Short or unpaid terms (intern); Contract length not stated; Brussels: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/289440?language=en
+
+[STRETCH] [JOB] Consultant survey expert gpd climate and environment coe bangkok thailand 13 months remote with travel thailand
+  UNICEF; Thailand; deadline NOT FOUND, check the post
+  Job 54/100. Strengths: Matches your biodiversity, sustainability and esg work; Skills named: survey. Check: Contract length not stated; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/consultant-survey-expert-gpd-climate-and-environment-coe-bangkok-thailand-13-months-remote-with-travel-597748-thailand
+
+[STRETCH] [JOB] Research Scientist for Power Electronics
+  Hitachi Energy Sweden AB; Västerås, Sweden; deadline 2027-04-09
+  Job 52/100. Strengths: Matches your conservation data, gis and ai work. Check: Short or unpaid terms (intern); Contract length not stated; Västerås, Sweden: silence is not permission; check visa sponsorship.
+  https://arbetsformedlingen.se/platsbanken/annonser/31584064
+
+[STRETCH] [JOB] PARTNERSHIPS OFFICER, P4
+  United Nations, Resident Coordinator System; Bangui; deadline 2027-01-20
+  Job 52/100. Strengths: Matches your climate, environment and policy work; Skills named: thematic, data analysis, stakeholder, field. Check: Short or unpaid terms (intern, six months); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/289286?language=en
+
+[STRETCH] [JOB] Communication Consultant – UN Decade on Ecosystem Restoration
+  United Nations, United Nations Environment Programme; Nairobi; deadline 2026-12-28
+  Job 52/100. Strengths: Matches your communication and media work; Skills named: stakeholder, field. Check: Short or unpaid terms (intern); Contract length not stated; Nairobi: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290493?language=en
+
+[STRETCH] [JOB] EXTERNAL RELATIONS OFFICER (Resource mobilization) (2 Positions), P3
+  United Nations, Office of the High Commissioner for Human Rights; Geneva; deadline 2027-01-28
+  Job 52/100. Strengths: Matches your conservation data, gis and ai work; Skills named: data analysis, field. Check: Short or unpaid terms (intern); Contract length not stated; Geneva: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/289522?language=en
+
+[STRETCH] [JOB] Sustainable Development Officer - Regional Policy Specialist, P4
+  United Nations, Resident Coordinator System; Amman; deadline 2026-12-28
+  Job 52/100. Strengths: Matches your climate, environment and policy work; Skills named: survey, thematic, stakeholder, field. Check: Short or unpaid terms (intern, temporary); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/288065?language=en
+
+[STRETCH] [JOB] Re advertisement climate environment and drr specialist no 3 fixed term 1 year addis ababa ethiopia esar ethiopia
+  UNICEF; Ethiopia; deadline NOT FOUND, check the post
+  Job 51/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Contract length not stated; Ethiopia: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/re-advertisement-climate-environment-and-drr-specialist-no-3-fixed-term-1-year-00137686-addis-ababa-ethiopia-esar-ethiopia
+
+[STRETCH] [JOB] Social behavior change officer no 2 temporary position 364 days kigali rwanda esar rwanda
+  UNICEF; Rwanda; deadline NOT FOUND, check the post
+  Job 51/100. Strengths: Matches your behaviour change and engagement work; Skills named: behavior change. Check: Short or unpaid terms (temporary); Contract length not stated; Rwanda: silence is not permission; check visa sponsorship.
+  https://jobs.unicef.org/jobs/social-behavior-change-officer-no-2-temporary-position-364-days-130625-kigali-rwanda-esar-rwanda
+
+[STRETCH] [JOB] Consultant biomonitoring expert gpd climate and environment coe bangkok thailand 13 months remote with travel thailand
+  UNICEF; Thailand; deadline NOT FOUND, check the post
+  Job 51/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Contract length not stated; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/consultant-biomonitoring-expert-gpd-climate-and-environment-coe-bangkok-thailand-13-months-remote-with-travel-597744-thailand
+
+[STRETCH] [PhD] PhD-Position in integrative taxonomy of caddisflies Department of Ecosystem Management, Climate and Biodiversity Institute of Hydrobiology and Aquatic Ecosystem Management
+  Bluesky post by cosmossn.bsky.social; place not given; deadline NOT FOUND, check the post
+  PhD 51/100. Strengths: Topic: biodiversity. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://bsky.app/profile/cosmossn.bsky.social/post/3n3in4im67t2w
+
+[STRETCH] [JOB] Social Sciences Impact Funding Manager
+  University of Oxford; Oxford; deadline 2027-01-18
+  Job 50/100. Strengths: Pay about Rs 454,533 a month. Check: Oxford: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DUA485/social-sciences-impact-funding-manager
+
+[STRETCH] [JOB] Research Fellow in Applied Health Research
+  University of Bradford; Bradford; deadline 2027-01-04
+  Job 50/100. Strengths: Pay about Rs 429,791 a month. Check: Bradford: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTY622/research-fellow-in-applied-health-research
+
+[STRETCH] [JOB] Research Development and Service Manager
+  York St John University; York; deadline 2027-01-08
+  Job 50/100. Strengths: Pay about Rs 464,781 a month. Check: York: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTX196/research-development-and-service-manager
+
+[STRETCH] [JOB] Research Fellow in Mathematical Modelling
+  University of Bristol; Bristol; deadline 2027-01-12
+  Job 50/100. Strengths: Pay about Rs 554,307 a month. Check: Bristol: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTZ040/research-fellow-in-mathematical-modelling
+
+[STRETCH] [PhD] 👉🏾 PhD position (4 years, 100%) Study how land management shapes biodiversity and ecosystem functions on farmland and restoration sites across Switzerland, with research questions you propose. 🔗 estel
+  Bluesky post by estelle-ravel.bsky.social; place not given; deadline NOT FOUND, check the post
+  PhD 50/100. Strengths: Topic: biodiversity. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://bsky.app/profile/estelle-ravel.bsky.social/post/3n4pd5zcq3k2c
+
+[STRETCH] [PhD] PhD POSITION in AMPHIBIAN CONSERVATION
+  Bluesky post by cosmossn.bsky.social; place not given; deadline NOT FOUND, check the post
+  PhD 50/100. Strengths: Topic: conservation. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://bsky.app/profile/cosmossn.bsky.social/post/3n3i4e3mozi2o
+
+[STRETCH] [PhD] 🔥PhD position in Fire Ecology available! 🪲Would you like to discover how insects and other biodiversity react to prescribed burning in oak forests? 🌳apply by 31th December 2026 🦋start in March in Česk
+  Bluesky post by alenasuchackova.bsky.social; place not given; deadline 2026-12-31
+  PhD 50/100. Strengths: Topic: biodiversity. Check: International fees and stipend not confirmed in the post; 9 days left: you submit 10 days early and referees need 7.
+  https://bsky.app/profile/alenasuchackova.bsky.social/post/3n43htblxf227
+
+[STRETCH] [PhD] PhD position in low-power edge AI for wildlife monitoring https://www.academictransfer.com/366593/ @UTwentejobs
+  Bluesky post by academictransfer.bsky.social; place not given; deadline NOT FOUND, check the post
+  PhD 50/100. Strengths: Topic: wildlife. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://bsky.app/profile/academictransfer.bsky.social/post/3n4vagxsnpr2x
+
+[STRETCH] [JOB] Video Editor
+  United Nations, United Nations Environment Programme; Nairobi; deadline 2027-01-01
+  Job 49/100. Strengths: Matches your communication and media work; Skills named: stakeholder, field. Check: Short or unpaid terms (intern); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/290760?language=en
+
+[STRETCH] [JOB] Project Officer (Natural Sciences)
+  UNESCO; Brasilia, Brazil; deadline 2027-01-06
+  Job 49/100. Strengths: Matches your wildlife and protected areas work. Check: Contract length not stated; Brasilia, Brazil: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://careers.unesco.org/job/Brasilia-Project-Officer-%28Natural-Sciences%29/1380770057/
+
+[STRETCH] [JOB] Engagement Programmes Manager
+  University of Oxford; Oxford; deadline 2027-01-11
+  Job 48/100. Strengths: Pay about Rs 396,051 a month. Check: Oxford: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTY227/engagement-programmes-manager
+
+[STRETCH] [JOB] Project Manager
+  Queen Mary University of London; London; deadline 2027-01-04
+  Job 48/100. Strengths: Pay about Rs 492,707 a month. Check: London: silence is not permission; check visa sponsorship.
+  https://www.jobs.ac.uk/job/DTY523/project-manager
+
+[STRETCH] [JOB] SUSTAINABLE DEVELOPMENT OFFICER (PARTNERSHIPS), P3
+  United Nations, Resident Coordinator System; Banjul; deadline 2027-01-10
+  Job 48/100. Strengths: Matches your conservation data, gis and ai work; Skills named: qualitative, stakeholder, field. Check: Short or unpaid terms (intern, six months); Contract length not stated; Banjul: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/289905?language=en
+
+[STRETCH] [JOB] Readvertised national only consultant climate resilience for children china country office climate section beijing 12 4 months office based with trip china
+  UNICEF; China; deadline NOT FOUND, check the post
+  Job 48/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Contract length not stated; China: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/readvertised-national-only-consultant-climate-resilience-for-children-china-country-office-climate-section-beijing-12-4-months-office-based-with-trip-china
+
+[STRETCH] [JOB] Re advertisement programme officer climate change and disaster risk reduction no 2 ft ha noi viet nam apr for vietnamese nationals candidates who have already applied do not need to re
+  UNICEF; Re; deadline NOT FOUND, check the post
+  Job 48/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Contract length not stated; Re: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/re-advertisement-programme-officer-climate-change-and-disaster-risk-reduction-no-2-ft-139441-ha-noi-viet-nam-apr-for-vietnamese-nationals-candidates-who-have-already-applied-do-not-need-to-re
+
+[STRETCH] [JOB] Programme officer climate resilient engineering no 2 ta 364 days vientiane lao apr open to lao nationals lao people s democratic republic lao people s democratic republic
+  UNICEF; Republic; deadline NOT FOUND, check the post
+  Job 48/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Contract length not stated; Republic: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/programme-officer-climate-resilient-engineering-no-2-ta-364-days-138969-vientiane-lao-apr-open-to-lao-nationals-lao-people-s-democratic-republic-lao-people-s-democratic-republic
+
+[STRETCH] [JOB] Individual consultant water supply engineering consultant climate disaster resilient recovery 3 months kathmandu nepal only for nepalese nationals nepal
+  UNICEF; Nepal; deadline NOT FOUND, check the post
+  Job 48/100. Strengths: Matches your biodiversity, sustainability and esg work. Check: Contract length not stated; Nepal: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/individual-consultant-water-supply-engineering-consultant-climate-disaster-resilient-recovery-3-months-kathmandu-nepal-only-for-nepalese-nationals-nepal
+
+[STRETCH] [PhD] CLOSING SOON: PhD position (Jyväskylä, Finland) Modelling how urbanisation and forest management affect wildlife communities and zoonotic disease risk. with Yingying Wang, Eva Kallio at University of
+  Bluesky post by iddjobs.org; place not given; deadline NOT FOUND, check the post
+  PhD 48/100. Strengths: Topic: wildlife. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://bsky.app/profile/iddjobs.org/post/3n2y3er6qvt2q
+
+[STRETCH] [PhD] PhD Researcher (f/m/x) Importance of the biodiversity dimension for Earth observation estimates o...
+  Helmholtz Association of German Research Centres; Leipzig; deadline NOT FOUND, check the post
+  PhD 48/100. Strengths: Topic: biodiversity. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.
+  https://www.nature.com/naturecareers/job/12867751/phd-researcher-f-m-x-importance-of-the-biodiversity-dimension-for-earth-observation-estimates-o-/
+
+[STRETCH] [JOB] Marketing Associate Student to Amazon
+  Academic Work Sweden AB; Stockholm, Sweden; deadline 2027-05-15
+  Job 46/100. Strengths: Matches your communication and media work; Skills named: stakeholder. Check: Contract length not stated; Stockholm, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31734944
+
+[STRETCH] [JOB] Exchange Coordinator to the Stockholm School of Economics
+  Handelshögskolan i Stockholm; Stockholm, Sweden; deadline 2027-01-17
+  Job 46/100. Strengths: Matches your climate, environment and policy work; Skills named: stakeholder, monitoring. Check: Short or unpaid terms (intern, internship); Stockholm, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31892570
+
+[LOW] [JOB] AI & Data Engineer | Early Career Program
+  Ericsson AB; Stockholm, Sweden; deadline 2026-12-25
+  Job 44/100. Strengths: Matches your conservation data, gis and ai work; Skills named: field. Check: Short or unpaid terms (intern, internship); Contract length not stated; Stockholm, Sweden: silence is not permission; check visa sponsorship.
+  https://arbetsformedlingen.se/platsbanken/annonser/31840339
+
+[LOW] [JOB] Senior/Lead Quantitative Risk Analyst, Wholesale Model Validation - IRB
+  Nordea Bank Abp, filial i Sverige; Stockholm, Sweden; deadline 2027-01-06
+  Job 44/100. Strengths: Matches your communication and media work; Skills named: qualitative, stakeholder. Check: Short or unpaid terms (intern); Senior title; years asked not stated; Stockholm, Sweden: silence is not permission; check visa sponsorship.
+  https://arbetsformedlingen.se/platsbanken/annonser/31860688
+
+[LOW] [JOB] PUBLIC INFORMATION ASSISTANT, G4
+  United Nations, United Nations Organization Stabilization Mission in the Democratic Republic of Congo; Kinshasa; deadline 2026-12-31
+  Job 44/100. Strengths: Matches your communication and media work; Skills named: field. Check: Short or unpaid terms (intern); Kinshasa: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://careers.un.org/jobSearchDescription/290517?language=en
+
+[LOW] [JOB] TELECOMMUNICATIONS ASSISTANT, G5
+  United Nations, United Nations Organization Stabilization Mission in the Democratic Republic of Congo; Goma; deadline 2026-12-24
+  Job 42/100. Strengths: Matches your conservation data, gis and ai work; Skills named: field, monitoring. Check: Short or unpaid terms (intern, temporary); Contract length not stated; Goma: silence is not permission; check visa sponsorship.
+  https://careers.un.org/jobSearchDescription/290707?language=en
+
+[LOW] [JOB] Junior Consultant - Communication
+  UNESCO; Montreal, Canada; deadline 2027-01-05
+  Job 42/100. Strengths: Matches your communication and media work. Check: Contract length not stated; Montreal, Canada: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://careers.unesco.org/job/Montreal-Junior-Consultant-Communication-QC/1380596057/
+
+[LOW] [JOB] Communication officer no 2 ta 364 days maiduguri nigeria wcar nigeria
+  UNICEF; Nigeria; deadline NOT FOUND, check the post
+  Job 42/100. Strengths: Matches your communication and media work. Check: Contract length not stated; Nigeria: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/communication-officer-no-2-ta-364-days-139750-maiduguri-nigeria-wcar-nigeria
+
+[LOW] [JOB] Communication officer no 1 ta 364 days east jerusalem palestine mena state of palestine sop palestine state of
+  UNICEF; Of; deadline NOT FOUND, check the post
+  Job 42/100. Strengths: Matches your communication and media work. Check: Contract length not stated; Of: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/communication-officer-no-1-ta-364-days-139826-east-jerusalem-palestine-mena-state-of-palestine-sop-palestine-state-of
+
+[LOW] [JOB] Advocacy and communications officer donor visibility no 2 ft tunis tunisia ecamena tunisia
+  UNICEF; Tunisia; deadline NOT FOUND, check the post
+  Job 42/100. Strengths: Matches your communication and media work. Check: Contract length not stated; Tunisia: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/advocacy-and-communications-officer-donor-visibility-no-2-ft-00139389-tunis-tunisia-ecamena-tunisia
+
+[LOW] [JOB] Communication specialist p 3 ft east jerusalem state of palestine ecamena state of palestine sop palestine state of
+  UNICEF; Of; deadline NOT FOUND, check the post
+  Job 42/100. Strengths: Matches your communication and media work. Check: Contract length not stated; Of: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/communication-specialist-p-3-ft-128961-east-jerusalem-state-of-palestine-ecamena-state-of-palestine-sop-palestine-state-of
+
+[LOW] [JOB] National communications and external engagement consultant remote with potential travel athens greece greece
+  UNICEF; Greece; deadline NOT FOUND, check the post
+  Job 42/100. Strengths: Matches your communication and media work. Check: Contract length not stated; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/national-communications-and-external-engagement-consultant-remote-with-potential-travel-athens-greece-greece
+
+[LOW] [JOB] Scientific Sales Specialist
+  Countagen AB; Solna, Sweden; deadline 2027-01-03
+  Job 40/100. Strengths: Skills named: field. Check: Contract length not stated; Solna, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31881264
+
+[LOW] [JOB] Consultant youth entrepreneurship nationals only remote with field visits 11 months new delhi india
+  UNICEF; India; deadline NOT FOUND, check the post
+  Job 40/100. Strengths: Skills named: field. Check: Contract length not stated; Pay not stated; ask before applying.
+  https://jobs.unicef.org/jobs/consultant-youth-entrepreneurship-nationals-only-remote-with-field-visits-11-months-new-delhi-india
+
+[LOW] [JOB] Student Assistant
+  Internationella Engelska Skolan i Sverige AB; Trelleborg, Sweden; deadline 2027-01-06
+  Job 38/100. Strengths: Matches your communication and media work. Check: Short or unpaid terms (intern); Trelleborg, Sweden: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.
+  https://arbetsformedlingen.se/platsbanken/annonser/31858227
+
+[LOW] [JOB] PUBLIC INFORMATION OFFICER, P4
+  United Nations, United Nations Office in Central Africa; Libreville; deadline 2026-12-29
+  Job 36/100. Strengths: Matches your communication and media work; Skills named: interview, stakeholder, field. Check: Short or unpaid terms (intern, temporary); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/289863?language=en
+
+[LOW] [JOB] TELECOMMUNICATIONS OFFICER, P4
+  United Nations, United Nations Logistic Base; Brindisi; deadline 2027-01-18
+  Job 36/100. Strengths: Matches your climate, environment and policy work; Skills named: field. Check: Short or unpaid terms (intern); Contract length not stated; Asks for 7 years, above your 4: a stretch.
+  https://careers.un.org/jobSearchDescription/287787?language=en
+
+[LOW] [PhD] PhD position in ecology: The making and breaking of plant invasions
+  Sveriges Lantbruksuniversitet; Uppsala, Sweden; deadline 2027-02-14
+  Not scored: Swedish looks required, and it is not one of your working languages.
+  https://arbetsformedlingen.se/platsbanken/annonser/31893151
+
+111 fitting post(s) open in the feed.
+Full feed: data/opportunities.json on the data branch.
