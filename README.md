@@ -34,9 +34,9 @@ logs in to a job site or works around a bot check.
 
 *(Example output with made-up posts.)*
 
-## Why this exists
+## Why does Jobs4Conservation exist?
 
-Conservation jobs are scarce, and the ones that exist are scattered across mailing lists, society digests,
+Jobs4Conservation exists because conservation jobs are scarce, and the ones that exist are scattered across mailing lists, society digests,
 newsletters and small organisations, and many roles never reach the big boards. Keyword alerts then bury you:
 "wildlife" matches a zoo cleaning shift as readily as a policy post. Jobs4Conservation cannot create jobs. It
 works on the other half of the problem, the linkage: every paid opening, wherever it is posted, should reach the
@@ -161,6 +161,16 @@ Jobs4Conservation reads all of these and checks whether the funding covers inter
 **Does it apply for jobs or read all my email?**
 No. It never applies or signs in anywhere, opens only mail from senders you list, read-only, and removes
 e-mail addresses and phone numbers before saving.
+
+**How does Jobs4Conservation use AI?**
+Plain, checkable rules do the gating and scoring. At the last step, Claude reads the top few posts in full and sets
+out what each asks for (see the `/rank` section above). The AI never applies and never makes the final call; that bounded use is
+what "an AI for social good initiative" means here.
+
+**What can it not do yet?**
+It cannot make paid roles less scarce, and it reads only the sources it is told about: today mostly English-language
+lists and UK and European boards. India has one list of its own (YETI); Latin America, Africa and Southeast Asia have
+none yet. [Suggest one](.github/ISSUE_TEMPLATE/new-source.md).
 
 **How do I cite it?** Use the DOI [10.5281/zenodo.25530778](https://doi.org/10.5281/zenodo.25530778), see [CITATION.cff](CITATION.cff), or use "Cite this repository" on GitHub.
 
