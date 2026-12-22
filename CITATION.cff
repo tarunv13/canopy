@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Verma
     given-names: Tarun Kumar
+doi: 10.5281/zenodo.25530778
 repository-code: "https://github.com/tarunv13/jobs4conservation"
 url: "https://tarunv13.github.io/jobs4conservation/"
 license: MIT

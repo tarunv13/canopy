@@ -1,5 +1,6 @@
 # Jobs4Conservation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530778.svg)](https://doi.org/10.5281/zenodo.25530778)
 [![tests](https://github.com/tarunv13/jobs4conservation/actions/workflows/ci.yml/badge.svg)](https://github.com/tarunv13/jobs4conservation/actions/workflows/ci.yml)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tarunv13/jobs4conservation)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2f6b45.svg)](LICENSE)
@@ -158,7 +159,7 @@ Jobs4Conservation reads all of these and checks whether the funding covers inter
 No. It never applies or signs in anywhere, opens only mail from senders you list, read-only, and removes
 e-mail addresses and phone numbers before saving.
 
-**How do I cite it?** See [CITATION.cff](CITATION.cff), or use "Cite this repository" on GitHub.
+**How do I cite it?** Use the DOI [10.5281/zenodo.25530778](https://doi.org/10.5281/zenodo.25530778), see [CITATION.cff](CITATION.cff), or use "Cite this repository" on GitHub.
 
 ## Adapting it to your country
 
