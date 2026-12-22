@@ -1,5 +1,11 @@
 # Canopy
 
+[![tests](https://github.com/tarunv13/canopy/actions/workflows/ci.yml/badge.svg)](https://github.com/tarunv13/canopy/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tarunv13/canopy)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-2f6b45.svg)](LICENSE)
+
+**Live demo:** [tarunv13.github.io/canopy](https://tarunv13.github.io/canopy/?feed=sample-feed.json) (made-up posts)
+
 **A weekly job and PhD radar for wildlife, conservation and environment careers.**
 
 Canopy reads the job boards and the newsletters you already receive, throws out what you cannot take
@@ -95,6 +101,9 @@ kept for a person, or for Claude reading the whole posting (see below).
 5. Run the **weekly** workflow once from the Actions tab. After that it runs every Monday at 04:00 UTC
    and emails you the digest.
 
+Try it without installing anything: the **Open in GitHub Codespaces** badge above starts a ready
+Python setup in your browser and runs the tests.
+
 Run it on your own machine:
 
 ```bash
@@ -127,6 +136,8 @@ or signs in for you, and it stops at any bot check.
 - **No anti-bot tools.** If a site asks for a check or a sign-in, Canopy skips it and says so.
 - **Broken sources are loud.** A source that returns nothing turns the weekly run red and tops the
   digest, so a quiet week never hides a dead parser.
+
+Security reports go through private vulnerability reporting; see [SECURITY.md](SECURITY.md).
 
 ## Adapting it to your country
 
