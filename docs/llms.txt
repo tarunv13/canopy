@@ -4,10 +4,12 @@
 
 Jobs4Conservation does not host jobs and does not apply for jobs. It sits on top of many sources at once and gives one weekly list. A person reads each post and decides.
 
+The list page works like a job board: filters with counts (closing date, field, region, source, jobs or PhDs), matching to a CV that is read in the browser only and never uploaded, a per-post "tailor my CV" helper, and a shortlist tracker that downloads as a CSV in the ai-job-search tracker columns. The `/tailor` command for Claude Code drafts a tailored CV and cover letter from the user's own files only.
+
 ## Use it
 
 - [Landing page](https://tarunv13.github.io/jobs4conservation/): what it does, FAQ
-- [This week's jobs](https://tarunv13.github.io/jobs4conservation/radar/): the live list, updated every Monday
+- [This week's jobs](https://tarunv13.github.io/jobs4conservation/radar/): the live list, updated every Monday; filter it, match it to your CV, track applications
 - [README and quick start](https://github.com/tarunv13/jobs4conservation#readme)
 - [Example profile](https://github.com/tarunv13/jobs4conservation/blob/main/jobs4conservation/profile.example.json): deal-breakers, lines of work, target employers
 

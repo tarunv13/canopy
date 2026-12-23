@@ -5,3 +5,5 @@ out/
 feed/
 .env
 *.eml
+me/
+applications/
