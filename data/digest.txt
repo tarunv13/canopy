@@ -1,14 +1,10 @@
 Opportunity digest, 2026-12-23
 
-2 new post(s) in your fields this week, closing soonest first. Duplicates, courses, volunteer posts and posts that break your deal-breakers are already out. Read each post in full before you apply.
+1 new post(s) in your fields this week, closing soonest first. Duplicates, courses, volunteer posts and posts that break your deal-breakers are already out. Read each post in full before you apply.
 
-[JOB] GEF-9 SCCF Project Development Consultant – Bahamas
-  United Nations, United Nations Environment Programme; Nairobi; deadline 2027-01-01
-  from un_careers: https://careers.un.org/jobSearchDescription/289882?language=en
-
-[JOB] Join us as our next SiC R&D Scientist
-  SweGaN AB; Linköping, Sweden; deadline 2027-01-31
-  from platsbanken: https://arbetsformedlingen.se/platsbanken/annonser/31884119
+[JOB] Researcher Biobased Construction
+  HZ University of Applied Sciences; Middelburg; deadline 2027-01-12
+  from academictransfer: https://www.academictransfer.com/en/jobs/366707/researcher-biobased-construction/
 
 141 post(s) still open in the feed.
 Full feed: data/opportunities.json on the data branch.

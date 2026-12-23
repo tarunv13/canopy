@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T06:27:27+00:00",
+ "generated_at": "2026-12-23T07:04:49+00:00",
  "health": {
   "platsbanken": {
    "status": "ok",
@@ -109,8 +109,7 @@
   }
  },
  "new_this_run": [
-  "65285c520ae2",
-  "b0129eb031e6"
+  "1e5c5ed24349"
  ],
  "archived_this_run": 0,
  "items": [
@@ -1249,7 +1248,7 @@
    ],
    "id": "05aa69f3b79f",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22"
+   "last_seen": "2026-12-23"
   },
   {
    "title": "Project Associate / Researcher",
@@ -4433,6 +4432,57 @@
    "last_seen": "2026-12-23"
   },
   {
+   "title": "Researcher Biobased Construction",
+   "url": "https://www.academictransfer.com/en/jobs/366707/researcher-biobased-construction/",
+   "employer": "HZ University of Applied Sciences",
+   "location": "Middelburg",
+   "deadline": "2027-01-12",
+   "snippet": "Would you like to contribute to making buildings healthier? Are you enthusiastic about building with natural materials? The Biobased Construction Research Group is looking for an enthusiastic researcher to contribute to one of our research lines: Building wit…",
+   "source": "academictransfer",
+   "detail_read": false,
+   "score": 53,
+   "rating": "STRETCH",
+   "provisional": true,
+   "why": "Job 53/100. Strengths: Matches your monitoring, evaluation and research work. Check: Contract length not stated; Middelburg: silence is not permission; check visa sponsorship; Pay not stated; ask before applying.",
+   "blockers": [],
+   "key": "hz-university-of-applied-sciences_researcher-biobased-construction",
+   "track": "job",
+   "gates": [
+    {
+     "gate": "work rights",
+     "verdict": "UNVERIFIED",
+     "note": "Middelburg: silence is not permission; check visa sponsorship"
+    },
+    {
+     "gate": "pay",
+     "verdict": "UNVERIFIED",
+     "note": "Pay not stated; ask before applying"
+    },
+    {
+     "gate": "language",
+     "verdict": "PASS",
+     "note": "No language beyond English or Hindi required"
+    }
+   ],
+   "dims": {
+    "skills": 35,
+    "experience": 85,
+    "career": 47,
+    "security": 45
+   },
+   "strengths": [
+    "Matches your monitoring, evaluation and research work"
+   ],
+   "gaps": [
+    "Contract length not stated",
+    "Middelburg: silence is not permission; check visa sponsorship",
+    "Pay not stated; ask before applying"
+   ],
+   "id": "1e5c5ed24349",
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23"
+  },
+  {
    "title": "Research Fellow in Mathematical Modelling",
    "url": "https://www.jobs.ac.uk/job/DTZ040/research-fellow-in-mathematical-modelling",
    "employer": "University of Bristol",
@@ -6131,7 +6181,7 @@
    "title": "Consultant national sbc social behavior change sbc dakar senegal 12 mois bureau teletravail mission senegal dakar",
    "url": "https://jobs.unicef.org/jobs/consultant-national-sbc-social-behavior-change-sbc-dakar-senegal-12-mois-bureau-teletravail-mission-597662-senegal-dakar",
    "employer": "UNICEF",
-   "location": "Dakar",
+   "location": "Senegal",
    "deadline": null,
    "snippet": "",
    "source": "unicef",
@@ -6786,56 +6836,6 @@
    "last_seen": "2026-12-23"
   },
   {
-   "title": "PhD position in low-power edge AI for wildlife monitoring https://www.academictransfer.com/366593/ @UTwentejobs",
-   "url": "https://bsky.app/profile/academictransfer.bsky.social/post/3n4vagxsnpr2x",
-   "employer": "Bluesky post by academictransfer.bsky.social",
-   "location": "",
-   "deadline": null,
-   "snippet": "PhD position in low-power edge AI for wildlife monitoring https://www.academictransfer.com/366593/ @UTwentejobs",
-   "source": "bluesky",
-   "score": 50,
-   "rating": "STRETCH",
-   "provisional": true,
-   "why": "PhD 50/100. Strengths: Topic: wildlife. Check: International fees and stipend not confirmed in the post; Deadline not found; check the post.",
-   "blockers": [],
-   "key": "bluesky-post-by-academictransfer-bsky-social_phd-position-in-low-power-4960079f",
-   "track": "phd",
-   "gates": [
-    {
-     "gate": "funding",
-     "verdict": "UNVERIFIED",
-     "note": "International fees and stipend not confirmed in the post"
-    },
-    {
-     "gate": "timing",
-     "verdict": "UNVERIFIED",
-     "note": "Deadline not found; check the post"
-    },
-    {
-     "gate": "language",
-     "verdict": "PASS",
-     "note": "No language beyond English or Hindi required"
-    }
-   ],
-   "dims": {
-    "research": 58,
-    "supervisor": 40,
-    "funding": 35,
-    "eligibility": 65,
-    "career": 52
-   },
-   "strengths": [
-    "Topic: wildlife"
-   ],
-   "gaps": [
-    "International fees and stipend not confirmed in the post",
-    "Deadline not found; check the post"
-   ],
-   "id": "53ac2d39ebba",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-23"
-  },
-  {
    "title": "Readvertised national only consultant climate resilience for children china country office climate section beijing 12 4 months office based with trip china",
    "url": "https://jobs.unicef.org/jobs/readvertised-national-only-consultant-climate-resilience-for-children-china-country-office-climate-section-beijing-12-4-months-office-based-with-trip-china",
    "employer": "UNICEF",
@@ -6889,7 +6889,7 @@
    "title": "Re advertisement programme officer climate change and disaster risk reduction no 2 ft ha noi viet nam apr for vietnamese nationals candidates who have already applied do not need to re",
    "url": "https://jobs.unicef.org/jobs/re-advertisement-programme-officer-climate-change-and-disaster-risk-reduction-no-2-ft-139441-ha-noi-viet-nam-apr-for-vietnamese-nationals-candidates-who-have-already-applied-do-not-need-to-re",
    "employer": "UNICEF",
-   "location": "Re",
+   "location": "Vietnam",
    "deadline": null,
    "snippet": "",
    "source": "unicef",
@@ -6939,7 +6939,7 @@
    "title": "Programme officer climate resilient engineering no 2 ta 364 days vientiane lao apr open to lao nationals lao people s democratic republic lao people s democratic republic",
    "url": "https://jobs.unicef.org/jobs/programme-officer-climate-resilient-engineering-no-2-ta-364-days-138969-vientiane-lao-apr-open-to-lao-nationals-lao-people-s-democratic-republic-lao-people-s-democratic-republic",
    "employer": "UNICEF",
-   "location": "Republic",
+   "location": "Laos",
    "deadline": null,
    "snippet": "",
    "source": "unicef",
@@ -7189,7 +7189,7 @@
    "title": "Communication officer no 1 ta 364 days east jerusalem palestine mena state of palestine sop palestine state of",
    "url": "https://jobs.unicef.org/jobs/communication-officer-no-1-ta-364-days-139826-east-jerusalem-palestine-mena-state-of-palestine-sop-palestine-state-of",
    "employer": "UNICEF",
-   "location": "Of",
+   "location": "State of Palestine",
    "deadline": null,
    "snippet": "",
    "source": "unicef",
@@ -7289,7 +7289,7 @@
    "title": "Communication specialist p 3 ft east jerusalem state of palestine ecamena state of palestine sop palestine state of",
    "url": "https://jobs.unicef.org/jobs/communication-specialist-p-3-ft-128961-east-jerusalem-state-of-palestine-ecamena-state-of-palestine-sop-palestine-state-of",
    "employer": "UNICEF",
-   "location": "Of",
+   "location": "State of Palestine",
    "deadline": null,
    "snippet": "",
    "source": "unicef",
