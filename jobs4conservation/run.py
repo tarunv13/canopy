@@ -104,6 +104,32 @@ def title_key(item):
     return re.sub(r"\W+", " ", item["title"].lower()).strip()
 
 
+def _link_ids(url):
+    """Host and the long numbers in a link: academictransfer.com/366593/ and
+    academictransfer.com/en/jobs/366593/phd-position-... name the same post."""
+    parts = urllib.parse.urlparse(url.strip().lower())
+    host = parts.netloc.removeprefix("www.")
+    return host, set(re.findall(r"\d{5,}", parts.path)), host + parts.path.rstrip("/")
+
+
+def bluesky_duplicates(items):
+    """Ids of Bluesky posts that point to an opening a board already gave us. The board's record is kept: it
+    has the employer, the place and the deadline, and the Bluesky post is only a pointer to it."""
+    boards = [i for i in items if i.get("source") != "bluesky"]
+    titles = [f" {t} " for t in (title_key(i) for i in boards) if len(t.split()) >= 4]
+    board_links = [_link_ids(i["url"]) for i in boards if i.get("url")]
+    dup = set()
+    for i in items:
+        if i.get("source") != "bluesky":
+            continue
+        text = f" {title_key(i)} "
+        links = [_link_ids(u) for u in (i.get("links") or []) + re.findall(r"https?://\S+", i.get("title") or "")]
+        same_link = any(h == bh and (path == bpath or ids & bids) for h, ids, path in links for bh, bids, bpath in board_links)
+        if same_link or any(t in text for t in titles):
+            dup.add(i["id"])
+    return dup
+
+
 def enrich(item, today):
     """Read the posting itself, so blockers and deadlines come from its text and not the listing line."""
     try:
@@ -233,6 +259,8 @@ def run(out_dir, send=False, force_watch=False, today=None):
         if iid in known:
             known[iid]["last_seen"] = today_s
             known[iid]["deadline"] = known[iid].get("deadline") or item.get("deadline")
+            if item.get("location"):  # a fixed reader corrects the place on posts stored before the fix
+                known[iid]["location"] = item["location"]
             continue
         if iid in archived_ids:  # archived before: a post that is still listed stays in the archive
             continue
@@ -277,6 +305,10 @@ def run(out_dir, send=False, force_watch=False, today=None):
             ranked = ranking.rank(i, today, profile)
             ranked.pop("relevant", None)
             i.update(ranked)
+    dup = bluesky_duplicates(list(known.values()))
+    for d in dup:
+        known.pop(d, None)
+    new = [i for i in new if i["id"] not in dup]
     openings, gone = archive_split(known.values(), today, config.ARCHIVE_UNSEEN_DAYS)
     archive["items"] += [g for g in gone if g["id"] not in archived_ids]
     archive["updated_at"] = today_s
