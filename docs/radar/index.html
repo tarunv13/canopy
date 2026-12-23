@@ -3,70 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>This week's conservation jobs and PhDs | Jobs4Conservation</title>
-<meta name="description" content="Wildlife, conservation and environment jobs and PhDs gathered this week from public boards and newsletters. Search them, filter jobs or PhDs, and sort by closing date.">
+<title>Conservation jobs and PhDs: search, match to your CV, track | Jobs4Conservation</title>
+<meta name="description" content="Wildlife, conservation and environment jobs and PhDs gathered this week from public boards and newsletters. Filter by field, region, source and closing date, match posts to your CV in your browser, and track your applications.">
 <link rel="canonical" href="https://tarunv13.github.io/jobs4conservation/radar/">
-<meta property="og:title" content="This week's conservation jobs and PhDs">
-<meta property="og:description" content="Wildlife, conservation and environment jobs and PhDs in one weekly list.">
+<meta property="og:title" content="Conservation jobs and PhDs, matched to your CV">
+<meta property="og:description" content="Filter this week's wildlife, conservation and environment posts, see which fit your CV, and track what you apply for.">
 <meta property="og:image" content="https://tarunv13.github.io/jobs4conservation/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-  :root {
-    --bg: #F3F1EA; --card: #ffffff; --ink: #17211B; --muted: #59665D; --line: #D6D9CE;
-    --pine: #2D6A45; --pine-soft: #DCE8DF; --amber: #7F4A00; --amber-soft: #F3E3C7;
-    --red: #9b2c2c; --red-soft: #f8e1e1; --grey-soft: #eceee9;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .intro { padding: 28px 20px 8px; max-width: 980px; margin: 0 auto; }
-  .intro h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1; letter-spacing: -0.03em; }
-  h1 span { color: var(--pine); }
-  .sub { color: var(--muted); margin: 4px 0 0; }
-  .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .controls { max-width: 980px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px;
-              align-items: center; }
-  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
-  .seg button { border: 0; background: transparent; color: var(--ink); padding: 6px 14px; cursor: pointer;
-                font: inherit; }
-  .seg button[aria-pressed="true"] { background: var(--pine); color: var(--card); }
-  input[type=search], select { font: inherit; color: var(--ink); background: var(--card);
-         border: 1px solid var(--line); border-radius: 2px; padding: 6px 14px; }
-  input[type=search] { flex: 1 1 220px; }
-  main { max-width: 980px; margin: 0 auto; padding: 12px 20px 60px; }
-  .stats { color: var(--muted); margin: 6px 0 14px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 2px; padding: 16px 18px;
-          margin: 0 0 12px; transition: border-color .26s cubic-bezier(.2,.7,.1,1), box-shadow .26s cubic-bezier(.2,.7,.1,1); }
-  .card:hover { box-shadow: 0 6px 18px rgba(23,33,27,.07); }
-  #list { min-height: 100vh; }
-  .ctop { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-  .chip { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 2px; white-space: nowrap; }
-  .track { background: var(--grey-soft); color: var(--ink); }
-  .from { color: var(--pine); border: 1px solid var(--line); }
-  .title { display: inline-block; padding: 3px 0; font-family: "Plex Mono", ui-monospace, monospace; font-size: 16.5px; font-weight: 500; color: var(--ink); text-decoration: none;
-           background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .32s cubic-bezier(.2,.7,.1,1); }
-  .title:hover, .title:focus-visible { background-size: 100% 1.5px; }
-  .title, #src { overflow-wrap: anywhere; }
-  .meta { color: var(--muted); margin: 4px 0 8px; }
-  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
-  main a { color: var(--pine); }
-</style>
-<style>
   @font-face { font-family: "Bricolage"; src: url("../assets/fonts/bricolage-600_800-normal.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
   @font-face { font-family: "Atkinson"; src: url("../assets/fonts/atkinson-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Atkinson"; src: url("../assets/fonts/atkinson-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-  body { font-family: "Atkinson", system-ui, sans-serif; }
-  h1 { font-family: "Bricolage", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; }
-  .seg button { transition: background-color .26s cubic-bezier(.2,.7,.1,1), box-shadow .26s cubic-bezier(.2,.7,.1,1); }
+  :root {
+    --bg: #F3F1EA; --card: #ffffff; --ink: #17211B; --muted: #59665D; --line: #D6D9CE;
+    --pine: #2D6A45; --pine-soft: #DCE8DF; --amber: #7F4A00; --amber-soft: #F3E3C7; --grey-soft: #eceee9;
+    --ez: cubic-bezier(.2,.7,.1,1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Atkinson", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1, h2 { font-family: "Bricolage", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; }
+  button, input, select, textarea { font: inherit; color: var(--ink); }
+  [hidden] { display: none !important; }
+  .intro { padding: 28px 20px 10px; max-width: 1200px; margin: 0 auto; }
+  .intro h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1; }
+  .sub { color: var(--muted); margin: 8px 0 0; max-width: 70ch; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .controls { max-width: 1200px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: transparent; padding: 6px 14px; cursor: pointer; min-height: 36px;
+                transition: background-color .26s var(--ez), box-shadow .26s var(--ez); }
   .seg button:hover { background: var(--pine-soft); box-shadow: inset 0 -3px 0 var(--pine); }
-  .seg button[aria-pressed="true"]:hover { box-shadow: inset 0 -3px 0 var(--leaf-on-night, #8FD0A5); }
+  .seg button[aria-pressed="true"] { background: var(--pine); color: var(--card); }
   .seg button[aria-pressed="true"]:hover { background: var(--ink); }
-  .seg button, input, select { min-height: 36px; }
-  .card { font-family: "Atkinson", system-ui, sans-serif; }
-  .card h2, .card h3 { font-family: "Plex Mono", ui-monospace, monospace; font-weight: 500; letter-spacing: 0; }
+  input[type=search], input[type=text], select, textarea { background: var(--card); border: 1px solid var(--line); border-radius: 2px; padding: 6px 12px; min-height: 36px; }
+  input[type=search] { flex: 1 1 220px; }
+  :focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+  .btn { display: inline-flex; align-items: center; border: 1px solid var(--ink); background: var(--card); padding: 6px 14px; min-height: 36px; border-radius: 2px; cursor: pointer;
+         transition: background-color .26s var(--ez), color .26s var(--ez), transform .26s var(--ez); }
+  .btn:hover { background: var(--ink); color: var(--card); }
+  .btn:active { transform: translateY(1px); }
+  .btn.solid { background: var(--pine); border-color: var(--pine); color: var(--card); }
+  .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+  .btn.small { min-height: 32px; padding: 4px 12px; font-size: 14px; }
+  .linkbtn { border: 0; background: none; padding: 4px 0; color: var(--pine); text-decoration: underline; cursor: pointer; }
+  .linkbtn:hover { color: var(--ink); text-decoration-thickness: 2px; }
+  .ftoggle { display: none; }
+
+  /* layout */
+  .layout { max-width: 1200px; margin: 0 auto; padding: 16px 20px 60px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .filters { position: sticky; top: 70px; max-height: calc(100vh - 86px); overflow: auto; padding-right: 6px; }
+  .filters h2 { font-size: 20px; margin: 0 0 6px; }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 12px 0 14px; min-width: 0; }
+  legend { font-weight: 700; padding: 0; margin-bottom: 6px; float: left; width: 100%; }
+  legend + * { clear: both; }
+  .fopt { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+  .fopt input { width: 17px; height: 17px; accent-color: var(--pine); margin: 0; flex: none; }
+  .fopt .n { margin-left: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .fopt.zero { color: var(--muted); }
+  .note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+  /* CV box */
+  .cvbox { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--pine); border-radius: 2px; padding: 16px 18px; margin-bottom: 14px; }
+  .cvbox h2 { font-size: 22px; margin: 0 0 4px; }
+  .cvbox p { margin: 4px 0; }
+  .cvbox textarea { width: 100%; min-height: 120px; margin: 6px 0 8px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .file { position: relative; display: inline-flex; align-items: center; }
+  .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .file:hover .btn { background: var(--ink); color: var(--card); }
+  .file:focus-within .btn { outline: 2px solid var(--pine); outline-offset: 2px; }
+  .kws { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw { display: inline-flex; align-items: center; gap: 4px; background: var(--pine-soft); border-radius: 2px; padding: 2px 2px 2px 10px; font-size: 14px; }
+  .kw button { border: 0; background: none; cursor: pointer; min-width: 26px; min-height: 26px; border-radius: 2px; line-height: 1; }
+  .kw button:hover { background: var(--ink); color: var(--card); }
+  .kwadd { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; align-items: center; }
+  .kwadd input { flex: 1 1 180px; max-width: 280px; }
+  .status { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* results */
+  .stats { color: var(--muted); margin: 0 0 8px; }
+  .active { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .active:empty { display: none; }
+  .pill { border: 1px solid var(--line); background: var(--card); border-radius: 2px; padding: 2px 10px; font-size: 13px; cursor: pointer; min-height: 28px; transition: border-color .26s var(--ez); }
+  .pill:hover { border-color: var(--ink); }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 2px; padding: 14px 18px;
+          margin: 0 0 12px; transition: border-color .26s var(--ez), box-shadow .26s var(--ez); }
+  .card:hover { box-shadow: 0 6px 18px rgba(23,33,27,.07); }
+  .card.fit { border-left-color: var(--pine); }
+  .card.saved { border-left-color: var(--amber); }
+  #list { min-height: 60vh; }
+  .ctop { display: flex; gap: 6px 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .chip { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 2px; white-space: nowrap; }
+  .track { background: var(--grey-soft); }
+  .from { color: var(--pine); border: 1px solid var(--line); }
+  .soon { background: var(--amber-soft); color: var(--amber); }
+  .newc { background: var(--pine-soft); color: var(--pine); }
+  .gone { background: var(--grey-soft); color: var(--muted); }
+  .title { display: inline-block; padding: 2px 0; font-family: "Plex Mono", ui-monospace, monospace; font-size: 16.5px; font-weight: 500; color: var(--ink); text-decoration: none;
+           background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .32s var(--ez); }
+  .title:hover, .title:focus-visible { background-size: 100% 1.5px; }
+  .title, #src, .meta { overflow-wrap: anywhere; }
+  .meta { color: var(--muted); margin: 2px 0 6px; }
+  .match { margin: 0 0 8px; font-size: 14px; }
+  .match b { color: var(--pine); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .save[aria-pressed="true"] { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+  .save[aria-pressed="true"]:hover { background: var(--amber); color: var(--card); }
+  .track-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .track-row input[type=text] { flex: 1 1 200px; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  .shead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+  .shead p { margin: 0; color: var(--muted); max-width: 60ch; }
+  main a { color: var(--pine); }
+
+  /* tailor dialog */
+  dialog { border: 1px solid var(--line); border-radius: 2px; padding: 0; max-width: 680px; width: calc(100% - 32px); color: var(--ink); }
+  dialog::backdrop { background: rgba(23,33,27,.45); }
+  .dl { padding: 20px 22px; }
+  .dl h2 { font-size: 22px; margin: 0 0 4px; }
+  .dl h3 { font-size: 15px; margin: 16px 0 4px; }
+  .dl ul, .dl ol { margin: 4px 0; padding-left: 20px; }
+  .dl .close { float: right; margin-left: 12px; }
+  .dl .btn { font-size: 15px; }
+  .dl a.btn { text-decoration: none; }
+  .dl code { background: var(--grey-soft); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
+
+  @media (max-width: 959px) {
+    .layout { grid-template-columns: 1fr; gap: 12px; }
+    .filters { position: static; max-height: none; display: none; background: var(--card); border: 1px solid var(--line); padding: 12px 16px; }
+    .filters.open { display: block; }
+    .ftoggle { display: inline-flex; }
+  }
   @media (max-width: 700px) { .bar { position: static; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -85,28 +158,99 @@
     </nav>
   </header>
 </div>
+
 <div class="intro">
   <p class="label" style="margin:0 0 10px">Updated every Monday</p>
-  <h1>This week's conservation jobs and PhDs.</h1>
-  <p class="sub">Gathered from public boards and newsletters. Duplicates, courses and volunteer posts are removed.
-    Open a post and read it in full before you apply.</p>
+  <h1>Conservation jobs and PhDs, matched to your CV.</h1>
+  <p class="sub">Filter this week's posts by field, region, source and closing date. Add your CV and the posts that fit it come first;
+    save the ones you want and track each application. Your CV stays in this browser.</p>
 </div>
+
 <div class="bar"><div class="controls">
-  <div class="seg" role="group" aria-label="Track">
-    <button data-track="all" aria-pressed="true">All</button>
-    <button data-track="job" aria-pressed="false">Jobs</button>
-    <button data-track="phd" aria-pressed="false">PhDs</button>
+  <div class="seg" role="group" aria-label="View">
+    <button type="button" data-view="all" aria-pressed="true">All posts</button>
+    <button type="button" data-view="saved" aria-pressed="false">My shortlist (<span id="savedN">0</span>)</button>
   </div>
-  <input type="search" id="q" placeholder="Search title, employer, place" aria-label="Search">
-  <select id="sort" aria-label="Sort">
-    <option value="deadline">Closing soonest</option>
+  <div class="seg" role="group" aria-label="Type of post">
+    <button type="button" data-track="all" aria-pressed="true">All</button>
+    <button type="button" data-track="job" aria-pressed="false">Jobs</button>
+    <button type="button" data-track="phd" aria-pressed="false">PhDs</button>
+  </div>
+  <input type="search" id="q" placeholder="Search title, employer, place" aria-label="Search posts">
+  <select id="sort" aria-label="Sort posts">
+    <option value="match" disabled>Best match to my CV</option>
+    <option value="deadline" selected>Closing soonest</option>
     <option value="new">Newest first</option>
+    <option value="employer">Employer, A to Z</option>
   </select>
+  <button type="button" class="btn ftoggle" id="ftoggle" aria-expanded="false" aria-controls="filters">Filters</button>
 </div></div>
-<main id="main">
-  <p class="stats" id="stats">Loading the feed...</p>
-  <div id="list"></div>
-</main>
+
+<div class="layout">
+  <aside class="filters" id="filters" aria-labelledby="fh">
+    <h2 id="fh">Filters</h2>
+    <fieldset><legend>Closing</legend><div id="f-closing"></div></fieldset>
+    <fieldset><legend>Field</legend><div id="f-field"></div>
+      <p class="note">Read from each post's title and summary.</p></fieldset>
+    <fieldset><legend>Region</legend><div id="f-region"></div></fieldset>
+    <fieldset><legend>Source</legend><div id="f-source"></div></fieldset>
+    <fieldset><legend>Other</legend>
+      <label class="fopt"><input type="checkbox" id="f-new"> New this week</label>
+      <label class="fopt"><input type="checkbox" id="f-fit" disabled> Matches my CV only</label>
+    </fieldset>
+    <button type="button" class="linkbtn" id="clearAll">Clear all filters</button>
+  </aside>
+
+  <main id="main">
+    <section class="cvbox" id="cvbox" aria-labelledby="cvh">
+      <h2 id="cvh">Match posts to your CV</h2>
+      <div id="cvform">
+        <p>Paste your CV, or open it as a Word or text file. It is read in this browser only: there is no server, and nothing is uploaded.</p>
+        <label for="cvtext" class="label" style="display:block;margin-top:10px">Your CV</label>
+        <textarea id="cvtext" placeholder="Paste the text of your CV here"></textarea>
+        <div class="row">
+          <button type="button" class="btn solid" id="cvgo">Find my matches</button>
+          <span class="file"><span class="btn" aria-hidden="true">Open a file</span><input type="file" id="cvfile" accept=".docx,.txt,.md,text/plain" aria-label="Open your CV as a .docx, .txt or .md file"></span>
+          <span class="note" style="margin:0">PDF? Open it, select all, copy, and paste it here.</span>
+        </div>
+        <p class="status" id="cvstatus" role="status" aria-live="polite"></p>
+      </div>
+      <div id="cvres" hidden>
+        <p id="cvsum" tabindex="-1"></p>
+        <ul class="kws" id="kws" aria-label="Skills and fields found in your CV"></ul>
+        <form class="kwadd" id="kwadd">
+          <label for="kwin" class="label">Add a word</label>
+          <input type="text" id="kwin" placeholder="for example camera traps">
+          <button class="btn small" type="submit">Add</button>
+        </form>
+        <label class="fopt"><input type="checkbox" id="remember"> Keep these words on this device (never the CV text)</label>
+        <div class="row" style="margin-top:6px">
+          <button type="button" class="linkbtn" id="cvedit">Change my CV</button>
+          <button type="button" class="linkbtn" id="cvforget">Forget my CV</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="shead" class="shead" hidden>
+      <p>Your shortlist lives in this browser. Set a status as you go; the download uses the same columns as the
+        <a href="https://github.com/ai-job-search-dev/ai-job-search">ai-job-search</a> tracker.</p>
+      <button type="button" class="btn small" id="export">Download as CSV</button>
+    </div>
+    <p class="stats" id="stats" role="status" aria-live="polite">Loading the feed...</p>
+    <div class="active" id="active" aria-label="Filters in use"></div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<dialog id="tailor" aria-labelledby="tl-h">
+  <div class="dl">
+    <button type="button" class="btn small close" id="tl-close">Close</button>
+    <h2 id="tl-h">Tailor my CV</h2>
+    <p id="tl-post" class="meta"></p>
+    <div id="tl-body"></div>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap foot">
     <p class="word" aria-hidden="true"><b>Jobs4</b>Conservation</p>
@@ -117,9 +261,499 @@
     <p class="fine"><span>Feed: <span id="src"></span></span><span>An AI for social good initiative</span><span>MIT licence</span></p>
   </div>
 </footer>
+
 <script>
 (function () {
   "use strict";
+  // ---------- vocabulary ----------
+  // A term ending in * matches any word that starts with it; "=X" matches X exactly, case kept;
+  // "_" stands for a space; other terms match whole words.
+  var FIELDS = [
+    ["Wildlife and biodiversity", "wildlife biodivers* species ecolog* conservation zoolog* botan* mammal* bird* ornitholog* herpet* entomolog* pollinat* invasive habitat* rewild* nature"],
+    ["Marine and freshwater", "marine ocean* coastal coral* fisher* reef* freshwater river* wetland* water hydrolog* aquatic mangrove* sea"],
+    ["Forests, land and farming", "forest* tree* agricultur* agro* soil* crop* food rangeland* peat* land"],
+    ["Climate and energy", "climate carbon emission* energy renewable* adaptation resilien* disaster* decarbon*"],
+    ["Environment and sustainability", "environment* sustainab* esg pollution waste plastic* circular"],
+    ["Policy, law and governance", "policy policies law legal governance regulat* enforcement crime trafficking cites rights"],
+    ["Communication and outreach", "communicat* media outreach education* engagement content campaign* advocacy storytell* journalis* editor* information"],
+    ["Data, GIS and technology", "data gis geospatial sensing model* statistic* analyst software engineer* =AI digital technolog* informatics"],
+    ["Communities and development", "communit* livelihood* indigenous social gender development health wash nutrition child* youth humanitarian"],
+    ["Research and science", "research* scien* phd doctora* postdoc* studentship* fellow* lecturer professor"],
+    ["Programmes, funding and operations", "programme* program* project* manager* coordinat* director* fundrais* grant* financ* partnership* administrat* operations"]
+  ];
+  var SKILLS = [
+    ["GIS", "gis qgis arcgis geospatial"], ["Remote sensing", "remote_sensing satellite_imag* earth_observation"],
+    ["Mapping", "mapping cartograph*"], ["R", "=R rstudio tidyverse"], ["Python", "python"], ["Statistics", "statistic* biostatistic*"],
+    ["Databases and SQL", "sql database*"], ["Machine learning", "machine_learning deep_learning artificial_intelligence =AI"],
+    ["Data analysis", "data_analy* data_scien* analyst"], ["Modelling", "modelling modeling"],
+    ["Camera traps", "camera_trap*"], ["Telemetry and tracking", "telemetry gps_collar* radio_track* satellite_tag*"],
+    ["Acoustic monitoring", "bioacoustic* acoustic_monitoring passive_acoustic"], ["eDNA and genetics", "edna environmental_dna genetic* genomic* molecular"],
+    ["Field surveys", "field_survey* fieldwork field_work transect* biodiversity_survey* point_count*"],
+    ["Species identification", "species_identification taxonom*"], ["Ecology", "ecolog*"], ["Wildlife", "wildlife"],
+    ["Birds", "bird* ornitholog* avian"], ["Mammals", "mammal*"], ["Reptiles and amphibians", "herpet* amphibian* reptile*"],
+    ["Insects and pollinators", "entomolog* insect* pollinat*"], ["Plants and botany", "botan* flora herbari*"],
+    ["Marine and coastal", "marine coastal coral* ocean* mangrove*"], ["Fisheries", "fisher* aquaculture"],
+    ["Freshwater", "freshwater river* wetland* hydrolog*"], ["Forests", "forest* silvicultur* agroforest*"],
+    ["Soils and agriculture", "soil* agricultur* agroecolog* farming"], ["Habitat restoration", "restoration rewild* reforest*"],
+    ["Protected areas", "protected_area* national_park* tiger_reserve* nature_reserve*"], ["Climate change", "climate carbon greenhouse net_zero"],
+    ["ESG and sustainability", "esg csrd tnfd sustainab*"], ["Impact assessment", "eia environmental_impact_assessment impact_assessment"],
+    ["Environmental policy", "policy policies governance regulat*"], ["Law and enforcement", "law legal enforcement wildlife_crime trafficking cites"],
+    ["Wildlife trade", "wildlife_trade illegal_wildlife demand_reduction"], ["Community engagement", "community_engagement community-based communities participatory"],
+    ["Livelihoods", "livelihood* rural_development poverty"], ["Indigenous and local knowledge", "indigenous local_knowledge traditional_knowledge"],
+    ["Gender and inclusion", "gender inclusion equity"], ["Stakeholder work", "stakeholder* partnership*"],
+    ["Environmental education", "environmental_education education teaching curriculum"], ["Outreach", "outreach public_engagement"],
+    ["Communication", "communicat* public_information"], ["Science communication", "science_communication scicomm"],
+    ["Social media", "social_media"], ["Writing and editing", "writing editing editor* copywrit* journalis*"],
+    ["Photography and video", "photograph* video* film* documentar*"], ["Graphic design", "graphic_design visual_design adobe indesign illustrator"],
+    ["Fundraising and grants", "fundrais* grant_writing grant* donor* proposal_writing"], ["Project management", "project_manag* programme_manag* program_manag* project_coordinat*"],
+    ["Budgets and finance", "budget* financ* accounting"], ["Monitoring and evaluation", "monitoring_and_evaluation m&e impact_evaluation evaluation"],
+    ["Monitoring", "monitoring"], ["Surveys and interviews", "questionnaire* survey_design interview* focus_group*"],
+    ["Qualitative research", "qualitative thematic_analysis nvivo ethnograph*"], ["Mixed methods", "mixed_method*"],
+    ["Behaviour change", "behaviour_change behavior_change social_marketing"], ["Research design", "research_design experimental_design randomi*"],
+    ["Publications", "peer-reviewed peer_reviewed publication* journal_article*"], ["Teaching and training", "training trainer workshop* capacity_building"],
+    ["Leadership", "team_lead* line_manag* supervis* leadership"], ["Drones", "drone* uav*"],
+    ["Software development", "software javascript web_develop* developer"],
+    ["French", "french"], ["Spanish", "spanish"], ["Portuguese", "portuguese"], ["Swahili", "swahili kiswahili"], ["Arabic", "arabic"],
+    ["Hindi", "hindi"], ["Swedish", "swedish"], ["Dutch", "dutch"], ["German", "german"], ["Chinese", "chinese mandarin"]
+  ];
+  var REGIONS = [
+    ["Remote", /\b(remote|home[- ]based|anywhere)\b/i],
+    ["Americas", /\b(new york|washington|usa|united states|tennessee|memphis|canada|montreal|toronto|vancouver|mexico|texcoco|brazil|brasilia|lima|peru|panama|colombia|bogot\w*|chile|santiago|argentina|ecuador|costa rica|guatemala|america)\b/i],
+    ["Africa", /\b(nairobi|kenya|ethiopia|addis|dakar|senegal|banjul|gambia|bangui|goma|bunia|beni|kinshasa|congo|libreville|gabon|nigeria|abuja|rwanda|kigali|tunisia|egypt|cairo|uganda|kampala|tanzania|south africa|johannesburg|pretoria|ghana|accra|mozambique|madagascar|zambia|malawi|africa|cameroon|mali|niger|chad|sudan|somalia|namibia|botswana|zimbabwe)\b/i],
+    ["Asia and Middle East", /\b(bangkok|thailand|india|delhi|mumbai|bengaluru|nepal|kathmandu|china|beijing|vietnam|hanoi|amman|jordan|beirut|lebanon|indonesia|jakarta|bali|philippines|manila|bangladesh|dhaka|pakistan|islamabad|sri lanka|colombo|japan|tokyo|korea|malaysia|singapore|cambodia|myanmar|laos|afghanistan|iran|iraq|syria|yemen|asia|uae|dubai|abu dhabi|qatar|saudi|mongolia|bhutan)\b/i],
+    ["Oceania", /\b(australia|sydney|melbourne|brisbane|perth|new zealand|fiji|suva|papua|samoa|pacific)\b/i],
+    ["Europe", /(^|[^a-z\u00e0-\u00ff])(uk|united kingdom|england|scotland|wales|london|oxford|cambridge|exeter|birmingham|devon|edinburgh|glasgow|bristol|leeds|manchester|aberdeen|belfast|bradford|cardiff|coventry|warwick|doncaster|sheffield|liverpool|norwich|nottingham|york|sweden|stockholm|uppsala|malm\u00f6|solna|ume\u00e5|v\u00e4ster\u00e5s|link\u00f6ping|halmstad|ludvika|trelleborg|gothenburg|netherlands|amsterdam|delft|enschede|groningen|leiden|wageningen|utrecht|geneva|switzerland|zurich|bonn|leipzig|berlin|germany|vienna|austria|brussels|belgium|brindisi|italy|rome|greece|athens|denmark|dk|copenhagen|silkeborg|france|paris|spain|madrid|barcelona|portugal|lisbon|norway|oslo|finland|helsinki|ireland|dublin|minsk|tbilisi|georgia|europe|poland|prague)([^a-z\u00e0-\u00ff]|$)/i]
+  ];
+  var SOURCE = { un_careers: "UN Careers", unesco: "UNESCO", unicef: "UNICEF", cimmyt: "CIMMYT", jobs_ac_uk: "jobs.ac.uk", jobs_ac_uk_jobs: "jobs.ac.uk",
+    academictransfer: "AcademicTransfer", nature_careers: "Nature Careers", tudelft: "TU Delft", platsbanken: "Platsbanken",
+    bluesky: "Bluesky", email_alerts: "Email alert", euraxess: "EURAXESS" };
+  var CLOSING = [["any", "Any time"], ["7", "Within 7 days"], ["30", "Within 30 days"], ["none", "No closing date listed"]];
+  var STATUSES = [["saved", "Saved"], ["drafted", "Drafted"], ["applied", "Applied"], ["interview", "Interview"], ["offer", "Offer"],
+    ["hired", "Hired"], ["rejected", "Rejected"], ["no_response", "No response"], ["withdrawn", "Withdrawn"]];
+
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function compile(spec) {
+    return spec.split(/\s+/).filter(Boolean).map(function (t) {
+      if (t.charAt(0) === "=") return { re: new RegExp("(^|[^A-Za-z0-9])" + esc(t.slice(1)) + "([^A-Za-z0-9]|$)"), cased: true };
+      var stem = t.slice(-1) === "*"; t = (stem ? t.slice(0, -1) : t).replace(/_/g, " ");
+      return { re: new RegExp("(^|[^a-z0-9])" + esc(t) + (stem ? "" : "([^a-z0-9]|$)")), cased: false };
+    });
+  }
+  function hits(pats, raw, low) { for (var i = 0; i < pats.length; i++) { if (pats[i].re.test(pats[i].cased ? raw : low)) return true; } return false; }
+  FIELDS = FIELDS.map(function (f) { return { name: f[0], pats: compile(f[1]) }; });
+  SKILLS = SKILLS.map(function (s) { return { name: s[0], pats: compile(s[1]) }; });
+
+  // ---------- storage (fails quietly when the browser blocks it) ----------
+  function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var TODAY = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  var state = {
+    items: [], view: "all", track: "all", q: "", sort: "deadline", closing: "any",
+    fields: new Set(), regions: new Set(), sources: new Set(), fresh: false, fitOnly: false,
+    cv: "", kw: [], remember: !!load("j4c.remember", false)
+  };
+  var saved = load("j4c.saved", {});
+  if (!saved || typeof saved !== "object") saved = {};
+  if (state.remember) state.kw = (load("j4c.kw", []) || []).filter(function (w) { return typeof w === "string"; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; } // posts are untrusted: never innerHTML
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+  function daysLeft(d) { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return null; return Math.round((new Date(d + "T00:00:00") - today) / 86400000); }
+
+  // ---------- prepare each post once ----------
+  function prep(it) {
+    var raw = [it.title, it.snippet, it.employer].join("  ");
+    it._raw = raw; it._low = raw.toLowerCase();
+    it._fields = FIELDS.filter(function (f) { return hits(f.pats, raw, it._low); }).map(function (f) { return f.name; });
+    var loc = String(it.location || "").trim();
+    if (loc.length < 3 || /^(of|re|republic)$/i.test(loc)) loc = "";
+    it._loc = loc;
+    it._region = "Not given or other";
+    for (var i = 0; i < REGIONS.length; i++) { if (REGIONS[i][1].test(loc)) { it._region = REGIONS[i][0]; break; } }
+    it._from = it.newsletter || SOURCE[it.source] || it.source || "Other";
+    it._days = daysLeft(it.deadline);
+    it._key = it.key || it.id || it.url || it.title;
+    return it;
+  }
+  function isNew(it) { var d = daysLeft(it.first_seen); return d !== null && d >= -7; }
+
+  // ---------- CV matching ----------
+  function cvKeywords(text) {
+    var low = text.toLowerCase();
+    return SKILLS.filter(function (s) { return hits(s.pats, text, low); }).map(function (s) { return s.name; });
+  }
+  var custom = {};
+  function patsFor(word) {
+    var s = SKILLS.find(function (x) { return x.name === word; });
+    if (s) return s.pats;
+    if (!custom[word]) custom[word] = compile(word.toLowerCase().replace(/\s+/g, "_") + "*");
+    return custom[word];
+  }
+  function matchOf(it) {
+    if (!state.kw.length) return [];
+    return state.kw.filter(function (w) { return hits(patsFor(w), it._raw, it._low); });
+  }
+
+  // ---------- filtering ----------
+  function passes(it, skip) {
+    if (it._days !== null && it._days < 0) return false;                       // closed since Monday
+    if (state.track !== "all" && it.track !== state.track) return false;
+    if (state.q) { var q = state.q.toLowerCase(); if ([it.title, it.employer, it.location, it._from].join(" ").toLowerCase().indexOf(q) === -1) return false; }
+    if (skip !== "closing" && state.closing !== "any") {
+      if (state.closing === "none") { if (it._days !== null) return false; }
+      else if (it._days === null || it._days > +state.closing) return false;
+    }
+    if (skip !== "field" && state.fields.size && !it._fields.some(function (f) { return state.fields.has(f); })) return false;
+    if (skip !== "region" && state.regions.size && !state.regions.has(it._region)) return false;
+    if (skip !== "source" && state.sources.size && !state.sources.has(it._from)) return false;
+    if (state.fresh && !isNew(it)) return false;
+    if (state.fitOnly && state.kw.length && !matchOf(it).length) return false;
+    return true;
+  }
+
+  function facet(boxId, options, selected, counter) {
+    var box = $(boxId); box.replaceChildren();
+    options.forEach(function (o) {
+      var lab = el("label", "fopt"), inp = el("input");
+      inp.type = "checkbox"; inp.checked = selected.has(o);
+      inp.addEventListener("change", function () { if (inp.checked) selected.add(o); else selected.delete(o); update(); });
+      var n = counter(o);
+      if (!n && !inp.checked) lab.classList.add("zero");
+      lab.append(inp, el("span", null, o), el("span", "n", String(n)));
+      box.appendChild(lab);
+    });
+  }
+  function drawFacets() {
+    var count = function (skip, test) { return state.items.filter(function (it) { return passes(it, skip) && test(it); }).length; };
+    var cbox = $("f-closing"); cbox.replaceChildren();
+    CLOSING.forEach(function (c) {
+      var lab = el("label", "fopt"), inp = el("input");
+      inp.type = "radio"; inp.name = "closing"; inp.value = c[0]; inp.checked = state.closing === c[0];
+      inp.addEventListener("change", function () { state.closing = c[0]; update(); });
+      var n = count("closing", function (it) {
+        return c[0] === "any" ? true : c[0] === "none" ? it._days === null : it._days !== null && it._days <= +c[0];
+      });
+      lab.append(inp, el("span", null, c[1]), el("span", "n", String(n)));
+      cbox.appendChild(lab);
+    });
+    facet("f-field", FIELDS.map(function (f) { return f.name; }), state.fields, function (o) { return count("field", function (it) { return it._fields.indexOf(o) !== -1; }); });
+    var regs = REGIONS.map(function (r) { return r[0]; }).concat(["Not given or other"]);
+    facet("f-region", regs, state.regions, function (o) { return count("region", function (it) { return it._region === o; }); });
+    var srcs = Array.from(new Set(state.items.map(function (it) { return it._from; }))).sort();
+    facet("f-source", srcs, state.sources, function (o) { return count("source", function (it) { return it._from === o; }); });
+    $("f-new").checked = state.fresh;
+    $("f-fit").disabled = !state.kw.length; $("f-fit").checked = state.fitOnly && !!state.kw.length;
+  }
+
+  function drawActive() {
+    var box = $("active"); box.replaceChildren();
+    function pill(text, undo) {
+      var b = el("button", "pill", text + " \u00d7"); b.type = "button"; b.setAttribute("aria-label", "Remove filter: " + text);
+      b.addEventListener("click", function () { undo(); update(); }); box.appendChild(b);
+    }
+    if (state.closing !== "any") pill(CLOSING.find(function (c) { return c[0] === state.closing; })[1], function () { state.closing = "any"; });
+    state.fields.forEach(function (f) { pill(f, function () { state.fields.delete(f); }); });
+    state.regions.forEach(function (f) { pill(f, function () { state.regions.delete(f); }); });
+    state.sources.forEach(function (f) { pill(f, function () { state.sources.delete(f); }); });
+    if (state.fresh) pill("New this week", function () { state.fresh = false; });
+    if (state.fitOnly && state.kw.length) pill("Matches my CV", function () { state.fitOnly = false; });
+  }
+
+  // ---------- cards ----------
+  function snapshot(it) {
+    return { title: it.title, url: it.url, employer: it.employer, location: it._loc || "", deadline: it.deadline || "",
+      track: it.track, source: it._from, snippet: it.snippet || "", fields: it._fields || [] };
+  }
+  function persist() { store("j4c.saved", saved); $("savedN").textContent = Object.keys(saved).length; }
+
+  function card(it, inShortlist) {
+    var m = matchOf(it), rec = saved[it._key];
+    var c = el("article", "card" + (rec ? " saved" : m.length ? " fit" : ""));
+    var top = el("div", "ctop");
+    top.appendChild(el("span", "chip track", it.track === "phd" ? "PhD" : it.track === "job" ? "Job" : "Other"));
+    top.appendChild(el("span", "chip from", it._from));
+    if (it._days !== null && it._days >= 0 && it._days <= 7) top.appendChild(el("span", "chip soon", it._days === 0 ? "closes today" : "closes in " + it._days + (it._days === 1 ? " day" : " days")));
+    if (it._days !== null && it._days < 0) top.appendChild(el("span", "chip gone", "closed"));
+    else if (it.gone) top.appendChild(el("span", "chip gone", "no longer in this week's list"));
+    if (!inShortlist && isNew(it)) top.appendChild(el("span", "chip newc", "new"));
+    c.appendChild(top);
+    var href = safeUrl(it.url);
+    var t = el(href ? "a" : "span", "title", it.title || "Untitled");
+    if (href) { t.href = href; t.target = "_blank"; t.rel = "noopener noreferrer"; }
+    c.appendChild(t);
+    c.appendChild(el("div", "meta", [it.employer || "Employer not given", it._loc || "place not given",
+      it.deadline ? "closes\u00a0" + String(it.deadline).replace(/-/g, "\u2011") : "no closing date listed"].join("  \u00b7  ")));
+    if (m.length) {
+      var p = el("p", "match"); p.append("Matches your CV: ", el("b", null, m.join(", ")));
+      c.appendChild(p);
+    }
+    var acts = el("div", "acts");
+    var sb = el("button", "btn small save", rec ? "Saved" : "Save");
+    sb.type = "button"; sb.setAttribute("aria-pressed", rec ? "true" : "false");
+    sb.setAttribute("aria-label", (rec ? "Saved. Remove from shortlist: " : "Save to shortlist: ") + (it.title || "post"));
+    sb.addEventListener("click", function () {
+      if (saved[it._key]) delete saved[it._key];
+      else saved[it._key] = { post: snapshot(it), status: "saved", notes: "", saved_on: TODAY, updated_on: TODAY };
+      persist(); update();
+    });
+    var tb = el("button", "btn small", "Tailor my CV"); tb.type = "button";
+    tb.setAttribute("aria-label", "Tailor my CV for: " + (it.title || "this post"));
+    tb.addEventListener("click", function () { openTailor(it); });
+    acts.append(sb, tb);
+    c.appendChild(acts);
+    if (inShortlist && rec) {
+      var row = el("div", "track-row");
+      var sl = el("select"); sl.setAttribute("aria-label", "Status for " + (it.title || "post"));
+      STATUSES.forEach(function (s) { var o = el("option", null, s[1]); o.value = s[0]; o.selected = rec.status === s[0]; sl.appendChild(o); });
+      sl.addEventListener("change", function () { rec.status = sl.value; rec.updated_on = TODAY; persist(); });
+      var nt = el("input"); nt.type = "text"; nt.placeholder = "Notes: contact, CV version, next step"; nt.value = rec.notes || "";
+      nt.setAttribute("aria-label", "Notes for " + (it.title || "post"));
+      nt.addEventListener("change", function () { rec.notes = nt.value; rec.updated_on = TODAY; persist(); });
+      row.append(el("span", "label", "Status"), sl, nt);
+      c.appendChild(row);
+    }
+    return c;
+  }
+
+  // ---------- render ----------
+  function sortRows(rows) {
+    var by = state.sort;
+    rows.forEach(function (it) { it._m = matchOf(it).length; });
+    rows.sort(function (a, b) {
+      if (by === "match" && b._m !== a._m) return b._m - a._m;
+      if (by === "new") { var c = (b.first_seen || "").localeCompare(a.first_seen || ""); if (c) return c; }
+      if (by === "employer") { var e = (a.employer || "\uffff").localeCompare(b.employer || "\uffff"); if (e) return e; }
+      return (a.deadline || "9999").localeCompare(b.deadline || "9999");
+    });
+    return rows;
+  }
+  function render() {
+    var list = $("list"), stats = $("stats");
+    $("shead").hidden = state.view !== "saved";
+    if (state.view === "saved") {
+      var live = {}; state.items.forEach(function (it) { live[it._key] = it; });
+      var rows = Object.keys(saved).map(function (k) {
+        var p = saved[k].post || {};
+        return live[k] || prep(Object.assign({}, p, { key: k, gone: true, newsletter: p.source }));
+      }).filter(function (it) {
+        if (state.track !== "all" && it.track !== state.track) return false;
+        if (!state.q) return true;
+        return [it.title, it.employer, it.location, it._from].join(" ").toLowerCase().indexOf(state.q.toLowerCase()) !== -1;
+      });
+      sortRows(rows);
+      list.replaceChildren.apply(list, rows.map(function (it) { return card(it, true); }));
+      if (!rows.length) list.appendChild(el("p", "empty", Object.keys(saved).length ? "Nothing in your shortlist matches the search." : "Your shortlist is empty. Press Save on any post to keep it here."));
+      stats.textContent = rows.length + (rows.length === 1 ? " saved post." : " saved posts.") + " A saved post stays here after it leaves the weekly list.";
+      $("active").replaceChildren();
+      return;
+    }
+    var shown = sortRows(state.items.filter(function (it) { return passes(it); }));
+    list.replaceChildren.apply(list, shown.map(function (it) { return card(it, false); }));
+    if (!shown.length) list.appendChild(el("p", "empty", "Nothing matches these filters. Remove one, or clear them all."));
+    var open = state.items.filter(function (it) { return it._days === null || it._days >= 0; }).length;
+    var fits = state.kw.length ? shown.filter(function (it) { return it._m > 0; }).length : 0;
+    stats.textContent = (state.note || "") + shown.length + " of " + open + " open posts" + (state.kw.length ? "; " + fits + " match your CV." : ".");
+    drawActive();
+  }
+  function update() { drawFacets(); render(); writeHash(); }
+
+  // ---------- shareable filters in the address bar (never the CV) ----------
+  function writeHash() {
+    var p = new URLSearchParams();
+    if (state.track !== "all") p.set("track", state.track);
+    if (state.q) p.set("q", state.q);
+    if (state.sort === "new" || state.sort === "employer") p.set("sort", state.sort);
+    if (state.closing !== "any") p.set("closing", state.closing);
+    if (state.fields.size) p.set("field", Array.from(state.fields).join("|"));
+    if (state.regions.size) p.set("region", Array.from(state.regions).join("|"));
+    if (state.sources.size) p.set("source", Array.from(state.sources).join("|"));
+    if (state.fresh) p.set("new", "1");
+    var h = p.toString();
+    history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
+  }
+  function readHash() {
+    var p = new URLSearchParams(location.hash.slice(1));
+    if (/^(job|phd)$/.test(p.get("track") || "")) state.track = p.get("track");
+    if (p.get("q")) state.q = p.get("q").slice(0, 80);
+    if (/^(new|employer)$/.test(p.get("sort") || "")) state.sort = p.get("sort");
+    if (/^(7|30|none)$/.test(p.get("closing") || "")) state.closing = p.get("closing");
+    [["field", state.fields], ["region", state.regions], ["source", state.sources]].forEach(function (pair) {
+      (p.get(pair[0]) || "").split("|").filter(Boolean).slice(0, 20).forEach(function (v) { pair[1].add(v); });
+    });
+    state.fresh = p.get("new") === "1";
+  }
+
+  // ---------- controls ----------
+  function pressGroup(sel, attr, val) { document.querySelectorAll(sel).forEach(function (x) { x.setAttribute("aria-pressed", x.dataset[attr] === val ? "true" : "false"); }); }
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.addEventListener("click", function () { state.view = b.dataset.view; pressGroup("[data-view]", "view", state.view); $("cvbox").hidden = state.view === "saved"; render(); });
+  });
+  document.querySelectorAll("[data-track]").forEach(function (b) {
+    b.addEventListener("click", function () { state.track = b.dataset.track; pressGroup("[data-track]", "track", state.track); update(); });
+  });
+  $("q").addEventListener("input", function (e) { state.q = e.target.value; update(); });
+  $("sort").addEventListener("change", function (e) { state.sort = e.target.value; update(); });
+  $("f-new").addEventListener("change", function (e) { state.fresh = e.target.checked; update(); });
+  $("f-fit").addEventListener("change", function (e) { state.fitOnly = e.target.checked; update(); });
+  $("clearAll").addEventListener("click", function () { state.closing = "any"; state.fields.clear(); state.regions.clear(); state.sources.clear(); state.fresh = false; state.fitOnly = false; update(); });
+  $("ftoggle").addEventListener("click", function () { var f = $("filters"), open = !f.classList.contains("open"); f.classList.toggle("open", open); this.setAttribute("aria-expanded", open ? "true" : "false"); });
+
+  // ---------- CV box ----------
+  function showKw() {
+    var has = state.kw.length > 0;
+    $("cvform").hidden = has; $("cvres").hidden = !has;
+    $("sort").querySelector('option[value="match"]').disabled = !has;
+    if (!has && state.sort === "match") state.sort = "deadline";
+    $("sort").value = state.sort;
+    if (!has) return;
+    $("cvsum").textContent = "Found " + state.kw.length + (state.kw.length === 1 ? " skill or field" : " skills and fields") +
+      " in your CV. Posts that name them come first, matched on each post's title and summary. Remove a word that is wrong, or add one that is missing.";
+    var ul = $("kws"); ul.replaceChildren();
+    state.kw.forEach(function (w) {
+      var item = el("li", "kw"); item.append(el("span", null, w));
+      var x = el("button", null, "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Remove " + w);
+      x.addEventListener("click", function () { state.kw = state.kw.filter(function (k) { return k !== w; }); saveKw(); showKw(); update(); if (!state.kw.length) $("cvtext").focus(); });
+      item.appendChild(x); ul.appendChild(item);
+    });
+    $("remember").checked = state.remember;
+  }
+  function saveKw() { store("j4c.kw", state.remember && state.kw.length ? state.kw : null); }
+  function useCv(text) {
+    state.cv = text;
+    var kw = cvKeywords(text);
+    if (!kw.length) { $("cvstatus").textContent = "No skills from the list were found in that text. Check that the whole CV was pasted."; return; }
+    state.kw = kw; state.sort = "match"; $("cvstatus").textContent = "";
+    saveKw(); showKw(); update();
+    $("cvsum").focus();
+  }
+  $("cvgo").addEventListener("click", function () {
+    var t = $("cvtext").value.trim();
+    if (t.length < 40) { $("cvstatus").textContent = "Paste a little more of your CV first."; return; }
+    useCv(t);
+  });
+  $("cvfile").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    $("cvstatus").textContent = "Reading " + f.name + "...";
+    var done = function (txt) { $("cvtext").value = String(txt).trim(); $("cvstatus").textContent = "Read " + f.name + ". Check the text, then press Find my matches."; };
+    var fail = function () { $("cvstatus").textContent = "That file could not be read here. Open it, copy the text, and paste it instead."; };
+    if (/\.docx$/i.test(f.name) && typeof DecompressionStream !== "undefined") f.arrayBuffer().then(docxText).then(done).catch(fail);
+    else if (/\.(txt|md)$/i.test(f.name) || f.type === "text/plain") f.text().then(done).catch(fail);
+    else fail();
+    e.target.value = "";
+  });
+  $("kwadd").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var w = $("kwin").value.trim().replace(/\s+/g, " ");
+    if (w.length < 2 || w.length > 40) return;
+    if (state.kw.indexOf(w) === -1) state.kw.push(w);
+    $("kwin").value = ""; saveKw(); showKw(); update();
+  });
+  $("remember").addEventListener("change", function (e) { state.remember = e.target.checked; store("j4c.remember", state.remember || null); saveKw(); });
+  $("cvedit").addEventListener("click", function () { $("cvform").hidden = false; $("cvres").hidden = true; $("cvtext").focus(); });
+  $("cvforget").addEventListener("click", function () {
+    state.cv = ""; state.kw = []; state.fitOnly = false; $("cvtext").value = "";
+    saveKw(); showKw(); update();
+    $("cvstatus").textContent = "Your CV and its words are cleared from this page."; $("cvtext").focus();
+  });
+
+  // Read word/document.xml out of a .docx (a zip file) with the browser's own decompressor.
+  function docxText(buf) {
+    var u8 = new Uint8Array(buf), dv = new DataView(buf), eocd = -1;
+    for (var i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+    if (eocd < 0) return Promise.reject(new Error("not a zip"));
+    var n = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true);
+    for (var k = 0; k < n; k++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), nlen = dv.getUint16(off + 28, true),
+          elen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true), lho = dv.getUint32(off + 42, true);
+      var name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nlen));
+      if (name === "word/document.xml") {
+        var start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+        var data = u8.subarray(start, start + csize);
+        var xml = method === 0 ? Promise.resolve(new TextDecoder().decode(data))
+          : new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+        return xml.then(function (x) {
+          return x.replace(/<\/w:p>/g, "\n").replace(/<w:tab\/>/g, " ").replace(/<[^>]+>/g, "")
+            .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+        });
+      }
+      off += 46 + nlen + elen + clen;
+    }
+    return Promise.reject(new Error("no document.xml"));
+  }
+
+  // ---------- tailor dialog ----------
+  var dlg = $("tailor"), lastFocus = null;
+  function li(text) { return el("li", null, text); }
+  function openTailor(it) {
+    lastFocus = document.activeElement;
+    var have = matchOf(it);
+    var asks = SKILLS.filter(function (s) { return hits(s.pats, it._raw, it._low); }).map(function (s) { return s.name; })
+      .filter(function (w) { return state.kw.indexOf(w) === -1; });
+    $("tl-post").textContent = [it.title, it.employer, it.deadline ? "closes " + it.deadline : ""].filter(Boolean).join("  \u00b7  ");
+    var body = $("tl-body"); body.replaceChildren();
+    if (!state.kw.length) {
+      body.appendChild(el("p", null, "Add your CV at the top of the page first. Then this shows what your CV and this post share, and what the post names that your CV does not."));
+    } else {
+      body.appendChild(el("h3", null, "Your CV and this post both name"));
+      var u1 = el("ul"); (have.length ? have : ["Nothing in the post's title and summary. The full post will say more."]).forEach(function (w) { u1.appendChild(li(w)); });
+      body.appendChild(u1);
+      body.appendChild(el("h3", null, "The post names, your CV does not"));
+      var u2 = el("ul"); (asks.length ? asks : ["Nothing from the title and summary."]).forEach(function (w) { u2.appendChild(li(w)); });
+      body.appendChild(u2);
+    }
+    body.appendChild(el("p", "note", "This compares words in the post's title and summary only. The full post asks for more, so read it before you change anything."));
+    body.appendChild(el("h3", null, "Three steps"));
+    var ol = el("ol");
+    ["Read the full post and note each thing it asks for: degree, years, skills, languages.",
+     "Move the work that answers those asks to the top of your CV, and use the post's words where they truly describe what you did.",
+     "Never add a skill, job, date or number you do not have. Say how you would close a gap in your cover letter instead."].forEach(function (s) { ol.appendChild(li(s)); });
+    body.appendChild(ol);
+    var row = el("div", "row"); row.style.marginTop = "14px";
+    var href = safeUrl(it.url);
+    if (href) { var a = el("a", "btn solid", "Open the post"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; row.appendChild(a); }
+    var cp = el("button", "btn", state.cv ? "Copy a prompt with my CV" : "Copy a tailoring prompt"); cp.type = "button";
+    var cs = el("p", "status"); cs.setAttribute("role", "status");
+    cp.addEventListener("click", function () {
+      var text = "Read this post in full: " + (href || it.title) + "\n\n" +
+        "Then rewrite my CV for it. Put the experience it asks for first, and use the post's words only where they truly describe what I did. " +
+        "Do not add any skill, job, date, number or result that is not in my CV. After the CV, list what the post asks for that my CV does not show, " +
+        "so I can decide whether to apply.\n\nMy CV:\n" + (state.cv || "[paste your CV here]");
+      var ok = function () { cs.textContent = "Copied. Paste it into Claude or another assistant you trust with your CV."; };
+      var bad = function () { cs.textContent = "Your browser blocked copying. Select the text by hand instead."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, bad); else bad();
+    });
+    row.appendChild(cp);
+    body.appendChild(row);
+    body.appendChild(cs);
+    var cc = el("p", "note"); cc.append("Running your own copy with Claude Code? ", el("code", null, "/tailor " + (href || "")), " drafts a tailored CV and cover letter from your own files, and never sends anything.");
+    body.appendChild(cc);
+    dlg.showModal();
+    $("tl-close").focus();
+  }
+  $("tl-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", function () { if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); });
+
+  // ---------- CSV in the ai-job-search tracker columns ----------
+  $("export").addEventListener("click", function () {
+    var cols = ["date", "company", "sector", "role", "role_type", "channel", "status", "contact_person", "fit_rating", "notes", "cv_file", "cover_letter_file", "source", "deadline"];
+    var cell = function (v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var lines = [cols.join(",")];
+    Object.keys(saved).forEach(function (k) {
+      var r = saved[k], p = r.post || {};
+      lines.push([r.updated_on || r.saved_on, p.employer, (p.fields || [])[0] || "", p.title, p.track, "Jobs4Conservation (" + p.source + ")",
+        r.status === "saved" ? "" : r.status, "", "", r.notes, "", "", p.url, p.deadline].map(cell).join(","));
+    });
+    var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "job_search_tracker.csv";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // ---------- load the feed ----------
   var params = new URLSearchParams(location.search);
   function feedUrl() {
     if (params.get("feed")) return params.get("feed");
@@ -130,82 +764,22 @@
     }
     return "../../out/opportunities.json";
   }
-  var state = { track: "all", q: "", sort: "deadline", items: [] };
-  var list = document.getElementById("list"), stats = document.getElementById("stats");
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;  // posts are untrusted: never innerHTML
-    return n;
-  }
-  var SOURCE = { un_careers: "UN Careers", unesco: "UNESCO", unicef: "UNICEF", cimmyt: "CIMMYT", jobs_ac_uk: "jobs.ac.uk", jobs_ac_uk_jobs: "jobs.ac.uk",
-    academictransfer: "AcademicTransfer", nature_careers: "Nature Careers", tudelft: "TU Delft", platsbanken: "Platsbanken",
-    bluesky: "Bluesky", email_alerts: "email alert" };
-  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
-
-  function card(it) {
-    var c = el("article", "card");
-    var top = el("div", "ctop");
-    top.appendChild(el("span", "chip track", it.track === "phd" ? "PhD" : it.track === "job" ? "Job" : "Other"));
-    var from = it.newsletter || SOURCE[it.source] || it.source;
-    if (from) top.appendChild(el("span", "chip from", from));
-    c.appendChild(top);
-    var href = safeUrl(it.url);
-    var t = el(href ? "a" : "span", "title", it.title || "Untitled");
-    if (href) { t.href = href; t.target = "_blank"; t.rel = "noopener noreferrer"; }
-    c.appendChild(t);
-    c.appendChild(el("div", "meta", [it.employer || "Employer not given", it.location || "place not given",
-      it.deadline ? "closes\u00a0" + String(it.deadline).replace(/-/g, "\u2011") : "deadline not found"].join("  ·  ")));
-    return c;
-  }
-
-  function render() {
-    var q = state.q.toLowerCase();
-    var rows = state.items.filter(function (it) {
-      if (state.track !== "all" && it.track !== state.track) return false;
-      if (!q) return true;
-      return [it.title, it.employer, it.location, it.newsletter, it.source].join(" ").toLowerCase().indexOf(q) !== -1;
-    });
-    rows.sort(function (a, b) {
-      if (state.sort === "new") return (b.first_seen || "").localeCompare(a.first_seen || "");
-      return (a.deadline || "9999").localeCompare(b.deadline || "9999");
-    });
-    list.replaceChildren.apply(list, rows.map(card));
-    if (!rows.length) list.appendChild(el("p", "empty", "Nothing matches. Try All, or clear the search."));
-    var jobs = state.items.filter(function (i) { return i.track === "job"; }).length;
-    var other = state.items.length - jobs;
-    stats.textContent = (state.note || "") + rows.length + " shown of " + state.items.length + " open posts (" + jobs + (jobs === 1 ? " job, " : " jobs, ") +
-      other + (other === 1 ? " PhD or other)." : " PhDs and others).");
-  }
-
-  document.querySelectorAll(".seg button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.track = b.dataset.track;
-      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      render();
-    });
-  });
-  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
-  document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
-
+  readHash();
+  pressGroup("[data-track]", "track", state.track);
+  $("q").value = state.q;
+  if (state.kw.length && state.sort === "deadline") state.sort = "match";
+  persist(); showKw();
   var url = feedUrl();
-  document.getElementById("src").textContent = url;
-  fetch(url).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.json();
-  }).then(function (data) {
-    state.items = data.items || [];
-    render();
-  }).catch(function () {
-    if (url === "sample-feed.json") { stats.textContent = "The demo feed could not be loaded. Please reload the page."; return; }
+  $("src").textContent = url;
+  function start(data) { state.items = (data.items || []).map(prep); update(); }
+  fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start).catch(function () {
+    if (url === "sample-feed.json") { $("stats").textContent = "The demo feed could not be loaded. Please reload the page."; return; }
     // No weekly feed yet: show the made-up demo posts instead, and say so.
     fetch("sample-feed.json").then(function (r) { return r.json(); }).then(function (data) {
-      state.items = data.items || [];
-      document.getElementById("src").textContent = "sample-feed.json (made-up posts)";
+      $("src").textContent = "sample-feed.json (made-up posts)";
       state.note = "No weekly feed has been published here yet, so these are made-up posts. ";
-      render();
-    }).catch(function () { stats.textContent = "The feed could not be loaded. Please reload the page."; });
+      start(data);
+    }).catch(function () { $("stats").textContent = "The feed could not be loaded. Please reload the page."; });
   });
 })();
 </script>

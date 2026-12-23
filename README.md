@@ -112,18 +112,37 @@ python -m pytest tests -q             # 45 tests, no network
 
 ## The list page
 
-`docs/radar/index.html` is a single-file page of the week's posts: filter by jobs or PhDs, search, and sort by
-closing date or newest. Turn on GitHub Pages (Settings, Pages, branch `main`, folder
-`/docs`) and the radar at `/radar/` finds your feed on the `data` branch by itself. Or open it locally and add
-`?feed=out/opportunities.json`. To see it before you set anything up, open
-`docs/radar/index.html?feed=sample-feed.json`, a demo feed of made-up posts.
+`docs/radar/index.html` is a single-file page that works like a job board for the week's posts:
 
-## Read the best posts in full with Claude Code
+- **Filters with counts:** closing date (7 days, 30 days, no date listed), field, region, source, new this week, and
+  jobs or PhDs. Each filter shows how many posts it would leave, and the address bar keeps your filters, so a link
+  shares the same view.
+- **Match to your CV:** paste your CV or open a `.docx`, `.txt` or `.md` file. The page picks out the skills and fields
+  it names (you can remove or add words), then puts the posts that name them first and shows which words matched.
+  It is read in your browser only: there is no server and nothing is uploaded. Matching uses each post's title and
+  summary, so open the post before you decide.
+- **Tailor my CV:** on any post, see what your CV and the post share and what the post names that your CV does not,
+  with three plain steps and a prompt you can copy into Claude or another assistant.
+- **My shortlist:** save posts, set a status (saved, drafted, applied, interview, offer, hired, rejected, no response,
+  withdrawn) and add notes. It stays in your browser, and it downloads as a CSV in the same columns as the
+  [ai-job-search](https://github.com/ai-job-search-dev/ai-job-search) tracker.
 
-A machine reading a listing line can only sift. `.claude/commands/read.md` adds a `/read` command for
-[Claude Code](https://claude.com/claude-code): it opens the posts you pick in full, checks your deal-breakers
-again on the whole text, and sets out what each one asks for. It never applies, messages
-or signs in for you, and it stops at any bot check.
+Turn on GitHub Pages (Settings, Pages, branch `main`, folder `/docs`) and the page at `/radar/` finds your feed on the
+`data` branch by itself. Or open it locally and add `?feed=out/opportunities.json`. To see it before you set anything
+up, open `docs/radar/index.html?feed=sample-feed.json`, a demo feed of made-up posts.
+
+## Read posts in full and tailor your CV with Claude Code
+
+A machine reading a listing line can only sift. Two commands for [Claude Code](https://claude.com/claude-code) do the
+reading:
+
+- **`/read`** (`.claude/commands/read.md`) opens the posts you pick in full, checks your deal-breakers again on the
+  whole text, and sets out what each one asks for.
+- **`/tailor <post URL>`** (`.claude/commands/tailor.md`) follows the `/apply` idea from ai-job-search: put your CV in
+  `me/` (ignored by git), and it reads the post in full, shows what you have and what is not shown, then drafts a
+  tailored CV and cover letter in `applications/` from your own files only. Every claim is checked against `me/`.
+
+Neither command applies, messages or signs in for you, and both stop at any bot check.
 
 ## Privacy and good manners
 
