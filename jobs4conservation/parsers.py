@@ -146,8 +146,19 @@ def bluesky(payload, announces, max_age_days, today=None):
             continue
         rec = record(clean(text)[:200], f"https://bsky.app/profile/{handle}/post/{rkey}", f"Bluesky post by {handle}",
                      "", deadline_in_text(text, date.fromisoformat(posted)), text, text)
+        rec["links"] = post_links(post)
         out.append(rec)
     return out
+
+
+def post_links(post):
+    """The web links a Bluesky post carries: in its text, its link facets and its link card."""
+    rec = post.get("record") or {}
+    links = re.findall(r"https?://[^\s)\]]+", rec.get("text") or "")
+    for facet in rec.get("facets") or []:
+        links += [f["uri"] for f in facet.get("features") or [] if f.get("uri")]
+    external = ((rec.get("embed") or {}).get("external") or {}).get("uri")
+    return sorted(set(links + ([external] if external else [])))
 
 
 def alert_links(html, hosts):
@@ -251,9 +262,61 @@ def sitemap_posts(xml, pattern, employer):
         slug = url.rstrip("/").rsplit("/", 1)[-1]
         words = re.sub(r"\b\d{5,}\b", "", slug.replace("-", " "))
         title = clean(words)[:1].upper() + clean(words)[1:]
-        country = slug.rsplit("-", 1)[-1].title()
-        out.append(record(title, url, employer, country, None, "", title))
+        out.append(record(title, url, employer, country_in_slug(slug), None, "", title))
     return out
+
+
+# Country names as they appear in post addresses (lower case, words joined by spaces), with the name to show.
+# The longest names come first so "state of palestine" wins over "palestine" and "south sudan" over "sudan".
+COUNTRIES = {
+    "afghanistan": "Afghanistan", "albania": "Albania", "algeria": "Algeria", "angola": "Angola", "argentina": "Argentina",
+    "armenia": "Armenia", "australia": "Australia", "austria": "Austria", "azerbaijan": "Azerbaijan", "bangladesh": "Bangladesh",
+    "belarus": "Belarus", "belgium": "Belgium", "belize": "Belize", "benin": "Benin", "bhutan": "Bhutan", "bolivia": "Bolivia",
+    "bosnia and herzegovina": "Bosnia and Herzegovina", "botswana": "Botswana", "brazil": "Brazil", "bulgaria": "Bulgaria",
+    "burkina faso": "Burkina Faso", "burundi": "Burundi", "cabo verde": "Cabo Verde", "cambodia": "Cambodia",
+    "cameroon": "Cameroon", "canada": "Canada", "central african republic": "Central African Republic", "chad": "Chad",
+    "chile": "Chile", "china": "China", "colombia": "Colombia", "comoros": "Comoros", "congo": "Congo",
+    "democratic republic of the congo": "DR Congo", "democratic republic of congo": "DR Congo", "drc": "DR Congo",
+    "costa rica": "Costa Rica", "cote d ivoire": "Cote d'Ivoire", "croatia": "Croatia", "cuba": "Cuba", "denmark": "Denmark",
+    "djibouti": "Djibouti", "dominican republic": "Dominican Republic", "ecuador": "Ecuador", "egypt": "Egypt",
+    "el salvador": "El Salvador", "equatorial guinea": "Equatorial Guinea", "eritrea": "Eritrea", "eswatini": "Eswatini",
+    "ethiopia": "Ethiopia", "fiji": "Fiji", "finland": "Finland", "france": "France", "gabon": "Gabon", "gambia": "Gambia",
+    "georgia": "Georgia", "germany": "Germany", "ghana": "Ghana", "greece": "Greece", "guatemala": "Guatemala",
+    "guinea": "Guinea", "guinea bissau": "Guinea-Bissau", "guyana": "Guyana", "haiti": "Haiti", "honduras": "Honduras",
+    "hungary": "Hungary", "india": "India", "indonesia": "Indonesia", "iran": "Iran", "iraq": "Iraq", "ireland": "Ireland",
+    "italy": "Italy", "jamaica": "Jamaica", "japan": "Japan", "jordan": "Jordan", "kazakhstan": "Kazakhstan", "kenya": "Kenya",
+    "kosovo": "Kosovo", "kyrgyzstan": "Kyrgyzstan", "lao": "Laos", "laos": "Laos", "lao people s democratic republic": "Laos",
+    "lebanon": "Lebanon", "lesotho": "Lesotho", "liberia": "Liberia", "libya": "Libya", "madagascar": "Madagascar",
+    "malawi": "Malawi", "malaysia": "Malaysia", "maldives": "Maldives", "mali": "Mali", "mauritania": "Mauritania",
+    "mexico": "Mexico", "moldova": "Moldova", "mongolia": "Mongolia", "montenegro": "Montenegro", "morocco": "Morocco",
+    "mozambique": "Mozambique", "myanmar": "Myanmar", "namibia": "Namibia", "nepal": "Nepal", "netherlands": "Netherlands",
+    "nicaragua": "Nicaragua", "niger": "Niger", "nigeria": "Nigeria", "north macedonia": "North Macedonia", "norway": "Norway",
+    "oman": "Oman", "pakistan": "Pakistan", "palestine": "State of Palestine", "state of palestine": "State of Palestine",
+    "panama": "Panama", "papua new guinea": "Papua New Guinea", "paraguay": "Paraguay", "peru": "Peru",
+    "philippines": "Philippines", "poland": "Poland", "portugal": "Portugal", "qatar": "Qatar", "romania": "Romania",
+    "rwanda": "Rwanda", "samoa": "Samoa", "saudi arabia": "Saudi Arabia", "senegal": "Senegal", "serbia": "Serbia",
+    "sierra leone": "Sierra Leone", "solomon islands": "Solomon Islands", "somalia": "Somalia", "south africa": "South Africa",
+    "south sudan": "South Sudan", "spain": "Spain", "sri lanka": "Sri Lanka", "sudan": "Sudan", "suriname": "Suriname",
+    "sweden": "Sweden", "switzerland": "Switzerland", "syria": "Syria", "syrian arab republic": "Syria",
+    "tajikistan": "Tajikistan", "tanzania": "Tanzania", "thailand": "Thailand", "timor leste": "Timor-Leste", "togo": "Togo",
+    "tunisia": "Tunisia", "turkey": "Turkiye", "turkiye": "Turkiye", "turkmenistan": "Turkmenistan", "uganda": "Uganda",
+    "ukraine": "Ukraine", "united arab emirates": "United Arab Emirates", "united kingdom": "United Kingdom",
+    "united states": "United States", "usa": "United States", "uruguay": "Uruguay", "uzbekistan": "Uzbekistan",
+    "vanuatu": "Vanuatu", "venezuela": "Venezuela", "viet nam": "Vietnam", "vietnam": "Vietnam", "yemen": "Yemen",
+    "zambia": "Zambia", "zimbabwe": "Zimbabwe",
+}
+
+
+def country_in_slug(slug):
+    """The country a post address names, read from its last mention (UNICEF ends its addresses with the country,
+    but a long address is cut short, so "state-of" or "re" can be the last word). Empty when none is named."""
+    words = " " + re.sub(r"[^a-z]+", " ", slug.lower()).strip() + " "
+    best, at = "", -1
+    for name in sorted(COUNTRIES, key=len, reverse=True):
+        pos = words.rfind(" " + name + " ")
+        if pos > at:
+            best, at = COUNTRIES[name], pos
+    return best
 
 
 PARSERS = {"varbi": varbi, "delft": delft, "academictransfer": academictransfer, "euraxess": euraxess,

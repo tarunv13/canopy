@@ -187,3 +187,32 @@ def test_archive_split_keeps_open_posts_and_files_old_ones():
     assert [i["id"] for i in keep] == ["b", "d"]
     assert {(g["id"], g["archive_reason"]) for g in gone} == {("a", "deadline passed"), ("c", "not listed for 60 days")}
     assert all(g["archived_on"] == "2026-12-22" for g in gone)
+
+
+def test_country_in_slug_reads_long_and_cut_addresses():
+    assert parsers.country_in_slug("programme-officer-no-2-ta-364-days-vientiane-lao-apr-open-to-lao-nationals-lao-people-s-democratic-republic") == "Laos"
+    assert parsers.country_in_slug("communication-officer-no-1-ta-364-days-east-jerusalem-palestine-mena-state-of-palestine-sop-palestine-state-of") == "State of Palestine"
+    assert parsers.country_in_slug("programme-officer-no-2-ft-ha-noi-viet-nam-apr-for-vietnamese-nationals-candidates-who-have-already-applied-do-not-need-to-re") == "Vietnam"
+    assert parsers.country_in_slug("social-behavior-change-specialist-00139933-bhubaneshwar-india") == "India"
+    assert parsers.country_in_slug("driver-somewhere") == ""
+
+
+def test_bluesky_post_pointing_to_a_board_post_is_dropped():
+    from jobs4conservation.run import bluesky_duplicates
+    board = {"id": "a", "source": "academictransfer", "title": "PhD position in low-power edge AI for wildlife monitoring",
+              "url": "https://www.academictransfer.com/en/jobs/366593/phd-position-in-low-power-edge-ai-for-wildlife-monitoring/"}
+    by_link = {"id": "b", "source": "bluesky", "title": "New PhD on edge computing https://www.academictransfer.com/366593/",
+                "url": "https://bsky.app/profile/x/post/1"}
+    by_title = {"id": "c", "source": "bluesky", "title": "PhD position in low power edge AI for wildlife monitoring, apply now",
+                 "url": "https://bsky.app/profile/y/post/2"}
+    other = {"id": "d", "source": "bluesky", "title": "PhD position in amphibian conservation", "url": "https://bsky.app/profile/z/post/3",
+              "links": ["https://www.academictransfer.com/999999/"]}
+    assert bluesky_duplicates([board, by_link, by_title, other]) == {"b", "c"}
+
+
+def test_bluesky_keeps_the_links_a_post_carries():
+    payload = {"posts": [{"record": {"text": "PhD position open, see link", "facets": [{"features": [{"uri": "https://example.org/job/123456"}]}],
+                                     "embed": {"external": {"uri": "https://example.org/card"}}},
+                          "author": {"handle": "lab.bsky.social"}, "uri": "at://x/app.bsky.feed.post/abc", "indexedAt": "2026-12-20T10:00:00Z"}]}
+    rows = parsers.bluesky(payload, r"phd position", 30, date(2026, 12, 22))
+    assert rows[0]["links"] == ["https://example.org/card", "https://example.org/job/123456"]
